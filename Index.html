@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+
+<title>Sanche AI | One Platform. Every Intelligence.</title>
+
+<meta name="description" content="Meet Sanche AI — your unified artificial intelligence platform. Access AI assistants, compare models, research, create and build in one workspace.">
+
+<style>
+:root {
+  --bg: #080b14;
+  --surface: #101727;
+  --surface2: #151f32;
+  --blue: #2589ff;
+  --cyan: #49c5ff;
+  --text: #f5f8ff;
+  --muted: #9ba9bf;
+  --border: rgba(255,255,255,.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.login {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 21px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .2s;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 5px 25px rgba(37,137,255,.2);
+}
+
+.btn-primary:hover {
+  background: #0872ed;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border-color: var(--border);
+  color: white;
+}
+
+.btn-outline:hover {
+  border-color: var(--blue);
+}
+
+/* HERO */
+
+.hero {
+  text-align: center;
+  padding: 105px 0 85px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero:before {
+  content: "";
+  position: absolute;
+  width: 650px;
+  height: 450px;
+  background: rgba(24,113,255,.13);
+  filter: blur(120px);
+  border-radius: 50%;
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  display: inline-block;
+  border: 1px solid rgba(37,137,255,.4);
+  color: #70b5ff;
+  padding: 7px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 27px;
+  background: rgba(37,137,255,.08);
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.gradient {
+  background: linear-gradient(90deg, #2589ff, #57d0ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 25px auto 32px;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.hero-note {
+  margin-top: 22px;
+  font-size: 12px;
+  color: #73839c;
+}
+
+/* DASHBOARD PREVIEW */
+
+.preview {
+  max-width: 950px;
+  margin: 15px auto 100px;
+  padding: 12px;
+  border: 1px solid rgba(66,153,255,.25);
+  border-radius: 17px;
+  background: linear-gradient(145deg,#16243b,#0d1320);
+  box-shadow: 0 25px 100px rgba(0,0,0,.5);
+}
+
+.preview-inner {
+  background: #0b1220;
+  border-radius: 10px;
+  padding: 25px;
+  min-height: 310px;
+}
+
+.preview-top {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  font-size: 13px;
+}
+
+.preview-status {
+  color: #5ce2a0;
+}
+
+.preview-heading {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.preview-description {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.preview-card {
+  background: #121e31;
+  border: 1px solid var(--border);
+  padding: 17px;
+  border-radius: 9px;
+}
+
+.preview-card strong {
+  display: block;
+  color: #63b1ff;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.preview-card span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 85px 0;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+  font-size: clamp(29px,4vw,43px);
+  letter-spacing: -1px;
+  margin-bottom: 13px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
+}
+
+.feature {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 27px;
+  transition: .2s;
+}
+
+.feature:hover {
+  border-color: rgba(37,137,255,.6);
+  transform: translateY(-4px);
+}
+
+.feature-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(37,137,255,.13);
+  color: #55aaff;
+  font-size: 21px;
+  margin-bottom: 19px;
+}
+
+.feature h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.feature p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* AI COUNCIL */
+
+.council {
+  background: linear-gradient(120deg,#0d1b31,#10152a);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.council-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.council-copy h2 {
+  font-size: clamp(32px,4vw,46px);
+  line-height: 1.2;
+  margin: 15px 0;
+}
+
+.council-copy p {
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.council-steps {
+  display: grid;
+  gap: 13px;
+}
+
+.step {
+  display: flex;
+  gap: 15px;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255,255,255,.025);
+}
+
+.step-number {
+  color: var(--cyan);
+  font-weight: 800;
+}
+
+.step strong {
+  display: block;
+  font-size: 14px;
+}
+
+.step span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* HOW IT WORKS */
+
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.how-card {
+  text-align: center;
+  padding: 25px;
+}
+
+.how-number {
+  font-size: 32px;
+  color: var(--blue);
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.how-card h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.how-card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* CTA */
+
+.cta {
+  text-align: center;
+  padding: 80px 25px;
+  background: radial-gradient(ellipse at center,rgba(37,137,255,.17),transparent 70%);
+}
+
+.cta h2 {
+  font-size: clamp(32px,5vw,48px);
+  margin-bottom: 15px;
+}
+
+.cta p {
+  color: var(--muted);
+  margin-bottom: 27px;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 35px 0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.footer-content p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    padding: 75px 0 55px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .features {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .council-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+@media(max-width:520px) {
+  .container {
+    width: 92%;
+  }
+
+  nav {
+    height: 68px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .nav-actions {
+    gap: 9px;
+  }
+
+  .login {
+    font-size: 12px;
+  }
+
+  .nav-actions .btn {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .features,
+  .preview-grid,
+  .how-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    margin-bottom: 45px;
+  }
+
+  .preview-inner {
+    padding: 16px;
+  }
+
+  section {
+    padding: 60px 0;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="logo">Sanche <span>AI</span></a>
+
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#council">AI Council</a>
+    <a href="#how">How It Works</a>
+    <a href="#about">About</a>
+  </div>
+
+  <div class="nav-actions">
+    <a href="/login" class="login">Log in</a>
+    <a href="/signup" class="btn btn-primary">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      THE NEXT GENERATION OF AI
+    </div>
+
+    <h1>
+      One Platform.<br>
+      <span class="gradient">Every Intelligence.</span>
+    </h1>
+
+    <p>
+      Meet your new AI command centre. Bring multiple
+      artificial intelligence models together to think,
+      create, research and build — all in one place.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="/signup" class="btn btn-primary">
+        Start Exploring →
+      </a>
+
+      <a href="#features" class="btn btn-outline">
+        Explore the Platform
+      </a>
+    </div>
+
+    <div class="hero-note">
+      Built by Sanche Solutions
+    </div>
+
+  </div>
+</section>
+
+<!-- PRODUCT PREVIEW -->
+<div class="preview">
+  <div class="preview-inner">
+
+    <div class="preview-top">
+      <strong>SANCHE AI WORKSPACE</strong>
+      <span class="preview-status">● Platform Preview</span>
+    </div>
+
+    <h3 class="preview-heading">
+      Welcome to your AI command centre.
+    </h3>
+
+    <p class="preview-description">
+      Everything you need to work smarter, in one unified workspace.
+    </p>
+
+    <div class="preview-grid">
+      <div class="preview-card">
+        <strong>✦ AI Assistant</strong>
+        <span>Chat with AI models</span>
+      </div>
+
+      <div class="preview-card">
+        <strong>◈ AI Council</strong>
+        <span>Compare intelligence</span>
+      </div>
+
+      <div class="preview-card">
+        <strong>⌘ AI Developer</strong>
+        <span>Build and code</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+<div class="container">
+
+  <div class="section-heading">
+    <h2>Everything AI. <span class="gradient">One Workspace.</span></h2>
+    <p>
+      Stop switching between different AI tools.
+      Access a growing collection of intelligent capabilities
+      through one connected platform.
+    </p>
+  </div>
+
+  <div class="features">
+
+    <div class="feature">
+      <div class="feature-icon">✦</div>
+      <h3>AI Assistant</h3>
+      <p>
+        Ask questions, brainstorm ideas, write content
+        and get help with everyday tasks.
+      </p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">◈</div>
+      <h3>AI Council</h3>
+      <p>
+        Send one question to multiple AI models.
+        Compare their answers and generate a synthesized response.
+      </p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">⌕</div>
+      <h3>AI Research</h3>
+      <p>
+        Organize research, explore information and
+        develop better-informed ideas.
+      </p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">⌘</div>
+      <h3>Coding Assistant</h3>
+      <p>
+        Generate code, troubleshoot errors and
+        accelerate software development.
+      </p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">▣</div>
+      <h3>Document Intelligence</h3>
+      <p>
+        Work with documents, summarize content
+        and extract useful information.
+      </p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">✧</div>
+      <h3>Creative Studio</h3>
+      <p>
+        Unlock creative workflows for images,
+        content and future multimedia tools.
+      </p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- AI COUNCIL -->
+<section class="council" id="council">
+<div class="container">
+
+  <div class="council-layout">
+
+    <div class="council-copy">
+      <div class="eyebrow">OUR SIGNATURE FEATURE</div>
+
+      <h2>
+        More perspectives.<br>
+        <span class="gradient">Better intelligence.</span>
+      </h2>
+
+      <p>
+        Why rely on just one AI model? Sanche AI Council
+        brings multiple models together to independently
+        answer your question before a reviewer synthesizes
+        their insights into one consolidated response.
+      </p>
+
+      <a href="/signup" class="btn btn-primary">
+        Discover AI Council →
+      </a>
+    </div>
+
+    <div class="council-steps">
+
+      <div class="step">
+        <div class="step-number">01</div>
+        <div>
+          <strong>Ask One Question</strong>
+          <span>Submit your prompt once.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">02</div>
+        <div>
+          <strong>Multiple AI Models Respond</strong>
+          <span>Independent perspectives are generated in parallel.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">03</div>
+        <div>
+          <strong>Compare the Answers</strong>
+          <span>Review similarities, differences and insights.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">04</div>
+        <div>
+          <strong>Receive a Unified Answer</strong>
+          <span>A synthesis model consolidates the results.</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+<div class="container">
+
+  <div class="section-heading">
+    <h2>Intelligence made simple.</h2>
+    <p>
+      One destination for your AI-powered workflow.
+    </p>
+  </div>
+
+  <div class="how-grid">
+
+    <div class="how-card">
+      <div class="how-number">01</div>
+      <h3>Create Your Account</h3>
+      <p>Join the Sanche AI platform and access your workspace.</p>
+    </div>
+
+    <div class="how-card">
+      <div class="how-number">02</div>
+      <h3>Choose Your Intelligence</h3>
+      <p>Select an AI assistant or bring multiple models together.</p>
+    </div>
+
+    <div class="how-card">
+      <div class="how-number">03</div>
+      <h3>Get More Done</h3>
+      <p>Use AI to research, create, solve problems and build.</p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+  <div class="section-heading">
+    <div class="eyebrow">POWERED BY SANCHE SOLUTIONS</div>
+    <h2>Building the future of <span class="gradient">AI access.</span></h2>
+    <p>
+      Sanche AI is being developed to make advanced artificial
+      intelligence more accessible through one unified,
+      intelligent platform.
+    </p>
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <h2>Your next idea starts with <span class="gradient">AI.</span></h2>
+    <p>
+      Experience a smarter way to work, create and innovate.
+    </p>
+    <a href="/signup" class="btn btn-primary">
+      Get Started with Sanche AI →
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+  <div class="footer-content">
+
+    <div>
+      <a href="#" class="logo">Sanche <span>AI</span></a>
+      <p>One Platform. Every Intelligence.</p>
+      <p>© 2026 Sanche Solutions. All rights reserved.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="mailto:byronsanche@zohomailcloud.ca">Contact</a>
+    </div>
+
+  </div>
+</div>
+</footer>
+
+</body>
+  </html>
+  
