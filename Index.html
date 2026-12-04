@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>Sanche AI | One Platform. Every Intelligence.</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #080d18;
+      color: #f5f7ff;
+      min-height: 100vh;
+    }
+
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #0d1424;
+      border-right: 1px solid #1b2940;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .logo span {
+      color: #2589ff;
+    }
+
+    .tagline {
+      font-size: 11px;
+      color: #8494ad;
+      margin-bottom: 35px;
+    }
+
+    .new-chat {
+      background: #1677f9;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    .nav-label {
+      color: #687994;
+      font-size: 11px;
+      text-transform: uppercase;
+      margin: 12px 0;
+    }
+
+    .nav-item {
+      padding: 12px;
+      color: #b9c5d8;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 5px;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: #17243a;
+      color: #3d9aff;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      color: #75849b;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    header {
+      padding: 20px 28px;
+      border-bottom: 1px solid #1b2940;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h2 {
+      font-size: 17px;
+    }
+
+    .status {
+      color: #54d99b;
+      font-size: 12px;
+    }
+
+    .content {
+      width: 100%;
+      max-width: 850px;
+      margin: auto;
+      padding: 35px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .welcome {
+      text-align: center;
+      margin: 35px 0;
+    }
+
+    .welcome h1 {
+      font-size: clamp(30px, 5vw, 46px);
+      margin-bottom: 15px;
+    }
+
+    .welcome h1 span {
+      color: #2589ff;
+    }
+
+    .welcome p {
+      color: #8e9db5;
+      line-height: 1.6;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .feature {
+      background: #101a2c;
+      border: 1px solid #20304a;
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .feature h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #63aaff;
+    }
+
+    .feature p {
+      font-size: 12px;
+      color: #91a0b8;
+      line-height: 1.5;
+    }
+
+    .chat-area {
+      margin-top: auto;
+    }
+
+    .mode-selector {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    select {
+      background: #111d30;
+      border: 1px solid #263a58;
+      color: white;
+      padding: 11px;
+      border-radius: 8px;
+      flex: 1;
+      min-width: 130px;
+    }
+
+    .input-box {
+      display: flex;
+      background: #111d30;
+      border: 1px solid #2a4264;
+      border-radius: 14px;
+      padding: 10px;
+      gap: 10px;
+    }
+
+    textarea {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: vertical;
+      color: white;
+      font-size: 15px;
+      padding: 10px;
+      min-height: 45px;
+      max-height: 180px;
+    }
+
+    .send {
+      background: #1677f9;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      padding: 0 18px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .send:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .response {
+      margin-top: 22px;
+      background: #101a2c;
+      border: 1px solid #20304a;
+      padding: 20px;
+      border-radius: 12px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .response h3 {
+      color: #55a6ff;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      color: #65758e;
+      font-size: 11px;
+    }
+
+    @media (max-width: 700px) {
+      .sidebar {
+        display: none;
+      }
+
+      header {
+        padding: 17px;
+      }
+
+      .content {
+        padding: 20px 15px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome {
+        margin: 30px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="logo">Sanche <span>AI</span></div>
+    <div class="tagline">ONE PLATFORM. EVERY INTELLIGENCE.</div>
+
+    <button class="new-chat" onclick="newChat()">
+      + New Conversation
+    </button>
+
+    <div class="nav-label">Workspace</div>
+    <div class="nav-item active">✦ AI Assistant</div>
+    <div class="nav-item" onclick="selectCouncil()">◈ AI Council</div>
+    <div class="nav-item">◉ Research</div>
+    <div class="nav-item">▣ Document Tools</div>
+    <div class="nav-item">⌘ Coding Assistant</div>
+    <div class="nav-item">✧ Image Studio</div>
+
+    <div class="nav-label">Account</div>
+    <div class="nav-item">Settings</div>
+    <div class="nav-item">Subscription</div>
+
+    <div class="sidebar-footer">
+      Powered by Sanche Solutions<br>
+      Sanche AI © 2026
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header>
+      <h2>Sanche AI Workspace</h2>
+      <div class="status">● Prototype</div>
+    </header>
+
+    <section class="content">
+
+      <div class="welcome">
+        <h1>Intelligence, <span>Unified.</span></h1>
+        <p>
+          Your AI command centre. One platform, multiple
+          intelligence providers, unlimited possibilities.
+        </p>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <h3>✦ AI Assistant</h3>
+          <p>Ask questions, create content and solve problems.</p>
+        </div>
+
+        <div class="feature">
+          <h3>◈ AI Council</h3>
+          <p>Compare multiple AI models and synthesize their answers.</p>
+        </div>
+
+        <div class="feature">
+          <h3>▣ Document Intelligence</h3>
+          <p>Analyze documents and extract useful information.</p>
+        </div>
+
+        <div class="feature">
+          <h3>⌘ Coding Assistant</h3>
+          <p>Build, debug and improve software projects.</p>
+        </div>
+      </div>
+
+      <div class="chat-area">
+
+        <div class="mode-selector">
+          <select id="mode">
+            <option value="single">Single AI</option>
+            <option value="council">AI Council</option>
+          </select>
+
+          <select id="model">
+            <option value="meta-llama/llama-3.3-70b-instruct:free">
+              Llama 3.3 70B (example)
+            </option>
+            <option value="google/gemma-3-27b-it:free">
+              Gemma 3 27B (example)
+            </option>
+          </select>
+        </div>
+
+        <div class="input-box">
+          <textarea
+            id="prompt"
+            placeholder="Ask Sanche AI anything..."
+          ></textarea>
+
+          <button class="send" id="send" onclick="sendMessage()">
+            Send
+          </button>
+        </div>
+
+        <div id="response" class="response hidden"></div>
+
+      </div>
+    </section>
+
+    <footer>
+      Sanche AI — One Platform. Every Intelligence.<br>
+      A Sanche Solutions product.
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  const promptInput = document.getElementById("prompt");
+  const responseBox = document.getElementById("response");
+  const sendButton = document.getElementById("send");
+
+  function newChat() {
+    promptInput.value = "";
+    responseBox.textContent = "";
+    responseBox.classList.add("hidden");
+  }
+
+  function selectCouncil() {
+    document.getElementById("mode").value = "council";
+    promptInput.focus();
+  }
+
+  async function sendMessage() {
+    const message = promptInput.value.trim();
+
+    if (!message) return;
+
+    const mode = document.getElementById("mode").value;
+    const model = document.getElementById("model").value;
+
+    responseBox.classList.remove("hidden");
+    responseBox.textContent = "Thinking...";
+    sendButton.disabled = true;
+
+    try {
+      const endpoint = mode === "council"
+        ? "/api/council"
+        : "/api/chat";
+
+      const payload = mode === "council"
+        ? { message }
+        : { message, model };
+
+      const result = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await result.json();
+
+      if (!result.ok) {
+        throw new Error(data.error || "Request failed.");
+      }
+
+      responseBox.textContent =
+        mode === "council"
+          ? JSON.stringify(data, null, 2)
+          : (data.reply || data.content || "No response returned.");
+
+    } catch (error) {
+      responseBox.textContent =
+        "Connection error: " + error.message +
+        "\n\nMake sure the Sanche AI backend is running.";
+    } finally {
+      sendButton.disabled = false;
+    }
+  }
+</script>
+
+</body>
+</html>
