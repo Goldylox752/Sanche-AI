@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b14">
+
 <title>Sanche AI — One Platform. Every Intelligence.</title>
 <meta name="description" content="Ask one question. Hear multiple AI perspectives. Get one final reviewed answer.">
 
@@ -33,6 +34,7 @@ body {
 }
 button,input,textarea,select { font:inherit; }
 button { cursor:pointer; }
+button:disabled { opacity:.5; cursor:not-allowed; }
 header {
   position:sticky;
   top:0;
@@ -176,7 +178,6 @@ button.danger {
   border-radius:10px;
   padding:11px 15px;
 }
-button:disabled { opacity:.5; cursor:not-allowed; }
 .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:13px; }
 .status {
   margin-top:13px;
@@ -187,6 +188,7 @@ button:disabled { opacity:.5; cursor:not-allowed; }
   font-size:13px;
   line-height:1.5;
   display:none;
+  overflow-wrap:anywhere;
 }
 .status.show { display:block; }
 .status.success { color:#7ce7bd; border:1px solid #23694e; }
@@ -240,7 +242,12 @@ button:disabled { opacity:.5; cursor:not-allowed; }
 }
 .result-heading strong { font-size:15px; }
 .result-model { color:var(--muted); font-size:11px; }
-.result-answer { color:#d5deeb; white-space:pre-wrap; line-height:1.7; font-size:14px; }
+.result-answer {
+  color:#d5deeb;
+  white-space:pre-wrap;
+  line-height:1.7;
+  font-size:14px;
+}
 .result-badge {
   font-size:11px;
   border-radius:20px;
@@ -284,6 +291,8 @@ button:disabled { opacity:.5; cursor:not-allowed; }
   gap:15px;
 }
 .auth-grid input { margin-bottom:10px; }
+.muted { color:var(--muted); }
+.small { font-size:12px; }
 footer {
   border-top:1px solid var(--border);
   padding:25px 15px;
@@ -332,24 +341,43 @@ footer {
   <section id="councilSection" class="section active">
     <div class="panel">
       <h2>Ask the AI Council</h2>
-      <p class="panel-description">Six AI models work together: five specialist perspectives and one final reviewer.</p>
+      <p class="panel-description">
+        Six AI models work together: five specialist perspectives and one final reviewer.
+        Sign in to run your Council.
+      </p>
+
       <label for="questionInput">Your question</label>
-      <textarea id="questionInput" maxlength="4000" placeholder="Ask the Council anything..."></textarea>
+      <textarea id="questionInput" maxlength="4000"
+        placeholder="Ask the Council anything..."></textarea>
+
       <div class="actions">
         <button class="primary" id="runCouncilButton">Run AI Council</button>
         <button class="secondary" id="clearButton">Clear</button>
       </div>
+
       <div id="runStatus" class="status"></div>
+
       <div class="stats">
-        <div class="stat"><strong id="modelCount">0</strong><span>Models available</span></div>
-        <div class="stat"><strong>5</strong><span>AI specialists</span></div>
-        <div class="stat"><strong>1</strong><span>Final reviewer</span></div>
+        <div class="stat">
+          <strong id="modelCount">0</strong>
+          <span>Models available</span>
+        </div>
+        <div class="stat">
+          <strong>5</strong>
+          <span>AI specialists</span>
+        </div>
+        <div class="stat">
+          <strong>1</strong>
+          <span>Final reviewer</span>
+        </div>
       </div>
     </div>
 
     <div class="panel">
       <h2>Council responses</h2>
-      <p class="panel-description">Each specialist analyzes your question from a different perspective.</p>
+      <p class="panel-description">
+        Each specialist analyzes your question from a different perspective.
+      </p>
       <div id="resultsContainer">
         <p class="panel-description">Your Council results will appear here.</p>
       </div>
@@ -360,7 +388,10 @@ footer {
   <section id="settingsSection" class="section">
     <div class="panel">
       <h2>AI model settings</h2>
-      <p class="panel-description">Choose six different compatible models. The first five are specialists; the sixth is the final reviewer.</p>
+      <p class="panel-description">
+        Choose six different compatible models. The first five are specialists;
+        the sixth is the Final Reviewer.
+      </p>
       <div class="actions">
         <button class="primary" id="refreshModelsButton">Refresh models</button>
         <button class="secondary" id="autoAssignButton">Auto assign</button>
@@ -381,21 +412,29 @@ footer {
   <section id="accountSection" class="section">
     <div class="panel">
       <h2>Your Sanche AI account</h2>
-      <p class="panel-description">Create an account or sign in to manage your membership.</p>
+      <p class="panel-description">
+        Create an account or sign in to manage your membership.
+      </p>
 
       <div id="signedOutPanel">
         <div class="auth-grid">
           <div class="account-box">
             <h3>Create account</h3>
-            <input id="signupName" type="text" autocomplete="name" placeholder="Your name">
-            <input id="signupEmail" type="email" autocomplete="email" placeholder="Email address">
-            <input id="signupPassword" type="password" autocomplete="new-password" placeholder="Password (minimum 8 characters)">
+            <input id="signupName" type="text" autocomplete="name"
+              placeholder="Your name">
+            <input id="signupEmail" type="email" autocomplete="email"
+              placeholder="Email address">
+            <input id="signupPassword" type="password" autocomplete="new-password"
+              placeholder="Password (minimum 8 characters)">
             <button class="primary" id="signupButton">Create account</button>
           </div>
+
           <div class="account-box">
             <h3>Sign in</h3>
-            <input id="loginEmail" type="email" autocomplete="email" placeholder="Email address">
-            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password">
+            <input id="loginEmail" type="email" autocomplete="email"
+              placeholder="Email address">
+            <input id="loginPassword" type="password" autocomplete="current-password"
+              placeholder="Password">
             <button class="primary" id="loginButton">Sign in</button>
           </div>
         </div>
@@ -408,6 +447,8 @@ footer {
           <p>Membership: <strong id="membershipStatus">Free</strong></p>
           <p>Plan: <strong id="membershipPlan">Free</strong></p>
           <p>Monthly Council runs: <strong id="usageCount">—</strong></p>
+          <p class="small muted" id="remainingRuns">Usage information will appear here.</p>
+
           <div class="actions">
             <button class="secondary" id="refreshAccountButton">Refresh account</button>
             <button class="danger" id="logoutButton">Sign out</button>
@@ -417,19 +458,23 @@ footer {
         <div style="height:18px"></div>
 
         <h2>Choose your membership</h2>
-        <p class="panel-description">Upgrade to support the platform and unlock paid membership features as they become available.</p>
+        <p class="panel-description">
+          Membership limits are enforced by the backend. Paid features require
+          a completed Stripe subscription.
+        </p>
 
         <div class="plan-grid">
           <div class="plan-card">
             <h3>Founding Member</h3>
             <div class="plan-price">$9 <small>CAD / month</small></div>
-            <p>Support the launch of Sanche AI and get founding-member access as the platform grows.</p>
+            <p>Support the launch of Sanche AI and receive founding-member access.</p>
             <button class="primary" id="buyFoundingButton">Choose Founding</button>
           </div>
+
           <div class="plan-card featured">
             <h3>Pro</h3>
             <div class="plan-price">$19 <small>CAD / month</small></div>
-            <p>For users who want a more powerful AI Council experience as Pro features become available.</p>
+            <p>For users who want a higher monthly AI Council usage allowance.</p>
             <button class="primary" id="buyProButton">Choose Pro</button>
           </div>
         </div>
@@ -447,7 +492,10 @@ footer {
   <section id="aboutSection" class="section">
     <div class="panel">
       <h2>About Sanche AI</h2>
-      <p class="panel-description">Sanche AI brings multiple AI perspectives together in one collaborative workflow.</p>
+      <p class="panel-description">
+        Sanche AI brings multiple AI perspectives together in one collaborative workflow.
+      </p>
+
       <div class="result-card">
         <strong>Analyst</strong>
         <p class="panel-description">Examines logic, assumptions, evidence and structure.</p>
@@ -470,7 +518,7 @@ footer {
       </div>
       <div class="result-card final-card">
         <strong>Final Reviewer</strong>
-        <p class="panel-description">Reviews the specialist responses and prepares the final answer.</p>
+        <p class="panel-description">Reviews specialist responses and prepares the final answer.</p>
       </div>
     </div>
   </section>
@@ -484,16 +532,12 @@ footer {
 <script>
 "use strict";
 
-/* =========================================================
+/* =========================================
    CONFIGURATION
-   ========================================================= */
+========================================= */
 
 const BACKEND = "https://sancheaitest1.vercel.app";
 
-/*
-  Add your Supabase Project URL and PUBLIC Publishable/anon key.
-  Never put your Supabase service-role key or Stripe secret key here.
-*/
 const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
 const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY_HERE";
 
@@ -514,9 +558,9 @@ let availableModels = [];
 let selectedModels = [];
 let councilRunning = false;
 
-/* =========================================================
-   BASIC HELPERS
-   ========================================================= */
+/* =========================================
+   ELEMENTS AND HELPERS
+========================================= */
 
 function $(id) {
   return document.getElementById(id);
@@ -525,6 +569,7 @@ function $(id) {
 function setStatus(id, message, type = "info") {
   const element = $(id);
   if (!element) return;
+
   element.textContent = message;
   element.className = "status show " + type;
 }
@@ -532,6 +577,7 @@ function setStatus(id, message, type = "info") {
 function clearStatus(id) {
   const element = $(id);
   if (!element) return;
+
   element.textContent = "";
   element.className = "status";
 }
@@ -552,7 +598,7 @@ function uniqueModels(models) {
 
 function getModelName(id) {
   const model = availableModels.find(item => item.id === id);
-  return model ? model.name : id;
+  return model ? (model.name || model.id) : id;
 }
 
 function getCompatibleModels() {
@@ -563,9 +609,44 @@ function getCompatibleModels() {
   );
 }
 
-/* =========================================================
+function setButtonLoading(buttonId, loading, loadingText) {
+  const button = $(buttonId);
+  if (!button) return;
+
+  if (loading) {
+    button.dataset.originalText = button.textContent;
+    button.textContent = loadingText || "Please wait...";
+    button.disabled = true;
+  } else {
+    button.textContent = button.dataset.originalText || button.textContent;
+    button.disabled = false;
+  }
+}
+
+async function readResponse(response) {
+  const text = await response.text();
+
+  if (!text) return {};
+
+  try {
+    return JSON.parse(text);
+  } catch {
+    return { error: text };
+  }
+}
+
+function getFriendlyError(data, response) {
+  return (
+    data?.error?.message ||
+    data?.error ||
+    data?.message ||
+    `Request failed (${response.status}).`
+  );
+}
+
+/* =========================================
    NAVIGATION
-   ========================================================= */
+========================================= */
 
 function showSection(sectionId) {
   document.querySelectorAll(".section").forEach(section => {
@@ -586,95 +667,84 @@ document.querySelectorAll(".nav-btn").forEach(button => {
   });
 });
 
-/* =========================================================
+/* =========================================
+   SUPABASE INITIALIZATION
+========================================= */
+
+function initializeSupabase() {
+  if (!window.supabase || !window.supabase.createClient) {
+    throw new Error("Supabase library could not be loaded.");
+  }
+
+  if (
+    SUPABASE_URL.includes("PASTE_") ||
+    SUPABASE_ANON_KEY.includes("PASTE_")
+  ) {
+    throw new Error(
+      "Add your Supabase Project URL and public anon/publishable key in index.html."
+    );
+  }
+
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY,
+    {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+      }
+    }
+  );
+
+  return supabaseClient;
+}
+
+/* =========================================
    MODEL ASSIGNMENTS
-   ========================================================= */
+========================================= */
 
 function loadSavedAssignments() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    const saved = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "[]"
+    );
+
     if (Array.isArray(saved) && saved.length === 6) {
       selectedModels = saved;
     }
-  } catch (error) {
+  } catch {
     selectedModels = [];
   }
 }
 
 function saveAssignments() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(selectedModels));
-  setStatus("settingsStatus", "Your six model assignments have been saved on this device.", "success");
+  const error = validateAssignments();
+
+  if (error) {
+    setStatus("settingsStatus", error, "error");
+    return;
+  }
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(selectedModels)
+  );
+
+  setStatus(
+    "settingsStatus",
+    "Your six model assignments have been saved on this device.",
+    "success"
+  );
 }
 
 function autoAssign() {
   const models = getCompatibleModels();
 
   if (models.length < 6) {
-    setStatus("settingsStatus", "At least six compatible models are needed.", "error");
-    return;
-  }
-
-  selectedModels = models.slice(0, 6).map(model => model.id);
-  renderRoleSelectors();
-  saveAssignments();
-}
-
-function renderRoleSelectors() {
-  const container = $("roleGrid");
-
-  if (!availableModels.length) {
-    container.innerHTML = '<p class="panel-description">No compatible models have loaded yet.</p>';
-    return;
-  }
-
-  const options = availableModels.map(model => {
-    return `<option value="${escapeHTML(model.id)}">${escapeHTML(model.name || model.id)}</option>`;
-  }).join("");
-
-  container.innerHTML = ROLES.map((role, index) => {
-    const selected = selectedModels[index] || "";
-    return `
-      <div class="role-card">
-        <div class="role-title">${escapeHTML(role.name)}</div>
-        <div class="role-subtitle">${escapeHTML(role.description)}</div>
-        <select id="modelSelect${index}" aria-label="${escapeHTML(role.name)} model">
-          ${options}
-        </select>
-      </div>
-    `;
-  }).join("");
-
-  ROLES.forEach((role, index) => {
-    const select = $("modelSelect" + index);
-    if (selectedModels[index]) select.value = selectedModels[index];
-
-    select.addEventListener("change", () => {
-      selectedModels[index] = select.value;
-    });
-  });
-}
-
-function validateAssignments() {
-  if (selectedModels.length !== 6 || selectedModels.some(model => !model)) {
-    return "Please select a model for all six Council roles.";
-  }
-
-  if (uniqueModels(selectedModels).length !== 6) {
-    return "Each Council role must use a different model.";
-  }
-
-  return null;
-}
-
-/* =========================================================
-   LOAD MODELS
-   ========================================================= */
-
-async function loadModels() {
-  setStatus("settingsStatus", "Loading compatible models...", "info");
-
-  try {
-    const response = await fetch(BACKEND + "/api/models", {
-      method:"GET",
-      headers:{ "Accept":"application/json" }
-  
+    setStatus(
+      "settingsStatus",
+      "At least six compatible models are needed.",
+      "error"
+    );
+    retur
