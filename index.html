@@ -22,146 +22,387 @@
   --green:#35d49a;
   --red:#ff667b;
 }
+
 * {box-sizing:border-box}
+
 body {
-  margin:0;background:var(--bg);color:var(--text);
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
   font-family:Inter,system-ui,-apple-system,sans-serif;
 }
+
 button,input,textarea,select {font:inherit}
 button {cursor:pointer}
 button:disabled {opacity:.5;cursor:not-allowed}
+
 header {
-  position:sticky;top:0;z-index:10;
-  background:#080b14f2;backdrop-filter:blur(15px);
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#080b14f2;
+  backdrop-filter:blur(15px);
   border-bottom:1px solid var(--border);
 }
+
 .header-inner {
-  max-width:1150px;margin:auto;padding:15px 20px;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;flex-wrap:wrap;
+  max-width:1150px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
 }
-.brand {display:flex;align-items:center;gap:11px;font-size:19px;font-weight:850}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:19px;
+  font-weight:850;
+}
+
 .brand-mark {
-  width:36px;height:36px;border-radius:11px;
-  display:grid;place-items:center;
+  width:36px;
+  height:36px;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
   background:linear-gradient(135deg,#3988ff,#164bb0);
 }
+
 .gradient {
   background:linear-gradient(90deg,#69b3ff,#3988ff,#9c8bff);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
-nav {display:flex;gap:7px;flex-wrap:wrap}
+
+nav {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+}
+
 .nav-btn {
-  color:var(--muted);background:transparent;
-  border:1px solid transparent;border-radius:9px;padding:9px 12px;
+  color:var(--muted);
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:9px;
+  padding:9px 12px;
 }
+
 .nav-btn.active,.nav-btn:hover {
-  color:white;background:var(--panel2);border-color:var(--border);
+  color:white;
+  background:var(--panel2);
+  border-color:var(--border);
 }
-main {max-width:1050px;margin:auto;padding:30px 17px 70px}
-.hero {text-align:center;margin:20px auto 35px}
+
+main {
+  max-width:1050px;
+  margin:auto;
+  padding:30px 17px 70px;
+}
+
+.hero {
+  text-align:center;
+  margin:20px auto 35px;
+}
+
 .eyebrow {
-  display:inline-block;color:#75b2ff;background:#122b4d;
-  border:1px solid #24518a;border-radius:30px;
-  padding:7px 13px;font-size:12px;font-weight:750;
-  letter-spacing:1px;text-transform:uppercase;
+  display:inline-block;
+  color:#75b2ff;
+  background:#122b4d;
+  border:1px solid #24518a;
+  border-radius:30px;
+  padding:7px 13px;
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:1px;
+  text-transform:uppercase;
 }
-h1 {font-size:clamp(36px,7vw,64px);line-height:1.05;margin:18px 0 12px;letter-spacing:-2px}
-.hero p {color:var(--muted);line-height:1.7;max-width:650px;margin:auto}
+
+h1 {
+  font-size:clamp(36px,7vw,64px);
+  line-height:1.05;
+  margin:18px 0 12px;
+  letter-spacing:-2px;
+}
+
+.hero p {
+  color:var(--muted);
+  line-height:1.7;
+  max-width:650px;
+  margin:auto;
+}
+
 .panel {
   background:linear-gradient(145deg,#111b2b,#0d1421);
-  border:1px solid var(--border);border-radius:16px;
-  padding:21px;margin-bottom:18px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:21px;
+  margin-bottom:18px;
 }
-.panel h2 {margin:0 0 9px;font-size:20px}
-.desc {color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 18px}
-label {display:block;color:#cbd5e1;font-size:13px;font-weight:700;margin-bottom:8px}
+
+.panel h2 {
+  margin:0 0 9px;
+  font-size:20px;
+}
+
+.desc {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:0 0 18px;
+}
+
+label {
+  display:block;
+  color:#cbd5e1;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
 textarea,input,select {
-  width:100%;background:#080e19;color:var(--text);
-  border:1px solid var(--border);border-radius:10px;
-  padding:12px 13px;outline:none;
+  width:100%;
+  background:#080e19;
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 13px;
+  outline:none;
 }
-textarea {min-height:140px;resize:vertical;line-height:1.6}
+
+textarea {
+  min-height:140px;
+  resize:vertical;
+  line-height:1.6;
+}
+
 textarea:focus,input:focus,select:focus {
-  border-color:var(--blue);box-shadow:0 0 0 3px #3988ff20;
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #3988ff20;
 }
+
 button.primary {
   background:linear-gradient(135deg,#3988ff,#1765d1);
-  color:white;border:0;border-radius:10px;padding:12px 17px;font-weight:800;
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:12px 17px;
+  font-weight:800;
 }
+
 button.secondary {
-  color:#dbeafe;background:#18263a;
-  border:1px solid #30445f;border-radius:10px;padding:11px 15px;font-weight:700;
+  color:#dbeafe;
+  background:#18263a;
+  border:1px solid #30445f;
+  border-radius:10px;
+  padding:11px 15px;
+  font-weight:700;
 }
+
 button.danger {
-  color:#ff9baa;background:#351925;
-  border:1px solid #713044;border-radius:10px;padding:11px 15px;
+  color:#ff9baa;
+  background:#351925;
+  border:1px solid #713044;
+  border-radius:10px;
+  padding:11px 15px;
 }
-.actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:13px;
+}
+
 .status {
-  display:none;margin-top:13px;padding:11px 13px;
-  border-radius:9px;background:#111c2b;color:var(--muted);
-  font-size:13px;line-height:1.5;overflow-wrap:anywhere;
+  display:none;
+  margin-top:13px;
+  padding:11px 13px;
+  border-radius:9px;
+  background:#111c2b;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
 }
+
 .status.show {display:block}
 .status.success {color:#7ce7bd;border:1px solid #23694e}
 .status.error {color:#ff9baa;border:1px solid #713044}
 .status.info {color:#9bc8ff;border:1px solid #24518a}
-.stats {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:17px}
-.stat {
-  background:#0a1220;border:1px solid var(--border);
-  border-radius:11px;padding:13px;text-align:center;
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:17px;
 }
-.stat strong {display:block;font-size:20px;color:#80baff}
-.stat span {color:var(--muted);font-size:11px}
+
+.stat {
+  background:#0a1220;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:13px;
+  text-align:center;
+}
+
+.stat strong {
+  display:block;
+  font-size:20px;
+  color:#80baff;
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:11px;
+}
+
 .section {display:none}
 .section.active {display:block}
+
 .role-grid,.account-grid,.plan-grid {
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
 }
+
 .role-card,.account-box,.plan-card {
-  background:#0b1320;border:1px solid var(--border);
-  border-radius:12px;padding:15px;min-width:0;
+  background:#0b1320;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  min-width:0;
 }
-.role-title {font-weight:800;margin-bottom:5px}
-.role-subtitle {color:var(--muted);font-size:12px;margin-bottom:12px}
+
+.role-title {
+  font-weight:800;
+  margin-bottom:5px;
+}
+
+.role-subtitle {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:12px;
+}
+
 .role-card select {font-size:12px}
+
 .result-card {
-  background:#0b1320;border:1px solid var(--border);
-  border-radius:12px;padding:16px;margin-top:13px;overflow-wrap:anywhere;
+  background:#0b1320;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  margin-top:13px;
+  overflow-wrap:anywhere;
 }
+
 .result-heading {
-  display:flex;justify-content:space-between;gap:10px;
-  align-items:center;flex-wrap:wrap;margin-bottom:10px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom:10px;
 }
+
 .result-heading strong {font-size:15px}
-.result-model {color:var(--muted);font-size:11px}
-.result-answer {color:#d5deeb;white-space:pre-wrap;line-height:1.7;font-size:14px}
+
+.result-model {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.result-answer {
+  color:#d5deeb;
+  white-space:pre-wrap;
+  line-height:1.7;
+  font-size:14px;
+}
+
 .result-badge {
-  font-size:11px;border-radius:20px;padding:5px 9px;
-  background:#153c30;color:#7ce7bd;
+  font-size:11px;
+  border-radius:20px;
+  padding:5px 9px;
+  background:#153c30;
+  color:#7ce7bd;
 }
-.result-badge.failed {background:#3b1b27;color:#ff9baa}
-.final-card {border:1px solid #2867b4;background:linear-gradient(145deg,#10223b,#101827)}
+
+.result-badge.failed {
+  background:#3b1b27;
+  color:#ff9baa;
+}
+
+.final-card {
+  border:1px solid #2867b4;
+  background:linear-gradient(145deg,#10223b,#101827);
+}
+
 .final-card .result-heading strong {color:#8fc3ff}
+
 .hidden {display:none!important}
-.account-box p,.plan-card p {color:var(--muted);font-size:13px;line-height:1.6}
-.account-box input {margin-bottom:10px}
-.plan-card.featured {border-color:#3988ff}
-.plan-price {font-size:28px;font-weight:850;margin:12px 0}
-.plan-price small {color:var(--muted);font-size:12px;font-weight:500}
-.plan-card button {width:100%;margin-top:10px}
-footer {
-  border-top:1px solid var(--border);padding:25px 15px;
-  text-align:center;color:var(--muted);font-size:12px;
+
+.account-box p,.plan-card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
 }
+
+.account-box input {margin-bottom:10px}
+
+.plan-card.featured {border-color:#3988ff}
+
+.plan-price {
+  font-size:28px;
+  font-weight:850;
+  margin:12px 0;
+}
+
+.plan-price small {
+  color:var(--muted);
+  font-size:12px;
+  font-weight:500;
+}
+
+.plan-card button {
+  width:100%;
+  margin-top:10px;
+}
+
+footer {
+  border-top:1px solid var(--border);
+  padding:25px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
 @media(max-width:650px) {
-  .header-inner {align-items:flex-start;flex-direction:column}
+  .header-inner {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
   nav {width:100%}
-  .nav-btn {flex:1;padding:9px 6px;font-size:12px}
+
+  .nav-btn {
+    flex:1;
+    padding:9px 6px;
+    font-size:12px;
+  }
+
   main {padding:23px 12px 50px}
   .panel {padding:16px}
-  .role-grid,.account-grid,.plan-grid {grid-template-columns:1fr}
+
+  .role-grid,.account-grid,.plan-grid {
+    grid-template-columns:1fr;
+  }
+
   .stats {gap:6px}
   .stat {padding:10px 5px}
 }
@@ -169,12 +410,14 @@ footer {
 </head>
 
 <body>
+
 <header>
   <div class="header-inner">
     <div class="brand">
       <div class="brand-mark">S</div>
       <span>SANCHE <span class="gradient">AI</span></span>
     </div>
+
     <nav>
       <button class="nav-btn active" data-section="councilSection">Council</button>
       <button class="nav-btn" data-section="settingsSection">Settings</button>
@@ -185,128 +428,206 @@ footer {
 </header>
 
 <main>
-  <section class="hero">
-    <span class="eyebrow">The AI Council</span>
-    <h1>One platform.<br><span class="gradient">Every intelligence.</span></h1>
-    <p>Ask one question. Hear multiple AI perspectives. Get one final reviewed answer.</p>
-  </section>
 
-  <section id="councilSection" class="section active">
-    <div class="panel">
-      <h2>Ask the AI Council</h2>
-      <p class="desc">Five AI specialists analyze your question. A sixth AI reviews their answers.</p>
-      <label for="questionInput">Your question</label>
-      <textarea id="questionInput" maxlength="4000"
-        placeholder="Ask the Council anything..."></textarea>
-      <div class="actions">
-        <button class="primary" id="runCouncilButton">Run AI Council</button>
-        <button class="secondary" id="clearButton">Clear</button>
-      </div>
-      <div id="runStatus" class="status"></div>
-      <div class="stats">
-        <div class="stat"><strong id="modelCount">0</strong><span>Models available</span></div>
-        <div class="stat"><strong>5</strong><span>AI specialists</span></div>
-        <div class="stat"><strong>1</strong><span>Final reviewer</span></div>
-      </div>
+<section class="hero">
+  <span class="eyebrow">The AI Council</span>
+  <h1>One platform.<br><span class="gradient">Every intelligence.</span></h1>
+  <p>Ask one question. Hear multiple AI perspectives. Get one final reviewed answer.</p>
+</section>
+
+<!-- COUNCIL -->
+
+<section id="councilSection" class="section active">
+
+  <div class="panel">
+    <h2>Ask the AI Council</h2>
+    <p class="desc">Five AI specialists analyze your question. A sixth AI reviews their answers.</p>
+
+    <label for="questionInput">Your question</label>
+
+    <textarea
+      id="questionInput"
+      maxlength="4000"
+      placeholder="Ask the Council anything..."
+    ></textarea>
+
+    <div class="actions">
+      <button class="primary" id="runCouncilButton">Run AI Council</button>
+      <button class="secondary" id="clearButton">Clear</button>
     </div>
 
-    <div class="panel">
-      <h2>Council responses</h2>
-      <p class="desc">Individual specialist responses and the final reviewed answer.</p>
-      <div id="resultsContainer">
-        <p class="desc">Your Council results will appear here.</p>
+    <div id="runStatus" class="status"></div>
+
+    <div class="stats">
+      <div class="stat">
+        <strong id="modelCount">0</strong>
+        <span>Models available</span>
+      </div>
+      <div class="stat">
+        <strong>5</strong>
+        <span>AI specialists</span>
+      </div>
+      <div class="stat">
+        <strong>1</strong>
+        <span>Final reviewer</span>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section id="settingsSection" class="section">
-    <div class="panel">
-      <h2>AI model settings</h2>
-      <p class="desc">Choose six different compatible free models.</p>
-      <div class="actions">
-        <button class="primary" id="refreshModelsButton">Refresh models</button>
-        <button class="secondary" id="autoAssignButton">Auto assign</button>
-        <button class="secondary" id="saveSettingsButton">Save settings</button>
-      </div>
-      <div id="settingsStatus" class="status"></div>
+  <div class="panel">
+    <h2>Council responses</h2>
+    <p class="desc">Individual specialist responses and the final reviewed answer.</p>
+
+    <div id="resultsContainer">
+      <p class="desc">Your Council results will appear here.</p>
     </div>
-    <div class="panel">
-      <h2>Your AI Council</h2>
-      <div class="role-grid" id="roleGrid">
-        <p class="desc">Loading model assignments...</p>
-      </div>
+  </div>
+
+</section>
+
+<!-- SETTINGS -->
+
+<section id="settingsSection" class="section">
+
+  <div class="panel">
+    <h2>AI model settings</h2>
+    <p class="desc">Choose six different compatible free models.</p>
+
+    <div class="actions">
+      <button class="primary" id="refreshModelsButton">Refresh models</button>
+      <button class="secondary" id="autoAssignButton">Auto assign</button>
+      <button class="secondary" id="saveSettingsButton">Save settings</button>
     </div>
-  </section>
 
-  <section id="accountSection" class="section">
-    <div class="panel">
-      <h2>Your Sanche AI account</h2>
-      <p class="desc">Create an account or sign in to manage your membership.</p>
+    <div id="settingsStatus" class="status"></div>
+  </div>
 
-      <div id="signedOutPanel">
-        <div class="account-grid">
-          <div class="account-box">
-            <h3>Create account</h3>
-            <input id="signupName" autocomplete="name" placeholder="Your name">
-            <input id="signupEmail" type="email" autocomplete="email" placeholder="Email address">
-            <input id="signupPassword" type="password" autocomplete="new-password" placeholder="Password (minimum 8 characters)">
-            <button class="primary" id="signupButton">Create account</button>
-          </div>
-          <div class="account-box">
-            <h3>Sign in</h3>
-            <input id="loginEmail" type="email" autocomplete="email" placeholder="Email address">
-            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password">
-            <button class="primary" id="loginButton">Sign in</button>
-          </div>
-        </div>
-      </div>
+  <div class="panel">
+    <h2>Your AI Council</h2>
+    <div class="role-grid" id="roleGrid">
+      <p class="desc">Loading model assignments...</p>
+    </div>
+  </div>
 
-      <div id="signedInPanel" class="hidden">
+</section>
+
+<!-- ACCOUNT -->
+
+<section id="accountSection" class="section">
+
+  <div class="panel">
+    <h2>Your Sanche AI account</h2>
+    <p class="desc">Create an account or sign in to manage your membership.</p>
+
+    <div id="signedOutPanel">
+      <div class="account-grid">
+
         <div class="account-box">
-          <p>Signed in as</p>
-          <strong id="accountEmail">—</strong>
-          <p>Account status: <strong>Authenticated</strong></p>
-          <div class="actions">
-            <button class="secondary" id="logoutButton">Sign out</button>
-          </div>
+          <h3>Create account</h3>
+          <input id="signupName" autocomplete="name" placeholder="Your name">
+          <input id="signupEmail" type="email" autocomplete="email" placeholder="Email address">
+          <input id="signupPassword" type="password" autocomplete="new-password" placeholder="Password (minimum 8 characters)">
+          <button class="primary" id="signupButton">Create account</button>
         </div>
-        <div style="height:18px"></div>
-        <h2>Membership</h2>
-        <p class="desc">Subscription checkout requires the corresponding Stripe backend routes.</p>
-        <div class="plan-grid">
-          <div class="plan-card">
-            <h3>Founding Member</h3>
-            <div class="plan-price">$9 <small>CAD / month</small></div>
-            <p>Founding-member subscription.</p>
-            <button class="primary" id="buyFoundingButton">Choose Founding</button>
-          </div>
-          <div class="plan-card featured">
-            <h3>Pro</h3>
-            <div class="plan-price">$19 <small>CAD / month</small></div>
-            <p>Higher monthly Council usage allowance.</p>
-            <button class="primary" id="buyProButton">Choose Pro</button>
-          </div>
+
+        <div class="account-box">
+          <h3>Sign in</h3>
+          <input id="loginEmail" type="email" autocomplete="email" placeholder="Email address">
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password">
+          <button class="primary" id="loginButton">Sign in</button>
         </div>
+
+      </div>
+    </div>
+
+    <div id="signedInPanel" class="hidden">
+
+      <div class="account-box">
+        <p>Signed in as</p>
+        <strong id="accountEmail">—</strong>
+        <p>Account status: <strong>Authenticated</strong></p>
+
         <div class="actions">
-          <button class="secondary" id="manageBillingButton">Manage billing</button>
+          <button class="secondary" id="logoutButton">Sign out</button>
         </div>
       </div>
-      <div id="accountStatus" class="status"></div>
-    </div>
-  </section>
 
-  <section id="aboutSection" class="section">
-    <div class="panel">
-      <h2>About Sanche AI</h2>
-      <p class="desc">One question. Multiple independent perspectives. One reviewed answer.</p>
-      <div class="result-card"><strong>Analyst</strong><p class="desc">Logic, assumptions and evidence.</p></div>
-      <div class="result-card"><strong>Researcher</strong><p class="desc">Research, context and relevant details.</p></div>
-      <div class="result-card"><strong>Creator</strong><p class="desc">Ideas, approaches and creative possibilities.</p></div>
-      <div class="result-card"><strong>Engineer</strong><p class="desc">Practical implementation and technical solutions.</p></div>
-      <div class="result-card"><strong>Challenger</strong><p class="desc">Risks, weaknesses and alternative perspectives.</p></div>
-      <div class="result-card final-card"><strong>Final Reviewer</strong><p class="desc">Reviews the five specialist responses and prepares the final answer.</p></div>
+      <div style="height:18px"></div>
+
+      <h2>Membership</h2>
+      <p class="desc">Choose a membership plan.</p>
+
+      <div class="plan-grid">
+
+        <div class="plan-card">
+          <h3>Founding Member</h3>
+          <div class="plan-price">$9 <small>CAD / month</small></div>
+          <p>Founding-member subscription.</p>
+          <button class="primary" id="buyFoundingButton">Choose Founding</button>
+        </div>
+
+        <div class="plan-card featured">
+          <h3>Pro</h3>
+          <div class="plan-price">$19 <small>CAD / month</small></div>
+          <p>Higher monthly Council usage allowance.</p>
+          <button class="primary" id="buyProButton">Choose Pro</button>
+        </div>
+
+      </div>
+
+      <div class="actions">
+        <button class="secondary" id="manageBillingButton">Manage billing</button>
+      </div>
+
     </div>
-  </section>
+
+    <div id="accountStatus" class="status"></div>
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="aboutSection" class="section">
+
+  <div class="panel">
+    <h2>About Sanche AI</h2>
+    <p class="desc">One question. Multiple independent perspectives. One reviewed answer.</p>
+
+    <div class="result-card">
+      <strong>Analyst</strong>
+      <p class="desc">Logic, assumptions and evidence.</p>
+    </div>
+
+    <div class="result-card">
+      <strong>Researcher</strong>
+      <p class="desc">Research, context and relevant details.</p>
+    </div>
+
+    <div class="result-card">
+      <strong>Creator</strong>
+      <p class="desc">Ideas, approaches and creative possibilities.</p>
+    </div>
+
+    <div class="result-card">
+      <strong>Engineer</strong>
+      <p class="desc">Practical implementation and technical solutions.</p>
+    </div>
+
+    <div class="result-card">
+      <strong>Challenger</strong>
+      <p class="desc">Risks, weaknesses and alternatives.</p>
+    </div>
+
+    <div class="result-card final-card">
+      <strong>Final Reviewer</strong>
+      <p class="desc">Reviews the five specialist responses and prepares the final answer.</p>
+    </div>
+
+  </div>
+
+</section>
+
 </main>
 
 <footer>
@@ -314,287 +635,1332 @@ footer {
   Built by Sanche Solutions.
 </footer>
 
+
 <script>
 "use strict";
 
 /* =========================================
-   CONFIGURATION
-   No private keys or project URLs here.
+   SANCHE AI — CORE CONFIGURATION
 ========================================= */
 
+// Keep API requests on the same Vercel deployment.
 const API = "";
-const STORAGE_KEY = "sanche-ai-model-assignments";
 
-const ROLES = [
-  {name:"Analyst",description:"Logic, assumptions and evidence"},
-  {name:"Researcher",description:"Research, context and detail"},
-  {name:"Creator",description:"Ideas and creative solutions"},
-  {name:"Engineer",description:"Technical and practical solutions"},
-  {name:"Challenger",description:"Risks, weaknesses and alternatives"},
-  {name:"Final Reviewer",description:"Reviews the specialist responses"}
+const STORAGE_KEY = "sanche_ai_model_assignments_v1";
+
+const COUNCIL_ROLES = [
+  {
+    id: "analyst",
+    name: "Analyst",
+    description: "Logic, assumptions and evidence."
+  },
+  {
+    id: "researcher",
+    name: "Researcher",
+    description: "Research and context."
+  },
+  {
+    id: "creator",
+    name: "Creator",
+    description: "Ideas and creative solutions."
+  },
+  {
+    id: "engineer",
+    name: "Engineer",
+    description: "Technical implementation."
+  },
+  {
+    id: "challenger",
+    name: "Challenger",
+    description: "Risks and alternative perspectives."
+  },
+  {
+    id: "reviewer",
+    name: "Final Reviewer",
+    description: "Reviews the Council's answers."
+  }
 ];
 
 let supabaseClient = null;
-let currentSession = null;
 let availableModels = [];
 let selectedModels = [];
-let councilRunning = false;
-let supabaseReady = false;
+let currentUser = null;
+let initializationComplete = false;
 
-const $ = id => document.getElementById(id);
 
-function setStatus(id,message,type="info") {
-  const el = $(id);
-  if (!el) return;
-  el.textContent = message;
-  el.className = "status show " + type;
+/* =========================================
+   GENERAL HELPERS
+========================================= */
+
+function $(id) {
+  return document.getElementById(id);
+}
+
+function setStatus(id, message, type = "info") {
+  const element = $(id);
+
+  if (!element) return;
+
+  element.textContent = message;
+  element.className = "status show " + type;
 }
 
 function clearStatus(id) {
-  const el = $(id);
-  if (!el) return;
-  el.textContent = "";
-  el.className = "status";
+  const element = $(id);
+
+  if (!element) return;
+
+  element.textContent = "";
+  element.className = "status";
 }
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g,c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-  })[c]);
+  return String(value ?? "").replace(/[&<>"']/g, character => {
+    const replacements = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+
+    return replacements[character];
+  });
 }
 
-async function readJSON(response) {
-  const text = await response.text();
-  try { return text ? JSON.parse(text) : {}; }
-  catch { return {error:text || "Invalid server response"}; }
-}
-
-function errorMessage(data,response) {
-  if (typeof data.error === "string") return data.error;
-  if (data.error?.message) return data.error.message;
-  return data.message || `Request failed (${response.status}).`;
-}
-
-async function apiRequest(path,options={}) {
-  const response = await fetch(API + path,{
+async function apiRequest(path, options = {}) {
+  const response = await fetch(API + path, {
     ...options,
-    headers:{
-      ...(options.body ? {"Content-Type":"application/json"} : {}),
+    headers: {
+      "Content-Type": "application/json",
       ...(options.headers || {})
     }
   });
 
-  const data = await readJSON(response);
+  const text = await response.text();
+
+  let data = {};
+
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    throw new Error("The server returned an invalid response.");
+  }
 
   if (!response.ok) {
-    throw new Error(errorMessage(data,response));
+    throw new Error(
+      data.error ||
+      data.message ||
+      "Request failed with status " + response.status
+    );
   }
 
   return data;
 }
 
-function setLoading(id,loading,label="Please wait...") {
-  const button = $(id);
-  if (!button) return;
-
-  if (loading) {
-    button.dataset.originalText = button.textContent;
-    button.textContent = label;
-    button.disabled = true;
-  } else {
-    button.textContent = button.dataset.originalText || button.textContent;
-    button.disabled = false;
-  }
-}
 
 /* =========================================
    NAVIGATION
 ========================================= */
 
-function showSection(id) {
-  document.querySelectorAll(".section").forEach(section => {
-    section.classList.toggle("active",section.id === id);
-  });
-
+function initializeNavigation() {
   document.querySelectorAll(".nav-btn").forEach(button => {
-    button.classList.toggle("active",button.dataset.section === id);
+    button.addEventListener("click", () => {
+      const target = button.dataset.section;
+
+      if (!target || !$(target)) return;
+
+      document.querySelectorAll(".nav-btn").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      $(target).classList.add("active");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
   });
 }
 
-document.querySelectorAll(".nav-btn").forEach(button => {
-  button.addEventListener("click",() => showSection(button.dataset.section));
-});
 
 /* =========================================
    SUPABASE CONFIGURATION
-   GET /api/config must return:
-   { "supabaseUrl":"...", "publishableKey":"..." }
 ========================================= */
 
 async function initializeSupabase() {
-  if (!window.supabase?.createClient) {
-    throw new Error("Supabase library failed to load.");
+  if (!window.supabase) {
+    throw new Error("Supabase library could not load.");
   }
 
   const config = await apiRequest("/api/config");
 
   if (!config.supabaseUrl || !config.publishableKey) {
-    throw new Error("Supabase public configuration is missing from /api/config.");
+    throw new Error(
+      "Supabase configuration is missing. Check your Vercel environment variables."
+    );
   }
 
-  supabaseClient = window.supabase.createClient(
+  const { createClient } = window.supabase;
+
+  supabaseClient = createClient(
     config.supabaseUrl,
-    config.publishableKey,
-    {
-      auth:{
-        persistSession:true,
-        autoRefreshToken:true,
-        detectSessionInUrl:true
-      }
+    config.publishableKey
+  );
+
+  const {
+    data: { session },
+    error
+  } = await supabaseClient.auth.getSession();
+
+  if (error) throw error;
+
+  currentUser = session?.user || null;
+
+  updateAccountInterface();
+
+  supabaseClient.auth.onAuthStateChange(
+    (_event, session) => {
+      currentUser = session?.user || null;
+
+      updateAccountInterface();
     }
   );
 
-  const {data,error} = await supabaseClient.auth.getSession();
-  if (error) throw error;
-
-  currentSession = data.session;
-  supabaseReady = true;
-  updateAccountUI();
-
-  supabaseClient.auth.onAuthStateChange((_event,session) => {
-    currentSession = session;
-    updateAccountUI();
-  });
+  return true;
 }
 
-function updateAccountUI() {
-  const signedIn = !!currentSession?.user;
-
-  $("signedOutPanel").classList.toggle("hidden",signedIn);
-  $("signedInPanel").classList.toggle("hidden",!signedIn);
-
-  $("accountEmail").textContent =
-    currentSession?.user?.email || "—";
-}
 
 /* =========================================
-   SIGN UP
+   ACCOUNT INTERFACE
+========================================= */
+
+function updateAccountInterface() {
+  const signedIn = Boolean(currentUser);
+
+  $("signedOutPanel")?.classList.toggle(
+    "hidden",
+    signedIn
+  );
+
+  $("signedInPanel")?.classList.toggle(
+    "hidden",
+    !signedIn
+  );
+
+  if ($("accountEmail")) {
+    $("accountEmail").textContent =
+      currentUser?.email || "—";
+  }
+}
+
+
+/* =========================================
+   ACCOUNT REGISTRATION
 ========================================= */
 
 async function signUp() {
-  if (!supabaseReady) {
-    setStatus("accountStatus","Supabase is not connected. Check /api/config.","error");
-    return;
-  }
+  clearStatus("accountStatus");
 
   const name = $("signupName").value.trim();
   const email = $("signupEmail").value.trim();
   const password = $("signupPassword").value;
 
-  if (!name || !email || password.length < 8) {
-    setStatus("accountStatus","Enter your name, a valid email and a password of at least 8 characters.","error");
+  if (!email || !password) {
+    setStatus(
+      "accountStatus",
+      "Enter your email and password.",
+      "error"
+    );
     return;
   }
 
-  setLoading("signupButton",true,"Creating account...");
+  if (password.length < 8) {
+    setStatus(
+      "accountStatus",
+      "Your password must contain at least 8 characters.",
+      "error"
+    );
+    return;
+  }
+
+  if (!supabaseClient) {
+    setStatus(
+      "accountStatus",
+      "Account service is not initialized.",
+      "error"
+    );
+    return;
+  }
+
+  $("signupButton").disabled = true;
+
+  setStatus(
+    "accountStatus",
+    "Creating your account...",
+    "info"
+  );
 
   try {
-    const {data,error} = await supabaseClient.auth.signUp({
-      email,
-      password,
-      options:{
-        data:{full_name:name}
-      }
-    });
+    const { data, error } =
+      await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: name
+          }
+        }
+      });
 
     if (error) throw error;
 
     if (data.session) {
-      currentSession = data.session;
-      updateAccountUI();
-      setStatus("accountStatus","Your account was created successfully.","success");
+      currentUser = data.user;
+      updateAccountInterface();
+
+      setStatus(
+        "accountStatus",
+        "Your account has been created successfully.",
+        "success"
+      );
     } else {
-      setStatus("accountStatus","Account created. Check your email to confirm your address before signing in.","success");
+      setStatus(
+        "accountStatus",
+        "Account created. Check your email to confirm your account before signing in.",
+        "success"
+      );
     }
-  } catch(error) {
-    setStatus("accountStatus",error.message || "Registration failed.","error");
+
+  } catch (error) {
+    setStatus(
+      "accountStatus",
+      error.message || "Account creation failed.",
+      "error"
+    );
+
   } finally {
-    setLoading("signupButton",false);
+    $("signupButton").disabled = false;
   }
 }
 
+
 /* =========================================
-   SIGN IN
+   ACCOUNT LOGIN
 ========================================= */
 
 async function signIn() {
-  if (!supabaseReady) {
-    setStatus("accountStatus","Supabase is not connected. Check /api/config.","error");
-    return;
-  }
+  clearStatus("accountStatus");
 
   const email = $("loginEmail").value.trim();
   const password = $("loginPassword").value;
 
   if (!email || !password) {
-    setStatus("accountStatus","Enter your email and password.","error");
+    setStatus(
+      "accountStatus",
+      "Enter your email and password.",
+      "error"
+    );
     return;
   }
 
-  setLoading("loginButton",true,"Signing in...");
+  if (!supabaseClient) {
+    setStatus(
+      "accountStatus",
+      "Account service is not initialized.",
+      "error"
+    );
+    return;
+  }
+
+  $("loginButton").disabled = true;
+
+  setStatus(
+    "accountStatus",
+    "Signing in...",
+    "info"
+  );
 
   try {
-    const {data,error} = await supabaseClient.auth.signInWithPassword({
-      email,password
-    });
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
 
     if (error) throw error;
 
-    currentSession = data.session;
-    updateAccountUI();
-    setStatus("accountStatus","You are signed in.","success");
-  } catch(error) {
-    setStatus("accountStatus",error.message || "Sign-in failed.","error");
+    currentUser = data.user;
+
+    updateAccountInterface();
+
+    setStatus(
+      "accountStatus",
+      "You are now signed in.",
+      "success"
+    );
+
+  } catch (error) {
+    setStatus(
+      "accountStatus",
+      error.message || "Sign in failed.",
+      "error"
+    );
+
   } finally {
-    setLoading("loginButton",false);
+    $("loginButton").disabled = false;
   }
 }
 
+
 /* =========================================
-   SIGN OUT
+   ACCOUNT LOGOUT
 ========================================= */
 
 async function signOut() {
+  if (!supabaseClient) return;
+
+  $("logoutButton").disabled = true;
+
   try {
-    const {error} = await supabaseClient.auth.signOut();
+    const { error } = await supabaseClient.auth.signOut();
+
     if (error) throw error;
 
-    currentSession = null;
-    updateAccountUI();
-    setStatus("accountStatus","You have signed out.","success");
-  } catch(error) {
-    setStatus("accountStatus",error.message,"error");
+    currentUser = null;
+
+    updateAccountInterface();
+
+    setStatus(
+      "accountStatus",
+      "You have signed out.",
+      "success"
+    );
+
+  } catch (error) {
+    setStatus(
+      "accountStatus",
+      error.message || "Sign out failed.",
+      "error"
+    );
+
+  } finally {
+    $("logoutButton").disabled = false;
   }
 }
 
+
 /* =========================================
-   MODEL LOADING
+   LOAD AVAILABLE AI MODELS
 ========================================= */
 
-function getCompatibleModels() {
-  return availableModels.filter(model =>
-    model &&
-    typeof model.id === "string" &&
-    model.id.endsWith(":free") &&
-    !model.id.includes("~")
+async function loadModels() {
+  setStatus(
+    "settingsStatus",
+    "Loading compatible AI models...",
+    "info"
   );
+
+  try {
+    const response = await apiRequest("/api/models");
+
+    let models = [];
+
+    if (Array.isArray(response)) {
+      models = response;
+    } else if (Array.isArray(response.models)) {
+      models = response.models;
+    } else if (Array.isArray(response.data)) {
+      models = response.data;
+    }
+
+    availableModels = models.filter(model => {
+      const id = model.id || model.model;
+
+      if (!id || typeof id !== "string") return false;
+
+      if (id.includes("~")) return false;
+
+      const promptPrice = Number(
+        model.pricing?.prompt ?? 0
+      );
+
+      const completionPrice = Number(
+        model.pricing?.completion ?? 0
+      );
+
+      return (
+        id.endsWith(":free") ||
+        (promptPrice === 0 && completionPrice === 0)
+      );
+    });
+
+    availableModels = availableModels.filter(
+      (model, index, array) => {
+        const id = model.id || model.model;
+
+        return array.findIndex(item =>
+          (item.id || item.model) === id
+        ) === index;
+      }
+    );
+
+    $("modelCount").textContent =
+      availableModels.length;
+
+    if (availableModels.length === 0) {
+      renderModelAssignments();
+
+      setStatus(
+        "settingsStatus",
+        "No compatible free models were returned. Check your /api/models endpoint.",
+        "error"
+      );
+
+      return;
+    }
+
+    loadSavedAssignments();
+
+    if (selectedModels.length !== 6) {
+      autoAssignModels();
+    }
+
+    renderModelAssignments();
+
+    setStatus(
+      "settingsStatus",
+      availableModels.length +
+      " compatible models loaded.",
+      "success"
+    );
+
+  } catch (error) {
+    $("modelCount").textContent = "0";
+
+    setStatus(
+      "settingsStatus",
+      "Could not load models: " + error.message,
+      "error"
+    );
+
+    renderModelAssignments();
+  }
+}
+
+
+/* =========================================
+   MODEL ASSIGNMENTS
+========================================= */
+
+function getModelId(model) {
+  return model?.id || model?.model || "";
 }
 
 function loadSavedAssignments() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    const saved = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "[]"
+    );
 
-    if (Array.isArray(saved) && saved.length === 6) {
+    if (
+      Array.isArray(saved) &&
+      saved.length === 6 &&
+      saved.every(id =>
+        availableModels.some(model =>
+          getModelId(model) === id
+        )
+      )
+    ) {
       selectedModels = saved;
+      return;
     }
+
+  } catch (error) {
+    console.warn("Could not load saved assignments.", error);
   }
+
+  selectedModels = [];
+}
+
+
+/* =========================================
+   AUTOMATIC MODEL ASSIGNMENT
+========================================= */
+
+function autoAssignModels() {
+  if (availableModels.length === 0) {
+    setStatus(
+      "settingsStatus",
+      "No models are available to assign.",
+      "error"
+    );
+    return;
+  }
+
+  const shuffled = [...availableModels];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [shuffled[i], shuffled[j]] =
+      [shuffled[j], shuffled[i]];
+  }
+
+  selectedModels = [];
+
+  for (let i = 0; i < 6; i++) {
+    selectedModels.push(
+      getModelId(shuffled[i % shuffled.length])
+    );
+  }
+
+  renderModelAssignments();
+
+  setStatus(
+    "settingsStatus",
+    "Six model assignments have been selected. Save your settings to keep them.",
+    "success"
+  );
+}
+
+
+/* =========================================
+   RENDER MODEL ASSIGNMENTS
+========================================= */
+
+function renderModelAssignments() {
+  const container = $("roleGrid");
+
+  if (!container) return;
+
+  if (availableModels.length === 0) {
+    container.innerHTML =
+      '<p class="desc">No models are currently available.</p>';
+    return;
+  }
+
+  container.innerHTML = COUNCIL_ROLES.map(
+    (role, index) => {
+
+      const currentId = selectedModels[index] || "";
+
+      const options = availableModels.map(model => {
+        const id = getModelId(model);
+
+        const name =
+          model.name ||
+          model.id ||
+          id;
+
+        return `
+          <option
+            value="${escapeHTML(id)}"
+            ${id === currentId ? "selected" : ""}
+          >
+            ${escapeHTML(name)}
+          </option>
+        `;
+      }).join("");
+
+      return `
+        <div class="role-card">
+          <div class="role-title">
+            ${escapeHTML(role.name)}
+          </div>
+
+          <div class="role-subtitle">
+            ${escapeHTML(role.description)}
+          </div>
+
+          <select
+            class="model-assignment"
+            data-index="${index}"
+            aria-label="${escapeHTML(role.name)} model"
+          >
+            ${options}
+          </select>
+        </div>
+      `;
+    }
+  ).join("");
+
+  container.querySelectorAll(".model-assignment")
+    .forEach(select => {
+
+      select.addEventListener("change", () => {
+        const index = Number(select.dataset.index);
+
+        selectedModels[index] = select.value;
+      });
+
+    });
+}
+
+
+/* =========================================
+   SAVE MODEL SETTINGS
+========================================= */
+
+function saveModelSettings() {
+  if (selectedModels.length !== 6) {
+    setStatus(
+      "settingsStatus",
+      "Assign all six Council roles first.",
+      "error"
+    );
+    return;
+  }
+
+  const uniqueModels = new Set(selectedModels);
+
+  if (uniqueModels.size !== 6) {
+    setStatus(
+      "settingsStatus",
+      "Choose six different models. Each Council role needs its own model.",
+      "error"
+    );
+    return;
+  }
+
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(selectedModels)
+    );
+
+    setStatus(
+      "settingsStatus",
+      "Your six model assignments have been saved.",
+      "success"
+    );
+
+  } catch (error) {
+    setStatus(
+      "settingsStatus",
+      "Could not save settings in this browser.",
+      "error"
+    );
+  }
+}
+
+
+/* =========================================
+   BUTTON CONNECTIONS
+========================================= */
+
+function initializeCoreButtons() {
+
+  $("signupButton").addEventListener(
+    "click",
+    signUp
+  );
+
+  $("loginButton").addEventListener(
+    "click",
+    signIn
+  );
+
+  $("logoutButton").addEventListener(
+    "click",
+    signOut
+  );
+
+  $("refreshModelsButton").addEventListener(
+    "click",
+    loadModels
+  );
+
+  $("autoAssignButton").addEventListener(
+    "click",
+    autoAssignModels
+  );
+
+  $("saveSettingsButton").addEventListener(
+    "click",
+    saveModelSettings
+  );
+}
+
+
+/* =========================================
+   PART 2 COMPLETE
+========================================= */
+
+// Part 3 will add:
+// - AI Council execution
+// - Five specialist model requests
+// - Final reviewer request
+// - Result rendering
+// - Stripe checkout
+// - Stripe customer portal
+// - Remaining button connections
+// - Final application initialization
+</script>
+
+
+<script>
+"use strict";
+
+/* =========================================
+   SANCHE AI — AI COUNCIL
+========================================= */
+
+async function runCouncil() {
+  const question = $("questionInput").value.trim();
+
+  if (!question) {
+    setStatus(
+      "runStatus",
+      "Enter a question before running the AI Council.",
+      "error"
+    );
+    return;
+  }
+
+  if (selectedModels.length !== 6) {
+    setStatus(
+      "runStatus",
+      "Six AI models must be assigned before running the Council.",
+      "error"
+    );
+    return;
+  }
+
+  if (new Set(selectedModels).size !== 6) {
+    setStatus(
+      "runStatus",
+      "Choose six different AI models in Settings.",
+      "error"
+    );
+    return;
+  }
+
+  const button = $("runCouncilButton");
+
+  button.disabled = true;
+  button.textContent = "Council is thinking...";
+
+  $("resultsContainer").innerHTML = "";
+
+  setStatus(
+    "runStatus",
+    "Your question has been submitted to the AI Council. This may take a moment.",
+    "info"
+  );
+
+  try {
+    const response = await apiRequest("/api/council", {
+      method: "POST",
+      body: JSON.stringify({
+        question,
+        models: selectedModels
+      })
+    });
+
+    renderCouncilResults(response);
+
+    setStatus(
+      "runStatus",
+      "The AI Council has completed its response.",
+      "success"
+    );
+
+  } catch (error) {
+    setStatus(
+      "runStatus",
+      "Council request failed: " + error.message,
+      "error"
+    );
+
+    $("resultsContainer").innerHTML = `
+      <div class="result-card">
+        <strong>Request failed</strong>
+        <p class="result-answer">${escapeHTML(error.message)}</p>
+        <p class="desc">
+          Check your Vercel API route and function logs.
+        </p>
+      </div>
+    `;
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Run AI Council";
+  }
+}
+
+
+/* =========================================
+   COUNCIL RESPONSE HELPERS
+========================================= */
+
+function getResponseText(item) {
+  if (typeof item === "string") {
+    return item;
+  }
+
+  if (!item || typeof item !== "object") {
+    return "";
+  }
+
+  const content =
+    item.content ??
+    item.answer ??
+    item.text ??
+    item.response ??
+    item.output ??
+    "";
+
+  if (typeof content === "string") {
+    return content;
+  }
+
+  if (Array.isArray(content)) {
+    return content.map(part => {
+      if (typeof part === "string") return part;
+
+      return part.text || "";
+    }).join("\n");
+  }
+
+  return "";
+}
+
+function getResponseName(item, index) {
+  if (item && typeof item === "object") {
+    return (
+      item.name ||
+      item.role ||
+      item.specialist ||
+      COUNCIL_ROLES[index]?.name ||
+      "Council Member"
+    );
+  }
+
+  return COUNCIL_ROLES[index]?.name || "Council Member";
+}
+
+function renderResultCard(title, model, answer, failed = false) {
+  const card = document.createElement("div");
+
+  card.className = "result-card";
+
+  const heading = document.createElement("div");
+  heading.className = "result-heading";
+
+  const strong = document.createElement("strong");
+  strong.textContent = title;
+
+  const badge = document.createElement("span");
+  badge.className = "result-badge" + (failed ? " failed" : "");
+  badge.textContent = failed ? "Failed" : "Completed";
+
+  heading.appendChild(strong);
+  heading.appendChild(badge);
+
+  const modelLabel = document.createElement("div");
+  modelLabel.className = "result-model";
+  modelLabel.textContent = model ? "Model: " + model : "";
+
+  const answerElement = document.createElement("div");
+  answerElement.className = "result-answer";
+  answerElement.textContent = answer || "No response was returned.";
+
+  card.appendChild(heading);
+  card.appendChild(modelLabel);
+  card.appendChild(answerElement);
+
+  return card;
+}
+
+
+/* =========================================
+   DISPLAY COUNCIL RESULTS
+========================================= */
+
+function renderCouncilResults(response) {
+  const container = $("resultsContainer");
+
+  container.innerHTML = "";
+
+  let results =
+    response.results ||
+    response.responses ||
+    response.council ||
+    [];
+
+  if (!Array.isArray(results)) {
+    results = [];
+  }
+
+  if (results.length === 0 && response.specialists) {
+    results = Array.isArray(response.specialists)
+      ? response.specialists
+      : Object.values(response.specialists);
+  }
+
+  if (results.length === 0) {
+    const roleKeys = [
+      "analyst",
+      "researcher",
+      "creator",
+      "engineer",
+      "challenger"
+    ];
+
+    results = roleKeys
+      .filter(key => response[key])
+      .map(key => ({
+        role: key,
+        ...(
+          typeof response[key] === "string"
+            ? { answer: response[key] }
+            : response[key]
+        )
+      }));
+  }
+
+  results.forEach((item, index) => {
+    const title = getResponseName(item, index);
+    const answer = getResponseText(item);
+
+    const model =
+      item && typeof item === "object"
+        ? item.model || item.model_id || ""
+        : "";
+
+    const failed =
+      item && typeof item === "object"
+        ? Boolean(item.error)
+        : false;
+
+    container.appendChild(
+      renderResultCard(
+        title,
+        model,
+        answer || (failed ? item.error : ""),
+        failed
+      )
+    );
+  });
+
+  const finalAnswer =
+    response.finalAnswer ||
+    response.final_answer ||
+    response.finalResponse ||
+    response.final_response ||
+    response.final?.content ||
+    response.final?.answer ||
+    response.review?.content ||
+    response.review?.answer ||
+    "";
+
+  const finalModel =
+    response.final?.model ||
+    response.final_model ||
+    response.reviewer_model ||
+    selectedModels[5] ||
+    "";
+
+  if (finalAnswer) {
+    const finalCard = renderResultCard(
+      "Final Reviewed Answer",
+      finalModel,
+      typeof finalAnswer === "string"
+        ? finalAnswer
+        : getResponseText(finalAnswer)
+    );
+
+    finalCard.classList.add("final-card");
+
+    container.appendChild(finalCard);
+
+  } else if (results.length === 0) {
+    container.appendChild(
+      renderResultCard(
+        "Council response",
+        "",
+        "The server returned a response, but no recognized specialist or final answer fields were found."
+      )
+    );
+  }
+
+  if (container.children.length > 0) {
+    container.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+}
+
+
+/* =========================================
+   CLEAR COUNCIL
+========================================= */
+
+function clearCouncil() {
+  $("questionInput").value = "";
+  $("resultsContainer").innerHTML =
+    '<p class="desc">Your Council results will appear here.</p>';
+
+  clearStatus("runStatus");
+}
+
+
+/* =========================================
+   SUPABASE ACCESS TOKEN
+========================================= */
+
+async function getAccessToken() {
+  if (!supabaseClient) {
+    throw new Error("Account service is unavailable.");
+  }
+
+  const {
+    data: { session },
+    error
+  } = await supabaseClient.auth.getSession();
+
+  if (error) throw error;
+
+  if (!session?.access_token) {
+    throw new Error("Please sign in before continuing.");
+  }
+
+  return session.access_token;
+}
+
+
+/* =========================================
+   STRIPE CHECKOUT
+========================================= */
+
+async function startCheckout(plan) {
+  const button =
+    plan === "founding"
+      ? $("buyFoundingButton")
+      : $("buyProButton");
+
+  button.disabled = true;
+
+  setStatus(
+    "accountStatus",
+    "Preparing secure Stripe checkout...",
+    "info"
+  );
+
+  try {
+    const token = await getAccessToken();
+
+    const response = await apiRequest(
+      "/api/stripe/checkout",
+      {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + token
+        },
+        body: JSON.stringify({
+          plan
+        })
+      }
+    );
+
+    if (!response.url) {
+      throw new Error(
+        "The checkout service did not return a Stripe URL."
+      );
+    }
+
+    window.location.assign(response.url);
+
+  } catch (error) {
+    setStatus(
+      "accountStatus",
+      "Checkout failed: " + error.message,
+      "error"
+    );
+
+    button.disabled = false;
+  }
+}
+
+
+/* =========================================
+   STRIPE CUSTOMER PORTAL
+========================================= */
+
+async function openBillingPortal() {
+  const button = $("manageBillingButton");
+
+  button.disabled = true;
+
+  setStatus(
+    "accountStatus",
+    "Opening your billing portal...",
+    "info"
+  );
+
+  try {
+    const token = await getAccessToken();
+
+    const response = await apiRequest(
+      "/api/stripe/portal",
+      {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + token
+        },
+        body: JSON.stringify({})
+      }
+    );
+
+    if (!response.url) {
+      throw new Error(
+        "The billing service did not return a portal URL."
+      );
+    }
+
+    window.location.assign(response.url);
+
+  } catch (error) {
+    setStatus(
+      "accountStatus",
+      "Billing portal failed: " + error.message,
+      "error"
+    );
+
+    button.disabled = false;
+  }
+}
+
+
+/* =========================================
+   CONNECT ALL REMAINING BUTTONS
+========================================= */
+
+function initializeRemainingButtons() {
+
+  $("runCouncilButton").addEventListener(
+    "click",
+    runCouncil
+  );
+
+  $("clearButton").addEventListener(
+    "click",
+    clearCouncil
+  );
+
+  $("buyFoundingButton").addEventListener(
+    "click",
+    () => startCheckout("founding")
+  );
+
+  $("buyProButton").addEventListener(
+    "click",
+    () => startCheckout("pro")
+  );
+
+  $("manageBillingButton").addEventListener(
+    "click",
+    openBillingPortal
+  );
+}
+
+
+/* =========================================
+   APPLICATION INITIALIZATION
+========================================= */
+
+async function initializeSancheAI() {
+
+  initializeNavigation();
+
+  initializeCoreButtons();
+
+  initializeRemainingButtons();
+
+  setStatus(
+    "runStatus",
+    "Initializing Sanche AI...",
+    "info"
+  );
+
+  const results = await Promise.allSettled([
+    initializeSupabase(),
+    loadModels()
+  ]);
+
+  const supabaseResult = results[0];
+  const modelsResult = results[1];
+
+  if (supabaseResult.status === "rejected") {
+    console.error(
+      "Supabase initialization failed:",
+      supabaseResult.reason
+    );
+
+    setStatus(
+      "accountStatus",
+      "Account service could not initialize: " +
+      supabaseResult.reason.message,
+      "error"
+    );
+  }
+
+  if (modelsResult.status === "rejected") {
+    console.error(
+      "Model initialization failed:",
+      modelsResult.reason
+    );
+  }
+
+  initializationComplete = true;
+
+  if (availableModels.length > 0) {
+    setStatus(
+      "runStatus",
+      "Sanche AI is ready. Your AI Council is waiting.",
+      "success"
+    );
+  } else {
+    setStatus(
+      "runStatus",
+      "Sanche AI loaded, but no compatible models are available. Check the model API.",
+      "error"
+    );
+  }
+
+  console.log("Sanche AI initialization complete.");
+}
+
+
+/* =========================================
+   START APPLICATION
+========================================= */
+
+initializeSancheAI().catch(error => {
+  console.error(
+    "Sanche AI initialization error:",
+    error
+  );
+
+  setStatus(
+    "runStatus",
+    "Initialization error: " + error.message,
+    "error"
+  );
+});
+
+</script>
+
+</body>
+</html>
+
+  
+  
