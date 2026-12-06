@@ -7,40 +7,100 @@ const ALLOWED_ORIGINS = [
   "https://sancheaitest1.vercel.app"
 ];
 
-const REQUEST_TIMEOUT = 25000;
+const REQUEST_TIMEOUT = 30000;
+const CATALOG_TIMEOUT = 15000;
 const MAX_OUTPUT_TOKENS = 1200;
 
 const ROLES = [
   {
     name: "Analyst",
-    prompt: "Analyze logically. Identify assumptions, key issues, evidence, and structured solutions."
+    prompt:
+      "Analyze logically. Identify assumptions, key issues, evidence, " +
+      "and structured solutions."
   },
   {
     name: "Researcher",
-    prompt: "Research carefully. Separate established facts, estimates, uncertainty, and claims requiring verification."
+    prompt:
+      "Research carefully. Separate established facts, estimates, " +
+      "uncertainty, and claims requiring verification."
   },
   {
     name: "Creator",
-    prompt: "Think creatively. Generate original ideas, opportunities, and practical possibilities."
+    prompt:
+      "Think creatively. Generate original ideas, opportunities, " +
+      "and practical possibilities."
   },
   {
     name: "Engineer",
-    prompt: "Approach the problem technically. Give systematic, realistic, implementable solutions."
+    prompt:
+      "Approach the problem technically. Give systematic, realistic, " +
+      "implementable solutions."
   },
   {
     name: "Challenger",
-    prompt: "Challenge assumptions. Identify weaknesses, risks, counterarguments, and alternative approaches."
+    prompt:
+      "Challenge assumptions. Identify weaknesses, risks, " +
+      "counterarguments, and alternative approaches."
   }
 ];
 
 const sleep = ms =>
   new Promise(resolve => setTimeout(resolve, ms));
 
+
+/* =====================================
+   RESPONSE HELPERS
+===================================== */
+
 async function readJson(response) {
-  return response.json().catch(() => ({}));
+  const text = await response.text();
+
+  if (!text) return {};
+
+  try {
+    return JSON.parse(text);
+  } catch {
+    return {
+      rawResponse: text.slice(0, 1500)
+    };
+  }
 }
 
-/* MODEL VALIDATION */
+function getErrorMessage(data, status) {
+  const error = data?.error;
+
+  if (typeof error === "string") {
+    return `HTTP ${status}: ${error}`;
+  }
+
+  if (error?.message) {
+    return `HTTP ${status}: ${error.message}`;
+  }
+
+  if (data?.message) {
+    return `HTTP ${status}: ${data.message}`;
+  }
+
+  if (data?.rawResponse) {
+    return `HTTP ${status}: ${data.rawResponse}`;
+  }
+
+  return `HTTP ${status}: Unknown provider error.`;
+}
+
+function getRequestError(error) {
+  if (error?.name === "TimeoutError" ||
+      error?.name === "AbortError") {
+    return "Request timed out while waiting for OpenRouter.";
+  }
+
+  return error?.message || "Unknown request error.";
+}
+
+
+/* =====================================
+   MODEL VALIDATION
+===================================== */
 
 function isFreeTextModel(model) {
   if (!model || typeof model.id !== "string") {
@@ -48,42 +108,79 @@ function isFreeTextModel(model) {
   }
 
   const id = model.id.toLowerCase();
-  const input = model.architecture?.input_modalities;
-  const output = model.architecture?.output_modalities;
 
   if (!id.endsWith(":free")) return false;
-  if (id.includes("toolcall") || id.includes("tool-call")) return false;
+  if (id.startsWith("~")) return false;
 
-  if (Array.isArray(input) && !input.includes("text")) {
+  if (
+    id.includes("toolcall") ||
+    id.includes("tool-call")
+  ) {
     return false;
   }
 
-  if (Array.isArray(output) && !output.includes("text")) {
+  const input = model.architecture?.input_modalities;
+  const output = model.architecture?.output_modalities;
+
+  if (
+    Array.isArray(input) &&
+    !input.includes("text")
+  ) {
+    return false;
+  }
+
+  if (
+    Array.isArray(output) &&
+    !output.includes("text")
+  ) {
     return false;
   }
 
   return true;
 }
 
-/* MODEL CATALOG */
+
+/* =====================================
+   OPENROUTER MODEL CATALOG
+===================================== */
 
 async function getModelCatalog() {
-  const response = await fetch(`${OPENROUTER}/models`, {
-    signal: AbortSignal.timeout(15000)
-  });
+  const response = await fetch(
+    `${OPENROUTER}/models`,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json"
+      },
+      signal: AbortSignal.timeout(CATALOG_TIMEOUT)
+    }
+  );
 
   const data = await readJson(response);
 
   if (!response.ok) {
     throw new Error(
-      `OpenRouter catalog error: HTTP ${response.status}`
+      `OpenRouter catalog error: ${getErrorMessage(data, response.status)}`
     );
   }
 
-  return (data.data || []).filter(isFreeTextModel);
+  if (!Array.isArray(data.data)) {
+    throw new Error(
+      "OpenRouter returned an invalid model catalog."
+    );
+  }
+
+  return data.data
+    .filter(isFreeTextModel)
+    .filter((model, index, array) =>
+      array.findIndex(item => item.id === model.id) === index
+    );
 }
 
-/* MODEL REQUEST */
+
+/* =====================================
+   SEND REQUEST TO ONE MODEL
+===================================== */
 
 async function askModel({
   model,
@@ -97,14 +194,17 @@ async function askModel({
     `${OPENROUTER}/chat/completions`,
     {
       method: "POST",
+
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
         "HTTP-Referer": origin,
         "X-OpenRouter-Title": "Sanche AI"
       },
+
       body: JSON.stringify({
         model,
+
         messages: [
           {
             role: "system",
@@ -115,12 +215,15 @@ async function askModel({
             content: prompt
           }
         ],
+
         temperature: 0.6,
         max_tokens: maxTokens,
+
         provider: {
           allow_fallbacks: true
         }
       }),
+
       signal: AbortSignal.timeout(REQUEST_TIMEOUT)
     }
   );
@@ -128,13 +231,8 @@ async function askModel({
   const data = await readJson(response);
 
   if (!response.ok || data.error) {
-    const providerMessage =
-      data.error?.message ||
-      data.message ||
-      "Unknown OpenRouter provider error.";
-
     throw new Error(
-      `HTTP ${response.status}: ${providerMessage}`
+      getErrorMessage(data, response.status)
     );
   }
 
@@ -146,21 +244,31 @@ async function askModel({
     answer = content.trim();
   } else if (Array.isArray(content)) {
     answer = content
-      .map(item => item.text || "")
+      .map(item =>
+        typeof item === "string"
+          ? item
+          : item?.text || ""
+      )
       .join("\n")
       .trim();
   }
 
   if (!answer) {
+    const finishReason =
+      data.choices?.[0]?.finish_reason || "unknown";
+
     throw new Error(
-      "The provider returned an empty response."
+      `Model returned an empty response. Finish reason: ${finishReason}.`
     );
   }
 
   return answer;
 }
 
-/* MODEL FALLBACK */
+
+/* =====================================
+   MODEL FALLBACK SYSTEM
+===================================== */
 
 async function runWithFallbacks({
   role,
@@ -182,10 +290,16 @@ async function runWithFallbacks({
   const attemptedModels = [];
   const errors = [];
 
-  for (const model of candidates) {
+  for (let index = 0; index < candidates.length; index++) {
+    const model = candidates[index];
+
     attemptedModels.push(model);
 
     try {
+      console.log(
+        `Sanche AI: ${role} trying ${model}`
+      );
+
       const answer = await askModel({
         model,
         system,
@@ -195,11 +309,16 @@ async function runWithFallbacks({
         origin
       });
 
+      console.log(
+        `Sanche AI: ${role} succeeded using ${model}`
+      );
+
       return {
         role,
         model,
         requestedModel: primaryModel,
         answer,
+        response: answer,
         success: true,
         usedFallback: model !== primaryModel,
         attemptedModels,
@@ -207,8 +326,7 @@ async function runWithFallbacks({
       };
 
     } catch (error) {
-      const message =
-        error.message || "Unknown request error.";
+      const message = getRequestError(error);
 
       errors.push({
         model,
@@ -216,10 +334,10 @@ async function runWithFallbacks({
       });
 
       console.error(
-        `Sanche AI ${role} failed on ${model}: ${message}`
+        `Sanche AI ${role} failed: ${model} — ${message}`
       );
 
-      if (attemptedModels.length < candidates.length) {
+      if (index < candidates.length - 1) {
         await sleep(500);
       }
     }
@@ -230,6 +348,7 @@ async function runWithFallbacks({
     model: primaryModel,
     requestedModel: primaryModel,
     answer: "All assigned models failed.",
+    response: "All assigned models failed.",
     success: false,
     usedFallback: false,
     attemptedModels,
@@ -237,7 +356,109 @@ async function runWithFallbacks({
   };
 }
 
-/* MAIN API HANDLER */
+
+/* =====================================
+   BUILD FALLBACK MODELS
+===================================== */
+
+function buildFallbackPool(catalog, selected) {
+  return catalog
+    .map(model => model.id)
+    .filter(id =>
+      !selected.has(id) &&
+      !id.startsWith("~")
+    );
+}
+
+function getFallbacks(pool, index, count = 1) {
+  if (!pool.length) return [];
+
+  const choices = [];
+
+  for (
+    let i = 0;
+    i < pool.length && choices.length < count;
+    i++
+  ) {
+    const candidate =
+      pool[(index + i) % pool.length];
+
+    if (!choices.includes(candidate)) {
+      choices.push(candidate);
+    }
+  }
+
+  return choices;
+}
+
+
+/* =====================================
+   BUILD REVIEWER PROMPT
+===================================== */
+
+function buildReviewerPrompt(question, results) {
+  const successful = results.filter(
+    result => result.success
+  );
+
+  const failed = results.filter(
+    result => !result.success
+  );
+
+  const perspectives = results.map(item => `
+ROLE: ${item.role}
+REQUESTED MODEL: ${item.requestedModel}
+MODEL USED: ${item.model}
+STATUS: ${item.success ? "SUCCESS" : "FAILED"}
+
+RESPONSE:
+${item.success
+  ? item.answer
+  : "This specialist did not return a successful response."}
+
+`).join("\n-----------------------------\n");
+
+  return `
+USER QUESTION:
+
+${question}
+
+COUNCIL PERSPECTIVES:
+
+${perspectives}
+
+SUCCESSFUL SPECIALISTS: ${successful.length}/5
+FAILED SPECIALISTS: ${failed.length}/5
+
+YOUR RESPONSIBILITY:
+
+Produce one balanced, accurate, and useful final verdict.
+
+Include:
+
+1. Strongest shared conclusions.
+2. Important disagreements.
+3. Weak reasoning and unsupported claims.
+4. Practical recommendations.
+5. Limitations caused by failed members.
+6. A clear final takeaway.
+
+IMPORTANT RULES:
+
+- Never invent responses from failed specialists.
+- Never claim all five specialists agreed unless their responses support that.
+- Separate facts, estimates, and predictions.
+- Do not invent statistics, research, or citations.
+- Explain uncertainty.
+- Give practical and actionable recommendations.
+- Be clear about what is known and what still needs verification.
+`;
+}
+
+
+/* =====================================
+   MAIN API HANDLER
+===================================== */
 
 module.exports = async function handler(req, res) {
   const origin = req.headers.origin;
@@ -255,6 +476,8 @@ module.exports = async function handler(req, res) {
     "Content-Type"
   );
 
+  /* CORS VALIDATION */
+
   if (!origin || !ALLOWED_ORIGINS.includes(origin)) {
     return res.status(403).json({
       success: false,
@@ -262,7 +485,10 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  res.setHeader("Access-Control-Allow-Origin", origin);
+  res.setHeader(
+    "Access-Control-Allow-Origin",
+    origin
+  );
 
   if (req.method === "OPTIONS") {
     return res.status(204).end();
@@ -275,9 +501,15 @@ module.exports = async function handler(req, res) {
     });
   }
 
+  /* API KEY */
+
   const apiKey = process.env.OPENROUTER_API_KEY;
 
   if (!apiKey) {
+    console.error(
+      "OPENROUTER_API_KEY is missing."
+    );
+
     return res.status(500).json({
       success: false,
       error: "OPENROUTER_API_KEY is missing from Vercel."
@@ -285,7 +517,23 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const { question, models } = req.body || {};
+    /* REQUEST BODY */
+
+    let body = req.body || {};
+
+    if (typeof body === "string") {
+      try {
+        body = JSON.parse(body);
+      } catch {
+        return res.status(400).json({
+          success: false,
+          error: "Invalid JSON request body."
+        });
+      }
+    }
+
+    const question = body.question;
+    const models = body.models;
 
     /* VALIDATE QUESTION */
 
@@ -300,7 +548,7 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    /* VALIDATE MODEL SELECTION */
+    /* VALIDATE SIX MODEL SELECTIONS */
 
     if (
       !Array.isArray(models) ||
@@ -308,17 +556,22 @@ module.exports = async function handler(req, res) {
       models.some(model =>
         typeof model !== "string" ||
         !model.endsWith(":free") ||
+        model.startsWith("~") ||
         model.length > 200
       ) ||
       new Set(models).size !== 6
     ) {
       return res.status(400).json({
         success: false,
-        error: "Select six unique free model IDs."
+        error: "Select six unique compatible free model IDs."
       });
     }
 
-    /* VERIFY MODELS */
+    console.log(
+      "Sanche AI: Starting Council request."
+    );
+
+    /* LOAD AND VERIFY CATALOG */
 
     const catalog = await getModelCatalog();
 
@@ -338,53 +591,50 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    /* BUILD FALLBACK POOL */
+    /* FALLBACK POOL */
 
     const selected = new Set(models);
 
-    const fallbackPool = catalog
-      .map(model => model.id)
-      .filter(id => !selected.has(id));
+    const fallbackPool = buildFallbackPool(
+      catalog,
+      selected
+    );
 
-    function getFallbacks(index, count = 1) {
-      if (!fallbackPool.length) {
-        return [];
-      }
+    console.log(
+      `Sanche AI: ${catalog.length} compatible models found.`
+    );
 
-      const choices = [];
+    console.log(
+      `Sanche AI: ${fallbackPool.length} fallback models available.`
+    );
 
-      for (
-        let i = 0;
-        i < fallbackPool.length && choices.length < count;
-        i++
-      ) {
-        const candidate =
-          fallbackPool[(index + i) % fallbackPool.length];
-
-        if (!choices.includes(candidate)) {
-          choices.push(candidate);
-        }
-      }
-
-      return choices;
-    }
-
-    /* RUN FIVE SPECIALISTS IN PARALLEL */
+    /* RUN FIVE SPECIALISTS */
 
     const results = await Promise.all(
       ROLES.map((role, index) =>
         runWithFallbacks({
           role: role.name,
+
           primaryModel: models[index],
-          fallbackModels: getFallbacks(index, 1),
+
+          fallbackModels: getFallbacks(
+            fallbackPool,
+            index,
+            1
+          ),
+
           system:
             `You are the ${role.name} of Sanche AI. ` +
             `${role.prompt} ` +
             "Be accurate, clear, practical, and honest. " +
             "Never invent statistics, sources, or facts.",
+
           prompt: question.trim(),
+
           apiKey,
+
           maxTokens: MAX_OUTPUT_TOKENS,
+
           origin
         })
       )
@@ -404,10 +654,20 @@ module.exports = async function handler(req, res) {
 
     /* ALL SPECIALISTS FAILED */
 
-    if (!successful.length) {
+    if (successful.length === 0) {
+      console.error(
+        "Sanche AI: All five specialists failed.",
+        JSON.stringify(
+          results.map(result => ({
+            role: result.role,
+            errors: result.errors
+          }))
+        )
+      );
+
       return res.status(502).json({
         success: false,
-        error: "All five Council members failed.",
+        error: "All five Council members failed. See individual model errors.",
         results,
         successfulCount: 0,
         failedCount: 5,
@@ -415,70 +675,37 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    /* PREPARE REVIEWER INPUT */
-
-    const perspectives = results.map(item => `
-ROLE: ${item.role}
-MODEL REQUESTED: ${item.requestedModel}
-MODEL USED: ${item.model}
-STATUS: ${item.success ? "SUCCESS" : "FAILED"}
-
-RESPONSE:
-${item.success
-  ? item.answer
-  : "This Council member did not provide a successful response."}
-`).join("\n--------------------\n");
-
-    const reviewerPrompt = `
-USER QUESTION:
-${question.trim()}
-
-COUNCIL PERSPECTIVES:
-${perspectives}
-
-${successful.length} of 5 Council members responded successfully.
-${failed.length} of 5 Council members failed.
-
-YOUR RESPONSIBILITY:
-
-Produce one balanced and useful final verdict.
-
-Include:
-
-1. Strongest shared conclusions.
-2. Important disagreements.
-3. Weak reasoning and unsupported claims.
-4. Practical recommendations.
-5. Limitations caused by failed members.
-6. A clear final takeaway.
-
-IMPORTANT RULES:
-
-- Never invent responses from failed members.
-- Never claim all five specialists agreed unless their responses support that.
-- Separate facts, estimates, and predictions.
-- Do not invent statistics, research, or citations.
-- Explain uncertainty.
-- Give practical and actionable recommendations.
-`;
-
     /* RUN FINAL REVIEWER */
 
     const reviewerResult = await runWithFallbacks({
       role: "Final Reviewer",
+
       primaryModel: models[5],
-      fallbackModels: getFallbacks(5, 2),
+
+      fallbackModels: getFallbacks(
+        fallbackPool,
+        5,
+        2
+      ),
+
       system:
         "You are the Final Reviewer of Sanche AI. " +
         "Evaluate the available specialist responses. " +
         "Be balanced, accurate, critical, and transparent.",
-      prompt: reviewerPrompt,
+
+      prompt: buildReviewerPrompt(
+        question.trim(),
+        results
+      ),
+
       apiKey,
+
       maxTokens: 1800,
+
       origin
     });
 
-    /* REVIEWER FAILED — PRESERVE SPECIALIST ANSWERS */
+    /* REVIEWER FAILURE */
 
     if (!reviewerResult.success) {
       const reviewerMessage =
@@ -487,57 +714,78 @@ IMPORTANT RULES:
 
       return res.status(200).json({
         success: true,
+
         results,
+
         reviewer: {
           role: "Final Reviewer",
           model: models[5],
           requestedModel: models[5],
           answer: reviewerMessage,
+          response: reviewerMessage,
           success: false,
           usedFallback: false,
           attemptedModels: reviewerResult.attemptedModels,
           errors: reviewerResult.errors
         },
+
         finalAnswer: reviewerMessage,
+
         successfulCount: successful.length,
         failedCount: failed.length,
+
         complete: false,
+
         warning: "Final Reviewer failed. Specialist responses were preserved."
       });
     }
 
-    /* SUCCESS */
+    /* SUCCESSFUL COUNCIL RESPONSE */
+
+    console.log(
+      "Sanche AI: Final review completed."
+    );
 
     return res.status(200).json({
       success: true,
+
       results,
+
       reviewer: {
         role: "Final Reviewer",
         model: reviewerResult.model,
         requestedModel: models[5],
         answer: reviewerResult.answer,
+        response: reviewerResult.answer,
         success: true,
         usedFallback: reviewerResult.usedFallback,
-        attemptedModels: reviewerResult.attemptedModels
+        attemptedModels: reviewerResult.attemptedModels,
+        errors: reviewerResult.errors
       },
+
       finalAnswer: reviewerResult.answer,
+
       successfulCount: successful.length,
       failedCount: failed.length,
+
       complete: successful.length === 5,
+
       warning: failed.length
         ? `${failed.length} Council member(s) failed.`
         : null
     });
 
   } catch (error) {
+    const message = getRequestError(error);
+
     console.error(
-      "Sanche AI Council error:",
-      error
+      "Sanche AI Council handler error:",
+      message
     );
 
     return res.status(500).json({
       success: false,
-      error: error.message || "AI Council request failed."
+      error: message
     });
   }
 };
