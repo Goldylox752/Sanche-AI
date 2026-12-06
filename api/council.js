@@ -1,5 +1,11 @@
+
 const OPENROUTER = "https://openrouter.ai/api/v1";
-const ALLOWED_ORIGIN = "https://goldylox752.github.io";
+
+const ALLOWED_ORIGINS = [
+  "https://goldylox752.github.io",
+  "https://sancheaitest.vercel.app",
+  "https://sancheaitest1.vercel.app"
+];
 
 const roles = [
   {
@@ -24,13 +30,13 @@ const roles = [
   }
 ];
 
-async function askModel(model, system, prompt, apiKey, maxTokens) {
+async function askModel(model, system, prompt, apiKey, maxTokens, origin) {
   const response = await fetch(`${OPENROUTER}/chat/completions`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
-      "HTTP-Referer": ALLOWED_ORIGIN,
+      "HTTP-Referer": origin,
       "X-OpenRouter-Title": "Sanche AI"
     },
     body: JSON.stringify({
@@ -48,7 +54,9 @@ async function askModel(model, system, prompt, apiKey, maxTokens) {
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(data.error?.message || `Provider error ${response.status}`);
+    throw new Error(
+      data.error?.message || `Provider error ${response.status}`
+    );
   }
 
   const answer = data.choices?.[0]?.message?.content;
@@ -63,59 +71,78 @@ async function askModel(model, system, prompt, apiKey, maxTokens) {
 module.exports = async function handler(req, res) {
   const origin = req.headers.origin;
 
-  if (origin !== ALLOWED_ORIGIN) {
-    return res.status(403).json({ error: "Origin not allowed" });
-  }
-
-  res.setHeader("Access-Control-Allow-Origin", ALLOWED_ORIGIN);
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Vary", "Origin");
   res.setHeader("Cache-Control", "no-store");
 
-  if (req.method === "OPTIONS") return res.status(204).end();
+  if (!ALLOWED_ORIGINS.includes(origin)) {
+    return res.status(403).json({
+      error: "Origin not allowed"
+    });
+  }
+
+  res.setHeader("Access-Control-Allow-Origin", origin);
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  if (req.method === "OPTIONS") {
+    return res.status(204).end();
+  }
 
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
+    return res.status(405).json({
+      error: "Method not allowed"
+    });
   }
 
   const apiKey = process.env.OPENROUTER_API_KEY;
 
   if (!apiKey) {
-    return res.status(500).json({ error: "AI engine is not configured." });
+    return res.status(500).json({
+      error: "AI engine is not configured."
+    });
   }
 
   try {
     const { question, models } = req.body || {};
 
-    if (typeof question !== "string" ||
-        !question.trim() ||
-        question.length > 4000) {
-      return res.status(400).json({ error: "Question must contain 1–4000 characters." });
+    if (
+      typeof question !== "string" ||
+      !question.trim() ||
+      question.length > 4000
+    ) {
+      return res.status(400).json({
+        error: "Question must contain 1–4000 characters."
+      });
     }
 
-    if (!Array.isArray(models) || models.length !== 6 ||
-        models.some(model =>
-          typeof model !== "string" ||
-          !model.endsWith(":free") ||
-          model.length > 200
-        ) ||
-        new Set(models).size !== 6) {
+    if (
+      !Array.isArray(models) ||
+      models.length !== 6 ||
+      models.some(model =>
+        typeof model !== "string" ||
+        !model.endsWith(":free") ||
+        model.length > 200
+      ) ||
+      new Set(models).size !== 6
+    ) {
       return res.status(400).json({
         error: "Provide six unique free model IDs."
       });
     }
 
-    // Confirm every selected model is currently listed as a free variant.
+    // Validate the six selected models against the current catalog.
     const catalogResponse = await fetch(`${OPENROUTER}/models`);
+
     if (!catalogResponse.ok) {
       throw new Error("Unable to validate model selection.");
     }
 
     const catalog = await catalogResponse.json();
+
     const available = new Set(
       (catalog.data || [])
-        .filter(m => m.id?.endsWith(":free"))
-        .map(m => m.id)
+        .filter(model => model.id?.endsWith(":free"))
+        .map(model => model.id)
     );
 
     if (models.some(model => !available.has(model))) {
@@ -124,7 +151,7 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // Run all five independent Council members concurrently.
+    // Run five independent Council members concurrently.
     const results = await Promise.all(
       roles.map(async (role, index) => {
         try {
@@ -133,7 +160,8 @@ module.exports = async function handler(req, res) {
             `You are the ${role.name} of Sanche AI. ${role.prompt} Be clear and honest.`,
             question.trim(),
             apiKey,
-            800
+            800,
+            origin
           );
 
           return {
@@ -163,19 +191,30 @@ module.exports = async function handler(req, res) {
     }
 
     const perspectives = results.map(item =>
-      `ROLE: ${item.role}\nMODEL: ${item.model}\nSTATUS: ${item.success ? "SUCCESS" : "FAILED"}\nRESPONSE:\n${item.answer}`
+      `ROLE: ${item.role}
+MODEL: ${item.model}
+STATUS: ${item.success ? "SUCCESS" : "FAILED"}
+RESPONSE:
+${item.answer}`
     ).join("\n\n--------------------\n\n");
 
-    // Sixth model synthesizes the five perspectives.
+    // Sixth model reviews and synthesizes the Council.
     let finalAnswer;
 
     try {
       finalAnswer = await askModel(
         models[5],
         "You are the final Sanche AI Council reviewer. Compare the five perspectives, identify agreement and disagreement, evaluate reasoning, and produce one useful, balanced answer. Do not invent facts or claim independent verification. Disclose failed model responses.",
-        `USER QUESTION:\n${question.trim()}\n\nCOUNCIL RESPONSES:\n${perspectives}\n\nWrite the final unified answer.`,
+        `USER QUESTION:
+${question.trim()}
+
+COUNCIL RESPONSES:
+${perspectives}
+
+Write the final unified answer.`,
         apiKey,
-        1600
+        1600,
+        origin
       );
     } catch (error) {
       return res.status(502).json({
@@ -192,6 +231,8 @@ module.exports = async function handler(req, res) {
     });
 
   } catch (error) {
+    console.error("Council error:", error);
+
     return res.status(500).json({
       error: error.message || "AI Council request failed."
     });
