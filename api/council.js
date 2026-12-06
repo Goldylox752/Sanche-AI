@@ -6,6 +6,10 @@ const ALLOWED_ORIGINS = [
   "https://sancheai.vercel.app",
   "https://sancheaitest.vercel.app",
   "https://sancheaitest1.vercel.app",
+  "https://sancheaitest2.vercel.app",
+  "https://sancheaitest3.vercel.app",
+  "https://sancheaitest4.vercel.app",
+  "https://sancheaitest5.vercel.app",
   "https://goldylox752.github.io"
 ];
 
@@ -19,28 +23,23 @@ const PRO_MONTHLY_RUNS = Number(process.env.PRO_MONTHLY_RUNS || 500);
 const ROLES = [
   {
     name: "Analyst",
-    prompt:
-      "Analyze logically. Identify assumptions, key issues, evidence, and structured solutions."
+    prompt: "Analyze logically. Identify assumptions, key issues, evidence, and structured solutions."
   },
   {
     name: "Researcher",
-    prompt:
-      "Research carefully. Separate established facts, estimates, uncertainty, and claims requiring verification."
+    prompt: "Research carefully. Separate established facts, estimates, uncertainty, and claims requiring verification."
   },
   {
     name: "Creator",
-    prompt:
-      "Think creatively. Generate original ideas, opportunities, and practical possibilities."
+    prompt: "Think creatively. Generate original ideas, opportunities, and practical possibilities."
   },
   {
     name: "Engineer",
-    prompt:
-      "Approach the problem technically. Give systematic, realistic, implementable solutions."
+    prompt: "Approach the problem technically. Give systematic, realistic, implementable solutions."
   },
   {
     name: "Challenger",
-    prompt:
-      "Challenge assumptions. Identify weaknesses, risks, counterarguments, and alternative approaches."
+    prompt: "Challenge assumptions. Identify weaknesses, risks, counterarguments, and alternative approaches."
   }
 ];
 
@@ -95,9 +94,12 @@ function setCors(req, res) {
   );
 
   if (origin && !ALLOWED_ORIGINS.includes(origin)) {
+    console.error("Rejected Council origin:", origin);
+
     res.status(403).json({
       success: false,
-      error: "Origin not allowed."
+      error: "Origin not allowed.",
+      receivedOrigin: origin
     });
 
     return false;
@@ -196,10 +198,8 @@ function getMonthlyLimit(plan) {
   switch (String(plan || "").toLowerCase()) {
     case "founding":
       return FOUNDING_MONTHLY_RUNS;
-
     case "pro":
       return PRO_MONTHLY_RUNS;
-
     default:
       return FREE_MONTHLY_RUNS;
   }
@@ -214,10 +214,7 @@ function isPaidSubscriptionValid(subscription) {
     return true;
   }
 
-  if (
-    status === "canceled" &&
-    subscription.current_period_end
-  ) {
+  if (status === "canceled" && subscription.current_period_end) {
     return (
       new Date(subscription.current_period_end).getTime() >
       Date.now()
@@ -366,9 +363,7 @@ function parseModelId(value) {
     };
   }
 
-  throw new Error(
-    `Unsupported model provider prefix: ${value}`
-  );
+  throw new Error(`Unsupported model provider prefix: ${value}`);
 }
 
 /* =====================================
@@ -379,9 +374,7 @@ async function askGemini(model, system, prompt, maxTokens) {
   const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey) {
-    throw new Error(
-      "GEMINI_API_KEY is missing from Vercel."
-    );
+    throw new Error("GEMINI_API_KEY is missing from Vercel.");
   }
 
   const url =
@@ -444,9 +437,7 @@ async function askOpenRouter(model, system, prompt, maxTokens, origin) {
   const apiKey = process.env.OPENROUTER_API_KEY;
 
   if (!apiKey) {
-    throw new Error(
-      "OPENROUTER_API_KEY is missing from Vercel."
-    );
+    throw new Error("OPENROUTER_API_KEY is missing from Vercel.");
   }
 
   const response = await fetchWithTimeout(
@@ -462,14 +453,8 @@ async function askOpenRouter(model, system, prompt, maxTokens, origin) {
       body: JSON.stringify({
         model,
         messages: [
-          {
-            role: "system",
-            content: system
-          },
-          {
-            role: "user",
-            content: prompt
-          }
+          { role: "system", content: system },
+          { role: "user", content: prompt }
         ],
         temperature: 0.6,
         max_tokens: maxTokens
@@ -573,10 +558,7 @@ async function runMember(role, modelId, prompt, origin) {
   } catch (error) {
     const message = error.message || "Unknown error";
 
-    console.error(
-      `Sanche AI ${role.name} failed:`,
-      message
-    );
+    console.error(`Sanche AI ${role.name} failed:`, message);
 
     return {
       role: role.name,
@@ -653,6 +635,8 @@ module.exports = async function handler(req, res) {
   if (!setCors(req, res)) return;
 
   if (req.method !== "POST") {
+    res.setHeader("Allow", "POST, OPTIONS");
+
     return res.status(405).json({
       success: false,
       error: "Method not allowed."
@@ -660,13 +644,10 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    // 1. Authenticate the Supabase user.
     const user = await authenticateUser(req);
 
-    // 2. Read membership from the database.
     const membership = await getMembership(user.id);
 
-    // 3. Parse request body.
     let body = req.body || {};
 
     if (typeof body === "string") {
@@ -706,7 +687,6 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // 4. Validate model IDs.
     try {
       models.forEach(parseModelId);
     } catch (error) {
@@ -716,7 +696,6 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // 5. Verify provider API keys.
     const selectedProviders = new Set(
       models.map(model => parseModelId(model).provider)
     );
@@ -741,7 +720,6 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // 6. Atomically consume one monthly Council run.
     const usage = await consumeMonthlyRun(
       user.id,
       membership.limit
@@ -762,10 +740,9 @@ module.exports = async function handler(req, res) {
     const origin = req.headers.origin || "";
 
     console.log(
-      `Sanche AI: User ${user.id} started a Council run.`
+      `Sanche AI: User ${user.id} started a Council run. Origin: ${origin}`
     );
 
-    // 7. Run the five specialists.
     const results = await Promise.all(
       ROLES.map((role, index) =>
         runMember(
@@ -804,7 +781,6 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // 8. Run the Final Reviewer.
     const reviewerPrompt = buildReviewerPrompt(
       question,
       results
@@ -827,7 +803,6 @@ module.exports = async function handler(req, res) {
       ? reviewerResult.answer
       : "The Final Reviewer could not complete the review. The individual specialist responses are available above.";
 
-    // 9. Return results and membership usage.
     return res.status(200).json({
       success: true,
 
@@ -872,4 +847,4 @@ module.exports = async function handler(req, res) {
     });
   }
 };
-    
+      
