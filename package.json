@@ -1,0 +1,13 @@
+
+{
+  "name": "sanche-ai",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
+    "stripe": "^18.4.0"
+  }
+}
