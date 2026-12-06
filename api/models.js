@@ -5,6 +5,10 @@ const ALLOWED_ORIGINS = [
   "https://sancheai.vercel.app",
   "https://sancheaitest.vercel.app",
   "https://sancheaitest1.vercel.app",
+  "https://sancheaitest2.vercel.app",
+  "https://sancheaitest3.vercel.app",
+  "https://sancheaitest4.vercel.app",
+  "https://sancheaitest5.vercel.app",
   "https://goldylox752.github.io"
 ];
 
@@ -15,15 +19,20 @@ function setCors(req, res) {
 
   res.setHeader("Vary", "Origin");
   res.setHeader("Cache-Control", "no-store");
-  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader(
+    "Access-Control-Allow-Methods",
+    "GET, OPTIONS"
+  );
+  res.setHeader(
+    "Access-Control-Allow-Headers",
+    "Content-Type"
+  );
 
   if (origin && !ALLOWED_ORIGINS.includes(origin)) {
     res.status(403).json({
       success: false,
       error: "Origin not allowed.",
-      receivedOrigin: origin,
-      allowedOrigins: ALLOWED_ORIGINS
+      receivedOrigin: origin
     });
     return false;
   }
@@ -75,13 +84,18 @@ async function getGeminiModels() {
     `${GEMINI}/models?key=${encodeURIComponent(key)}`
   );
 
-  const models = (data.models || [])
+  return (data.models || [])
     .filter(model => {
-      const methods = model.supportedGenerationMethods || [];
+      const methods =
+        model.supportedGenerationMethods || [];
+
       const name = model.name || "";
 
       if (!name) return false;
-      if (!methods.includes("generateContent")) return false;
+
+      if (!methods.includes("generateContent")) {
+        return false;
+      }
 
       if (/embedding|aqa|image|tts|veo|robotics/i.test(name)) {
         return false;
@@ -106,8 +120,6 @@ async function getGeminiModels() {
         free: true
       };
     });
-
-  return models;
 }
 
 // ------------------------------------
@@ -116,18 +128,29 @@ async function getGeminiModels() {
 
 function isCompatibleOpenRouterModel(model) {
   const id = model.id || "";
-  const input = model.architecture?.input_modalities || [];
-  const output = model.architecture?.output_modalities || [];
+
+  const input =
+    model.architecture?.input_modalities || [];
+
+  const output =
+    model.architecture?.output_modalities || [];
 
   if (!id.endsWith(":free")) return false;
   if (id.startsWith("~")) return false;
   if (!input.includes("text")) return false;
   if (!output.includes("text")) return false;
-  if (/toolcall|tool-call/i.test(id)) return false;
 
-  const outputLimit = model.top_provider?.max_completion_tokens;
+  if (/toolcall|tool-call/i.test(id)) {
+    return false;
+  }
 
-  if (typeof outputLimit === "number" && outputLimit < 500) {
+  const outputLimit =
+    model.top_provider?.max_completion_tokens;
+
+  if (
+    typeof outputLimit === "number" &&
+    outputLimit < 500
+  ) {
     return false;
   }
 
@@ -171,6 +194,8 @@ module.exports = async function handler(req, res) {
   if (!setCors(req, res)) return;
 
   if (req.method !== "GET") {
+    res.setHeader("Allow", "GET, OPTIONS");
+
     return res.status(405).json({
       success: false,
       error: "Method not allowed."
@@ -178,17 +203,23 @@ module.exports = async function handler(req, res) {
   }
 
   const errors = [];
+
   let geminiModels = [];
   let openRouterModels = [];
 
   // Load Gemini independently.
   try {
     geminiModels = await getGeminiModels();
+
     console.log(
       `Gemini models loaded: ${geminiModels.length}`
     );
   } catch (error) {
-    console.error("Gemini catalog error:", error.message);
+    console.error(
+      "Gemini catalog error:",
+      error.message
+    );
+
     errors.push({
       provider: "Gemini",
       error: error.message
@@ -198,11 +229,16 @@ module.exports = async function handler(req, res) {
   // Load OpenRouter independently.
   try {
     openRouterModels = await getOpenRouterModels();
+
     console.log(
       `OpenRouter models loaded: ${openRouterModels.length}`
     );
   } catch (error) {
-    console.error("OpenRouter catalog error:", error.message);
+    console.error(
+      "OpenRouter catalog error:",
+      error.message
+    );
+
     errors.push({
       provider: "OpenRouter",
       error: error.message
