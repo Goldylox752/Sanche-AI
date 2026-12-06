@@ -1,4 +1,3 @@
-
 const OPENROUTER = "https://openrouter.ai/api/v1";
 
 const allowedOrigins = [
@@ -12,21 +11,16 @@ function isCompatibleModel(model) {
   const input = model.architecture?.input_modalities || [];
   const output = model.architecture?.output_modalities || [];
 
-  // Free text-to-text models only.
   if (!id.endsWith(":free")) return false;
   if (!input.includes("text")) return false;
   if (!output.includes("text")) return false;
-
-  // Exclude tool-call-only models.
   if (/toolcall|tool-call/i.test(id)) return false;
 
-  // Exclude models with no usable output capacity.
   const outputLimit = model.top_provider?.max_completion_tokens;
 
-  if (
-    typeof outputLimit === "number" &&
-    outputLimit < 500
-  ) return false;
+  if (typeof outputLimit === "number" && outputLimit < 500) {
+    return false;
+  }
 
   return true;
 }
@@ -36,23 +30,20 @@ module.exports = async function handler(req, res) {
 
   res.setHeader("Vary", "Origin");
   res.setHeader("Cache-Control", "no-store");
-  res.setHeader(
-    "Access-Control-Allow-Methods",
-    "GET, OPTIONS"
-  );
-  res.setHeader(
-    "Access-Control-Allow-Headers",
-    "Content-Type"
-  );
+  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
-  if (!origin || !allowedOrigins.includes(origin)) {
+  // Reject unapproved website origins, but allow direct browser testing.
+  if (origin && !allowedOrigins.includes(origin)) {
     return res.status(403).json({
       success: false,
       error: "Origin not allowed."
     });
   }
 
-  res.setHeader("Access-Control-Allow-Origin", origin);
+  if (origin) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
 
   if (req.method === "OPTIONS") {
     return res.status(204).end();
@@ -66,18 +57,14 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const response = await fetch(
-      `${OPENROUTER}/models`,
-      {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          "HTTP-Referer": origin,
-          "X-OpenRouter-Title": "Sanche AI"
-        },
-        signal: AbortSignal.timeout(15000)
-      }
-    );
+    const response = await fetch(`${OPENROUTER}/models`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        "X-OpenRouter-Title": "Sanche AI"
+      },
+      signal: AbortSignal.timeout(15000)
+    });
 
     const data = await response.json().catch(() => ({}));
 
@@ -86,7 +73,8 @@ module.exports = async function handler(req, res) {
 
       return res.status(502).json({
         success: false,
-        error: "OpenRouter could not provide the model catalog."
+        error: "OpenRouter could not provide the model catalog.",
+        status: response.status
       });
     }
 
@@ -105,13 +93,9 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    console.log(
-      `Sanche AI loaded ${models.length} compatible free models.`
-    );
+    console.log(`Sanche AI loaded ${models.length} compatible free models.`);
 
-    return res.status(200).json({
-      models
-    });
+    return res.status(200).json({ models });
 
   } catch (error) {
     console.error("Model loading error:", error.message);
