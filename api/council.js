@@ -12,6 +12,10 @@ const ALLOWED_ORIGINS = [
 const REQUEST_TIMEOUT = 30000;
 const MAX_OUTPUT_TOKENS = 1200;
 
+const FREE_MONTHLY_RUNS = Number(process.env.FREE_MONTHLY_RUNS || 5);
+const FOUNDING_MONTHLY_RUNS = Number(process.env.FOUNDING_MONTHLY_RUNS || 100);
+const PRO_MONTHLY_RUNS = Number(process.env.PRO_MONTHLY_RUNS || 500);
+
 const ROLES = [
   {
     name: "Analyst",
@@ -41,6 +45,36 @@ const ROLES = [
 ];
 
 /* =====================================
+   SUPABASE ADMIN CLIENT
+===================================== */
+
+let supabaseAdmin = null;
+
+function getSupabaseAdmin() {
+  if (supabaseAdmin) return supabaseAdmin;
+
+  const url = process.env.SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!url || !serviceKey) {
+    throw new Error(
+      "SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY is missing from Vercel."
+    );
+  }
+
+  const { createClient } = require("@supabase/supabase-js");
+
+  supabaseAdmin = createClient(url, serviceKey, {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false
+    }
+  });
+
+  return supabaseAdmin;
+}
+
+/* =====================================
    CORS
 ===================================== */
 
@@ -49,22 +83,23 @@ function setCors(req, res) {
 
   res.setHeader("Vary", "Origin");
   res.setHeader("Cache-Control", "no-store");
+
   res.setHeader(
     "Access-Control-Allow-Methods",
     "POST, OPTIONS"
   );
+
   res.setHeader(
     "Access-Control-Allow-Headers",
-    "Content-Type"
+    "Content-Type, Authorization"
   );
 
   if (origin && !ALLOWED_ORIGINS.includes(origin)) {
     res.status(403).json({
       success: false,
-      error: "Origin not allowed.",
-      receivedOrigin: origin,
-      allowedOrigins: ALLOWED_ORIGINS
+      error: "Origin not allowed."
     });
+
     return false;
   }
 
@@ -113,6 +148,182 @@ async function fetchWithTimeout(url, options = {}) {
     ...options,
     signal: AbortSignal.timeout(REQUEST_TIMEOUT)
   });
+}
+
+/* =====================================
+   AUTHENTICATION
+===================================== */
+
+async function authenticateUser(req) {
+  const authorization = req.headers.authorization || "";
+
+  if (!authorization.startsWith("Bearer ")) {
+    const error = new Error(
+      "You must sign in to use the AI Council."
+    );
+    error.statusCode = 401;
+    throw error;
+  }
+
+  const token = authorization.slice(7).trim();
+
+  if (!token) {
+    const error = new Error("Missing authentication token.");
+    error.statusCode = 401;
+    throw error;
+  }
+
+  const supabase = getSupabaseAdmin();
+
+  const { data, error } = await supabase.auth.getUser(token);
+
+  if (error || !data?.user) {
+    const authError = new Error(
+      "Your session is invalid or expired. Please sign in again."
+    );
+    authError.statusCode = 401;
+    throw authError;
+  }
+
+  return data.user;
+}
+
+/* =====================================
+   MEMBERSHIP
+===================================== */
+
+function getMonthlyLimit(plan) {
+  switch (String(plan || "").toLowerCase()) {
+    case "founding":
+      return FOUNDING_MONTHLY_RUNS;
+
+    case "pro":
+      return PRO_MONTHLY_RUNS;
+
+    default:
+      return FREE_MONTHLY_RUNS;
+  }
+}
+
+function isPaidSubscriptionValid(subscription) {
+  if (!subscription) return false;
+
+  const status = String(subscription.status || "").toLowerCase();
+
+  if (status === "active" || status === "trialing") {
+    return true;
+  }
+
+  if (
+    status === "canceled" &&
+    subscription.current_period_end
+  ) {
+    return (
+      new Date(subscription.current_period_end).getTime() >
+      Date.now()
+    );
+  }
+
+  return false;
+}
+
+async function getMembership(userId) {
+  const supabase = getSupabaseAdmin();
+
+  const { data, error } = await supabase
+    .from("subscriptions")
+    .select("status, plan, current_period_end")
+    .eq("user_id", userId)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Subscription lookup failed:", error.message);
+    throw new Error("Could not verify your membership.");
+  }
+
+  if (!data || !isPaidSubscriptionValid(data)) {
+    return {
+      plan: "free",
+      status: "free",
+      limit: getMonthlyLimit("free")
+    };
+  }
+
+  const plan = String(data.plan || "").toLowerCase();
+
+  if (plan !== "founding" && plan !== "pro") {
+    return {
+      plan: "free",
+      status: "free",
+      limit: getMonthlyLimit("free")
+    };
+  }
+
+  return {
+    plan,
+    status: data.status,
+    limit: getMonthlyLimit(plan)
+  };
+}
+
+/* =====================================
+   MONTHLY USAGE
+===================================== */
+
+function currentUsageMonth() {
+  const now = new Date();
+
+  return [
+    now.getUTCFullYear(),
+    String(now.getUTCMonth() + 1).padStart(2, "0"),
+    "01"
+  ].join("-");
+}
+
+async function consumeMonthlyRun(userId, limit) {
+  const supabase = getSupabaseAdmin();
+  const month = currentUsageMonth();
+
+  const { data, error } = await supabase.rpc(
+    "consume_council_run",
+    {
+      p_user_id: userId,
+      p_month: month,
+      p_monthly_limit: limit
+    }
+  );
+
+  if (error) {
+    console.error("Usage counter failed:", error.message);
+    throw new Error(
+      "Could not verify your monthly Council usage."
+    );
+  }
+
+  if (data === null) {
+    const { data: usage, error: usageError } = await supabase
+      .from("monthly_usage")
+      .select("council_runs")
+      .eq("user_id", userId)
+      .eq("month", month)
+      .maybeSingle();
+
+    if (usageError) {
+      throw new Error("Could not retrieve monthly usage.");
+    }
+
+    return {
+      allowed: false,
+      used: usage?.council_runs || limit,
+      limit
+    };
+  }
+
+  return {
+    allowed: true,
+    used: Number(data),
+    limit
+  };
 }
 
 /* =====================================
@@ -449,6 +660,13 @@ module.exports = async function handler(req, res) {
   }
 
   try {
+    // 1. Authenticate the Supabase user.
+    const user = await authenticateUser(req);
+
+    // 2. Read membership from the database.
+    const membership = await getMembership(user.id);
+
+    // 3. Parse request body.
     let body = req.body || {};
 
     if (typeof body === "string") {
@@ -488,7 +706,7 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // Validate all six provider-prefixed model IDs.
+    // 4. Validate model IDs.
     try {
       models.forEach(parseModelId);
     } catch (error) {
@@ -498,7 +716,7 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // Check required provider keys before making requests.
+    // 5. Verify provider API keys.
     const selectedProviders = new Set(
       models.map(model => parseModelId(model).provider)
     );
@@ -523,11 +741,31 @@ module.exports = async function handler(req, res) {
       });
     }
 
+    // 6. Atomically consume one monthly Council run.
+    const usage = await consumeMonthlyRun(
+      user.id,
+      membership.limit
+    );
+
+    if (!usage.allowed) {
+      return res.status(429).json({
+        success: false,
+        error: "You have reached your monthly AI Council limit.",
+        membership: membership.plan,
+        monthlyLimit: usage.limit,
+        usage: usage.used,
+        upgradeMessage:
+          "Upgrade your Sanche AI membership to receive a higher monthly limit."
+      });
+    }
+
     const origin = req.headers.origin || "";
 
-    console.log("Sanche AI: Starting multi-provider Council.");
+    console.log(
+      `Sanche AI: User ${user.id} started a Council run.`
+    );
 
-    // Five independent specialist requests.
+    // 7. Run the five specialists.
     const results = await Promise.all(
       ROLES.map((role, index) =>
         runMember(
@@ -558,11 +796,15 @@ module.exports = async function handler(req, res) {
         results,
         successfulCount: 0,
         failedCount: 5,
-        complete: false
+        complete: false,
+        membership: membership.plan,
+        usage: usage.used,
+        monthlyLimit: usage.limit,
+        remainingRuns: Math.max(0, usage.limit - usage.used)
       });
     }
 
-    // Sixth request: Final Reviewer.
+    // 8. Run the Final Reviewer.
     const reviewerPrompt = buildReviewerPrompt(
       question,
       results
@@ -585,6 +827,7 @@ module.exports = async function handler(req, res) {
       ? reviewerResult.answer
       : "The Final Reviewer could not complete the review. The individual specialist responses are available above.";
 
+    // 9. Return results and membership usage.
     return res.status(200).json({
       success: true,
 
@@ -609,7 +852,12 @@ module.exports = async function handler(req, res) {
           ? `${failed.length} specialist(s) failed.`
           : !reviewerResult.success
             ? "The Final Reviewer failed."
-            : null
+            : null,
+
+      membership: membership.plan,
+      usage: usage.used,
+      monthlyLimit: usage.limit,
+      remainingRuns: Math.max(0, usage.limit - usage.used)
     });
 
   } catch (error) {
@@ -618,10 +866,10 @@ module.exports = async function handler(req, res) {
       error.message
     );
 
-    return res.status(500).json({
+    return res.status(error.statusCode || 500).json({
       success: false,
       error: error.message || "Unexpected server error."
     });
   }
 };
-                    
+    
