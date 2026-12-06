@@ -5,1328 +5,676 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b14">
-
 <title>Sanche AI — One Platform. Every Intelligence.</title>
 <meta name="description" content="Ask one question. Hear multiple AI perspectives. Get one final reviewed answer.">
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root {
-  --bg: #080b14;
-  --panel: #101827;
-  --panel2: #151f32;
-  --border: #26344b;
-  --blue: #168bff;
-  --blue2: #47b5ff;
-  --text: #f4f7fc;
-  --muted: #9aa9bd;
-  --green: #38d996;
-  --red: #ff647c;
+  --bg:#080b14;
+  --panel:#101725;
+  --panel2:#151f30;
+  --border:#25344a;
+  --text:#f4f7fb;
+  --muted:#94a3b8;
+  --blue:#3988ff;
+  --blue2:#1765d1;
+  --green:#35d49a;
+  --red:#ff667b;
+  --radius:16px;
 }
-
-* { box-sizing: border-box; }
-
+* { box-sizing:border-box; }
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, Arial, sans-serif;
-  line-height: 1.6;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-
-button, input, textarea, select { font: inherit; }
-
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; }
 header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(8,11,20,.96);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(12px);
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(8,11,20,.94);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
 }
-
-.nav {
-  max-width: 1100px;
-  margin: auto;
-  padding: 14px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
+.header-inner {
+  max-width:1150px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
 }
-
-.logo {
-  font-size: 21px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  white-space: nowrap;
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:19px;
+  font-weight:850;
+  letter-spacing:.5px;
 }
-
-.logo span { color: var(--blue2); }
-
-nav {
-  display: flex;
-  gap: 7px;
+.brand-mark {
+  width:35px;
+  height:35px;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#3988ff,#164bb0);
+  box-shadow:0 0 22px #3988ff55;
 }
-
-nav button {
-  background: transparent;
-  color: var(--muted);
-  border: 0;
-  padding: 9px 13px;
-  border-radius: 9px;
-  cursor: pointer;
+nav { display:flex; gap:7px; flex-wrap:wrap; }
+.nav-btn {
+  color:var(--muted);
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:9px;
+  padding:9px 12px;
 }
-
-nav button.active,
-nav button:hover {
-  background: var(--panel2);
-  color: white;
+.nav-btn:hover,.nav-btn.active {
+  color:white;
+  background:var(--panel2);
+  border-color:var(--border);
 }
-
 main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 38px 20px 80px;
+  max-width:1050px;
+  margin:0 auto;
+  padding:35px 18px 80px;
 }
-
-.hero {
-  text-align: center;
-  padding: 45px 10px 35px;
-}
-
+.hero { text-align:center; margin:22px auto 35px; }
 .eyebrow {
-  color: var(--blue2);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  text-transform: uppercase;
+  display:inline-block;
+  color:#75b2ff;
+  background:#122b4d;
+  border:1px solid #24518a;
+  border-radius:30px;
+  padding:7px 13px;
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:1px;
+  text-transform:uppercase;
 }
-
 h1 {
-  font-size: clamp(34px, 7vw, 58px);
-  line-height: 1.1;
-  margin: 14px 0;
-  letter-spacing: -2px;
+  font-size:clamp(36px,7vw,64px);
+  line-height:1.04;
+  margin:19px 0 12px;
+  letter-spacing:-2px;
 }
-
-h1 span { color: var(--blue2); }
-
+.gradient {
+  background:linear-gradient(90deg,#69b3ff,#3988ff,#9c8bff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
 .hero p {
-  color: var(--muted);
-  max-width: 620px;
-  margin: 15px auto;
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.7;
+  max-width:650px;
+  margin:0 auto;
 }
-
 .panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 22px;
-  margin-bottom: 20px;
+  background:linear-gradient(145deg,#111b2b,#0d1421);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:22px;
+  margin-bottom:18px;
+  box-shadow:0 12px 35px #0002;
 }
-
-.panel h2 {
-  font-size: 19px;
-  margin: 0 0 7px;
+.panel h2 { margin:0 0 8px; font-size:20px; }
+.panel-description {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:0 0 18px;
 }
-
-.subtext {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 0 0 18px;
+label {
+  display:block;
+  color:#cbd5e1;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:8px;
 }
-
-textarea {
-  width: 100%;
-  min-height: 145px;
-  resize: vertical;
-  background: #080e1b;
-  color: white;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 15px;
-  outline: none;
+textarea,input,select {
+  width:100%;
+  background:#080e19;
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:13px 14px;
+  outline:none;
 }
-
-textarea:focus, select:focus {
-  border-color: var(--blue);
+textarea { min-height:145px; resize:vertical; line-height:1.6; }
+textarea:focus,input:focus,select:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #3988ff20;
 }
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 15px;
+button.primary {
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:12px 18px;
+  font-weight:800;
 }
-
-.btn {
-  border: 0;
-  border-radius: 10px;
-  padding: 11px 17px;
-  font-weight: 750;
-  cursor: pointer;
+button.secondary {
+  color:#dbeafe;
+  background:#18263a;
+  border:1px solid #30445f;
+  border-radius:10px;
+  padding:11px 15px;
+  font-weight:700;
 }
-
-.primary {
-  background: linear-gradient(135deg, #0879ee, #27a8ff);
-  color: white;
+button.danger {
+  color:#ff9baa;
+  background:#351925;
+  border:1px solid #713044;
+  border-radius:10px;
+  padding:11px 15px;
 }
-
-.secondary {
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  color: white;
-}
-
-.btn:disabled {
-  opacity: .55;
-  cursor: not-allowed;
-}
-
+button:disabled { opacity:.5; cursor:not-allowed; }
+.actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:13px; }
 .status {
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: 13px;
-  overflow-wrap: anywhere;
+  margin-top:13px;
+  padding:11px 13px;
+  border-radius:9px;
+  background:#111c2b;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  display:none;
 }
-
-.status.success { color: var(--green); }
-.status.error { color: var(--red); }
-
-.provider-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: 12px;
-  margin-bottom: 20px;
+.status.show { display:block; }
+.status.success { color:#7ce7bd; border:1px solid #23694e; }
+.status.error { color:#ff9baa; border:1px solid #713044; }
+.status.info { color:#9bc8ff; border:1px solid #24518a; }
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:17px;
 }
-
-.provider {
-  background: #0b1322;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 15px;
+.stat {
+  background:#0a1220;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:13px;
+  text-align:center;
 }
-
-.provider strong { display: block; }
-
-.provider small {
-  color: var(--muted);
-  display: block;
-  margin-top: 4px;
+.stat strong { display:block; font-size:20px; color:#80baff; }
+.stat span { color:var(--muted); font-size:11px; }
+.role-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
 }
-
-.provider-state {
-  display: inline-block;
-  margin-top: 10px;
-  font-size: 12px;
-  color: var(--muted);
+.role-card {
+  background:#0b1320;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+  min-width:0;
 }
-
-.provider-state.connected { color: var(--green); }
-.provider-state.failed { color: var(--red); }
-
-.model-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: 14px;
-}
-
-.model-field label {
-  display: block;
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 7px;
-}
-
-select {
-  width: 100%;
-  background: #080e1b;
-  color: white;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 11px;
-  outline: none;
-  min-width: 0;
-}
-
-.results {
-  display: none;
-  margin-top: 25px;
-}
-
+.role-title { font-weight:800; margin-bottom:5px; }
+.role-subtitle { color:var(--muted); font-size:12px; margin-bottom:12px; }
+.role-card select { font-size:12px; }
 .result-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 18px;
-  margin-bottom: 13px;
-  overflow-wrap: anywhere;
+  background:#0b1320;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+  margin-top:13px;
+  overflow-wrap:anywhere;
 }
-
-.result-card h3 {
-  margin: 0 0 5px;
-  color: var(--blue2);
-  font-size: 16px;
+.result-heading {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom:10px;
 }
-
-.result-meta {
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 12px;
+.result-heading strong { font-size:15px; }
+.result-model { color:var(--muted); font-size:11px; }
+.result-answer { color:#d5deeb; white-space:pre-wrap; line-height:1.7; font-size:14px; }
+.result-badge {
+  font-size:11px;
+  border-radius:20px;
+  padding:5px 9px;
+  background:#153c30;
+  color:#7ce7bd;
 }
-
-.result-content {
-  white-space: pre-wrap;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-
+.result-badge.failed { background:#3b1b27; color:#ff9baa; }
 .final-card {
-  border-color: var(--blue);
-  background: linear-gradient(145deg, #101d32, #101827);
+  border:1px solid #2867b4;
+  background:linear-gradient(145deg,#10223b,#101827);
 }
-
-.final-card h3 { color: #72c5ff; }
-
-.section { display: none; }
-.section.active { display: block; }
-
+.final-card .result-heading strong { color:#8fc3ff; }
+.section { display:none; }
+.section.active { display:block; }
+.hidden { display:none !important; }
+.account-grid,.plan-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.account-box,.plan-card {
+  background:#0b1320;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+}
+.plan-card.featured { border-color:#3988ff; }
+.plan-price { font-size:28px; font-weight:850; margin:12px 0; }
+.plan-price small { color:var(--muted); font-size:12px; font-weight:500; }
+.plan-card p,.account-box p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+.plan-card button { width:100%; margin-top:10px; }
+.account-box button { margin-top:8px; }
+.auth-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+.auth-grid input { margin-bottom:10px; }
 footer {
-  text-align: center;
-  color: var(--muted);
-  padding: 25px 15px;
-  border-top: 1px solid var(--border);
-  font-size: 12px;
+  border-top:1px solid var(--border);
+  padding:25px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
 }
-
 @media(max-width:650px) {
-  .nav { padding: 12px; }
-  .logo { font-size: 17px; }
-  nav { gap: 2px; }
-  nav button { padding: 8px; font-size: 12px; }
-  main { padding: 20px 13px 60px; }
-  .hero { padding: 35px 5px 25px; }
-  .panel { padding: 16px; }
-  .model-grid, .provider-grid { grid-template-columns: 1fr; }
+  .header-inner { align-items:flex-start; flex-direction:column; }
+  nav { width:100%; }
+  .nav-btn { flex:1; padding:9px 7px; font-size:12px; }
+  main { padding:25px 13px 55px; }
+  .panel { padding:17px; }
+  .role-grid,.account-grid,.plan-grid,.auth-grid { grid-template-columns:1fr; }
+  .stats { gap:6px; }
+  .stat { padding:10px 5px; }
+  .stat strong { font-size:17px; }
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <div class="nav">
-    <div class="logo">SANCHE <span>AI</span></div>
-
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <span>SANCHE <span class="gradient">AI</span></span>
+    </div>
     <nav>
-      <button class="active" data-tab="council">Council</button>
-      <button data-tab="settings">Settings</button>
-      <button data-tab="about">About</button>
+      <button class="nav-btn active" data-section="councilSection">Council</button>
+      <button class="nav-btn" data-section="settingsSection">Settings</button>
+      <button class="nav-btn" data-section="accountSection">Account</button>
+      <button class="nav-btn" data-section="aboutSection">About</button>
     </nav>
   </div>
 </header>
 
 <main>
+  <section class="hero">
+    <span class="eyebrow">The AI Council</span>
+    <h1>One platform.<br><span class="gradient">Every intelligence.</span></h1>
+    <p>Ask one question. Hear multiple AI perspectives. Get one final reviewed answer.</p>
+  </section>
 
-<!-- COUNCIL PAGE -->
-<section id="council" class="section active">
-
-  <div class="hero">
-    <div class="eyebrow">Multi-model AI intelligence</div>
-
-    <h1>
-      One platform.<br>
-      <span>Every intelligence.</span>
-    </h1>
-
-    <p>
-      Ask one question. Hear multiple AI perspectives.
-      Get one final reviewed answer.
-    </p>
-  </div>
-
-  <div class="panel">
-    <h2>Ask the AI Council</h2>
-
-    <p class="subtext">
-      Six AI models. Five independent specialists. One final reviewer.
-    </p>
-
-    <textarea
-      id="question"
-      placeholder="Ask the AI Council anything..."
-    ></textarea>
-
-    <div class="actions">
-      <button
-        class="btn primary"
-        id="runButton"
-        onclick="runCouncil()"
-      >
-        Run AI Council
-      </button>
-
-      <button
-        class="btn secondary"
-        onclick="clearCouncil()"
-      >
-        Clear
-      </button>
+  <!-- COUNCIL -->
+  <section id="councilSection" class="section active">
+    <div class="panel">
+      <h2>Ask the AI Council</h2>
+      <p class="panel-description">Six AI models work together: five specialist perspectives and one final reviewer.</p>
+      <label for="questionInput">Your question</label>
+      <textarea id="questionInput" maxlength="4000" placeholder="Ask the Council anything..."></textarea>
+      <div class="actions">
+        <button class="primary" id="runCouncilButton">Run AI Council</button>
+        <button class="secondary" id="clearButton">Clear</button>
+      </div>
+      <div id="runStatus" class="status"></div>
+      <div class="stats">
+        <div class="stat"><strong id="modelCount">0</strong><span>Models available</span></div>
+        <div class="stat"><strong>5</strong><span>AI specialists</span></div>
+        <div class="stat"><strong>1</strong><span>Final reviewer</span></div>
+      </div>
     </div>
 
-    <div id="runStatus" class="status">
-      Loading available AI models...
+    <div class="panel">
+      <h2>Council responses</h2>
+      <p class="panel-description">Each specialist analyzes your question from a different perspective.</p>
+      <div id="resultsContainer">
+        <p class="panel-description">Your Council results will appear here.</p>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div id="results" class="results">
-    <h2>AI Council Results</h2>
-    <div id="resultSummary" class="subtext"></div>
-    <div id="resultCards"></div>
-  </div>
+  <!-- SETTINGS -->
+  <section id="settingsSection" class="section">
+    <div class="panel">
+      <h2>AI model settings</h2>
+      <p class="panel-description">Choose six different compatible models. The first five are specialists; the sixth is the final reviewer.</p>
+      <div class="actions">
+        <button class="primary" id="refreshModelsButton">Refresh models</button>
+        <button class="secondary" id="autoAssignButton">Auto assign</button>
+        <button class="secondary" id="saveSettingsButton">Save settings</button>
+      </div>
+      <div id="settingsStatus" class="status"></div>
+    </div>
 
-</section>
+    <div class="panel">
+      <h2>Your AI Council</h2>
+      <div class="role-grid" id="roleGrid">
+        <p class="panel-description">Loading model assignments...</p>
+      </div>
+    </div>
+  </section>
 
-<!-- SETTINGS PAGE -->
-<section id="settings" class="section">
+  <!-- ACCOUNT -->
+  <section id="accountSection" class="section">
+    <div class="panel">
+      <h2>Your Sanche AI account</h2>
+      <p class="panel-description">Create an account or sign in to manage your membership.</p>
 
-  <div class="hero">
-    <div class="eyebrow">Configuration</div>
-
-    <h1>
-      AI Council <span>Settings</span>
-    </h1>
-
-    <p>Choose which AI models participate in your Council.</p>
-  </div>
-
-  <div class="panel">
-    <h2>Connected AI Providers</h2>
-
-    <p class="subtext">
-      Sanche AI supports Google Gemini and OpenRouter.
-    </p>
-
-    <div class="provider-grid">
-
-      <div class="provider">
-        <strong>Google Gemini</strong>
-        <small>Google AI models</small>
-        <span id="geminiStatus" class="provider-state">
-          Checking...
-        </span>
+      <div id="signedOutPanel">
+        <div class="auth-grid">
+          <div class="account-box">
+            <h3>Create account</h3>
+            <input id="signupName" type="text" autocomplete="name" placeholder="Your name">
+            <input id="signupEmail" type="email" autocomplete="email" placeholder="Email address">
+            <input id="signupPassword" type="password" autocomplete="new-password" placeholder="Password (minimum 8 characters)">
+            <button class="primary" id="signupButton">Create account</button>
+          </div>
+          <div class="account-box">
+            <h3>Sign in</h3>
+            <input id="loginEmail" type="email" autocomplete="email" placeholder="Email address">
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password">
+            <button class="primary" id="loginButton">Sign in</button>
+          </div>
+        </div>
       </div>
 
-      <div class="provider">
-        <strong>OpenRouter</strong>
-        <small>Multiple AI model providers</small>
-        <span id="openrouterStatus" class="provider-state">
-          Checking...
-        </span>
+      <div id="signedInPanel" class="hidden">
+        <div class="account-box">
+          <p>Signed in as</p>
+          <strong id="accountEmail">—</strong>
+          <p>Membership: <strong id="membershipStatus">Free</strong></p>
+          <p>Plan: <strong id="membershipPlan">Free</strong></p>
+          <p>Monthly Council runs: <strong id="usageCount">—</strong></p>
+          <div class="actions">
+            <button class="secondary" id="refreshAccountButton">Refresh account</button>
+            <button class="danger" id="logoutButton">Sign out</button>
+          </div>
+        </div>
+
+        <div style="height:18px"></div>
+
+        <h2>Choose your membership</h2>
+        <p class="panel-description">Upgrade to support the platform and unlock paid membership features as they become available.</p>
+
+        <div class="plan-grid">
+          <div class="plan-card">
+            <h3>Founding Member</h3>
+            <div class="plan-price">$9 <small>CAD / month</small></div>
+            <p>Support the launch of Sanche AI and get founding-member access as the platform grows.</p>
+            <button class="primary" id="buyFoundingButton">Choose Founding</button>
+          </div>
+          <div class="plan-card featured">
+            <h3>Pro</h3>
+            <div class="plan-price">$19 <small>CAD / month</small></div>
+            <p>For users who want a more powerful AI Council experience as Pro features become available.</p>
+            <button class="primary" id="buyProButton">Choose Pro</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="secondary" id="manageBillingButton">Manage billing</button>
+        </div>
       </div>
 
+      <div id="accountStatus" class="status"></div>
     </div>
+  </section>
 
-    <div id="modelCount" class="subtext">
-      Loading model catalogue...
+  <!-- ABOUT -->
+  <section id="aboutSection" class="section">
+    <div class="panel">
+      <h2>About Sanche AI</h2>
+      <p class="panel-description">Sanche AI brings multiple AI perspectives together in one collaborative workflow.</p>
+      <div class="result-card">
+        <strong>Analyst</strong>
+        <p class="panel-description">Examines logic, assumptions, evidence and structure.</p>
+      </div>
+      <div class="result-card">
+        <strong>Researcher</strong>
+        <p class="panel-description">Explores information, context and relevant details.</p>
+      </div>
+      <div class="result-card">
+        <strong>Creator</strong>
+        <p class="panel-description">Develops ideas, approaches and creative possibilities.</p>
+      </div>
+      <div class="result-card">
+        <strong>Engineer</strong>
+        <p class="panel-description">Focuses on practical implementation and technical solutions.</p>
+      </div>
+      <div class="result-card">
+        <strong>Challenger</strong>
+        <p class="panel-description">Tests assumptions, identifies weaknesses and challenges conclusions.</p>
+      </div>
+      <div class="result-card final-card">
+        <strong>Final Reviewer</strong>
+        <p class="panel-description">Reviews the specialist responses and prepares the final answer.</p>
+      </div>
     </div>
-
-    <div id="providerErrors" class="status"></div>
-  </div>
-
-  <div class="panel">
-    <h2>Model Assignments</h2>
-
-    <p class="subtext">
-      Select six different models. Gemini and OpenRouter models can be mixed.
-    </p>
-
-    <div class="model-grid" id="modelSelectors">
-      <div class="subtext">Loading model selectors...</div>
-    </div>
-
-    <div class="actions">
-      <button class="btn primary" onclick="autoAssign()">
-        Auto Assign Models
-      </button>
-
-      <button class="btn secondary" onclick="saveSettings()">
-        Save Settings
-      </button>
-
-      <button class="btn secondary" onclick="loadModels()">
-        Refresh Models
-      </button>
-    </div>
-
-    <div id="settingsStatus" class="status"></div>
-  </div>
-
-</section>
-
-<!-- ABOUT PAGE -->
-<section id="about" class="section">
-
-  <div class="hero">
-    <div class="eyebrow">About the platform</div>
-
-    <h1>Meet <span>Sanche AI</span></h1>
-
-    <p>One platform. Every intelligence.</p>
-  </div>
-
-  <div class="panel">
-    <h2>How the AI Council works</h2>
-
-    <p class="subtext">
-      Sanche AI brings multiple AI models together to examine one question
-      from different perspectives.
-    </p>
-
-    <div class="result-card">
-      <h3>01 — Analyst</h3>
-      Examines logic, assumptions, and key issues.
-    </div>
-
-    <div class="result-card">
-      <h3>02 — Researcher</h3>
-      Examines facts, context, and supporting information.
-    </div>
-
-    <div class="result-card">
-      <h3>03 — Creator</h3>
-      Explores ideas, possibilities, and creative solutions.
-    </div>
-
-    <div class="result-card">
-      <h3>04 — Engineer</h3>
-      Examines practical implementation and technical solutions.
-    </div>
-
-    <div class="result-card">
-      <h3>05 — Challenger</h3>
-      Challenges assumptions and identifies weaknesses and risks.
-    </div>
-
-    <div class="result-card final-card">
-      <h3>06 — Final Reviewer</h3>
-      Reviews the perspectives and prepares the final answer.
-    </div>
-
-  </div>
-
-</section>
-
+  </section>
 </main>
 
 <footer>
-  SANCHE AI · One Platform. Every Intelligence.
+  SANCHE AI · One platform. Every intelligence.<br>
+  Built by Sanche Solutions.
 </footer>
 
 <script>
 "use strict";
 
-/* =========================================
-   BACKEND CONFIGURATION
-   Frontend and API are on sancheaitest1.
-========================================= */
+/* =========================================================
+   CONFIGURATION
+   ========================================================= */
 
 const BACKEND = "https://sancheaitest1.vercel.app";
 
-const MODELS_ENDPOINT = `${BACKEND}/api/models`;
-const COUNCIL_ENDPOINT = `${BACKEND}/api/council`;
+/*
+  Add your Supabase Project URL and PUBLIC Publishable/anon key.
+  Never put your Supabase service-role key or Stripe secret key here.
+*/
+const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY_HERE";
 
-const STORAGE_KEY = "sancheAI_model_assignments";
-
-/* =========================================
-   AI COUNCIL SPECIALISTS
-========================================= */
+const STORAGE_KEY = "sancheAI_model_assignments_v1";
 
 const ROLES = [
-  {
-    name: "Analyst",
-    prompt: "Analyze logically. Identify assumptions, key issues, evidence, and a structured solution."
-  },
-  {
-    name: "Researcher",
-    prompt: "Examine the question carefully. Identify relevant facts, context, evidence, and uncertainty. Do not invent sources."
-  },
-  {
-    name: "Creator",
-    prompt: "Explore creative ideas, alternatives, and useful opportunities. Be original and practical."
-  },
-  {
-    name: "Engineer",
-    prompt: "Focus on technical feasibility, implementation, systems, and practical steps."
-  },
-  {
-    name: "Challenger",
-    prompt: "Challenge assumptions. Identify weaknesses, risks, missing information, and counterarguments."
-  },
-  {
-    name: "Final Reviewer",
-    prompt: "Review all five specialist perspectives. Resolve disagreements, correct errors, identify the strongest conclusions, and produce one clear, balanced, useful final answer."
-  }
+  { name:"Analyst", description:"Logic, assumptions and evidence" },
+  { name:"Researcher", description:"Research, context and detail" },
+  { name:"Creator", description:"Ideas and creative solutions" },
+  { name:"Engineer", description:"Technical and practical solutions" },
+  { name:"Challenger", description:"Risks, weaknesses and alternatives" },
+  { name:"Final Reviewer", description:"Reviews the specialist responses" }
 ];
 
-/* =========================================
-   APPLICATION STATE
-========================================= */
-
+let supabaseClient = null;
+let currentSession = null;
 let availableModels = [];
-let assignments = [];
+let selectedModels = [];
+let councilRunning = false;
 
-let isLoadingModels = false;
-let isRunningCouncil = false;
+/* =========================================================
+   BASIC HELPERS
+   ========================================================= */
 
-/* =========================================
-   GENERAL HELPERS
-========================================= */
+function $(id) {
+  return document.getElementById(id);
+}
 
-function setStatus(id, message, type = "") {
-  const element = document.getElementById(id);
-
+function setStatus(id, message, type = "info") {
+  const element = $(id);
   if (!element) return;
-
   element.textContent = message;
-  element.className = "status " + type;
+  element.className = "status show " + type;
 }
 
-function switchTab(tab) {
+function clearStatus(id) {
+  const element = $(id);
+  if (!element) return;
+  element.textContent = "";
+  element.className = "status";
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function uniqueModels(models) {
+  return [...new Set(models)];
+}
+
+function getModelName(id) {
+  const model = availableModels.find(item => item.id === id);
+  return model ? model.name : id;
+}
+
+function getCompatibleModels() {
+  return availableModels.filter(model =>
+    model &&
+    typeof model.id === "string" &&
+    model.id.length > 0
+  );
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+function showSection(sectionId) {
   document.querySelectorAll(".section").forEach(section => {
-    section.classList.toggle("active", section.id === tab);
+    section.classList.toggle("active", section.id === sectionId);
   });
 
-  document.querySelectorAll("nav button").forEach(button => {
-    button.classList.toggle("active", button.dataset.tab === tab);
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.section === sectionId
+    );
   });
 }
 
-document.querySelectorAll("nav button").forEach(button => {
+document.querySelectorAll(".nav-btn").forEach(button => {
   button.addEventListener("click", () => {
-    switchTab(button.dataset.tab);
+    showSection(button.dataset.section);
   });
 });
 
-async function readJsonResponse(response) {
-  const text = await response.text();
-
-  let data;
-
-  try {
-    data = JSON.parse(text);
-  } catch {
-    throw new Error(
-      `The server returned an invalid response (${response.status}).`
-    );
-  }
-
-  if (!response.ok || data.success === false) {
-    throw new Error(
-      data.error ||
-      data.message ||
-      `Server request failed (${response.status}).`
-    );
-  }
-
-  return data;
-}
-
-/* =========================================
-   MODEL CATALOGUE
-========================================= */
-
-function getCompatibleModels() {
-  return availableModels.filter(model => {
-    if (!model || typeof model.id !== "string") {
-      return false;
-    }
-
-    if (model.id.startsWith("gemini:")) {
-      return true;
-    }
-
-    if (model.id.startsWith("openrouter:")) {
-      return model.id.endsWith(":free");
-    }
-
-    return false;
-  });
-}
-
-function getModelLabel(model) {
-  const provider = model.provider || (
-    model.id.startsWith("gemini:")
-      ? "Gemini"
-      : "OpenRouter"
-  );
-
-  return `${model.name || model.id} — ${provider}`;
-}
-
-async function loadModels() {
-  if (isLoadingModels) return;
-
-  isLoadingModels = true;
-
-  setStatus("runStatus", "Connecting to AI providers...");
-  setStatus("settingsStatus", "Loading model catalogue...");
-
-  try {
-    const response = await fetch(MODELS_ENDPOINT, {
-      method: "GET",
-      headers: {
-        "Accept": "application/json"
-      },
-      cache: "no-store"
-    });
-
-    const data = await readJsonResponse(response);
-
-    if (!Array.isArray(data.models)) {
-      throw new Error("The model API did not return a models array.");
-    }
-
-    availableModels = data.models;
-
-    renderProviderStatus(data);
-    renderModelSelectors();
-
-    const usable = getCompatibleModels();
-
-    setStatus(
-      "runStatus",
-      `${usable.length} compatible models loaded. Your AI Council is ready.`,
-      usable.length >= 6 ? "success" : "error"
-    );
-
-    setStatus(
-      "settingsStatus",
-      `${usable.length} compatible models available.`,
-      usable.length >= 6 ? "success" : "error"
-    );
-
-  } catch (error) {
-    console.error("Model loading error:", error);
-
-    setStatus(
-      "runStatus",
-      `Could not load models: ${error.message}`,
-      "error"
-    );
-
-    setStatus(
-      "settingsStatus",
-      `Connection error: ${error.message}`,
-      "error"
-    );
-
-    document.getElementById("modelSelectors").textContent =
-      "Could not load models. Check your backend deployment and try Refresh Models.";
-
-  } finally {
-    isLoadingModels = false;
-  }
-}
-
-/* =========================================
-   PROVIDER STATUS
-========================================= */
-
-function renderProviderStatus(data) {
-  const providers = data.providers || {};
-
-  const gemini = providers.gemini || {};
-  const openrouter = providers.openrouter || {};
-
-  updateProviderCard(
-    "geminiStatus",
-    gemini.available,
-    gemini.count || 0
-  );
-
-  updateProviderCard(
-    "openrouterStatus",
-    openrouter.available,
-    openrouter.count || 0
-  );
-
-  const compatible = getCompatibleModels();
-
-  document.getElementById("modelCount").textContent =
-    `${compatible.length} compatible models returned by your backend.`;
-
-  const errors = Array.isArray(data.providerErrors)
-    ? data.providerErrors
-    : [];
-
-  document.getElementById("providerErrors").textContent =
-    errors.length
-      ? errors.map(item =>
-          `${item.provider || "Provider"}: ${item.error || "Unknown error"}`
-        ).join(" | ")
-      : "";
-}
-
-function updateProviderCard(id, available, count) {
-  const element = document.getElementById(id);
-
-  if (available) {
-    element.textContent = `Connected · ${count} models`;
-    element.className = "provider-state connected";
-  } else {
-    element.textContent = "Not connected";
-    element.className = "provider-state failed";
-  }
-}
-
-/* =========================================
+/* =========================================================
    MODEL ASSIGNMENTS
-========================================= */
+   ========================================================= */
 
 function loadSavedAssignments() {
   try {
-    const saved = JSON.parse(
-      localStorage.getItem(STORAGE_KEY) || "[]"
-    );
-
-    return Array.isArray(saved) ? saved : [];
-
-  } catch {
-    return [];
-  }
-}
-
-function saveAssignmentsLocally() {
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(assignments)
-  );
-}
-
-function getDefaultAssignments(models) {
-  const selected = [];
-
-  // Prefer Gemini models when available.
-  const geminiModels = models.filter(model =>
-    model.id.startsWith("gemini:")
-  );
-
-  // Then use OpenRouter models if more selections are needed.
-  const openrouterModels = models.filter(model =>
-    model.id.startsWith("openrouter:")
-  );
-
-  const ordered = [...geminiModels, ...openrouterModels];
-
-  for (const model of ordered) {
-    if (selected.length >= 6) break;
-
-    if (!selected.includes(model.id)) {
-      selected.push(model.id);
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (Array.isArray(saved) && saved.length === 6) {
+      selectedModels = saved;
     }
+  } catch (error) {
+    selectedModels = [];
   }
-
-  return selected;
 }
 
-function renderModelSelectors() {
-  const container = document.getElementById("modelSelectors");
-  const models = getCompatibleModels();
-
-  container.innerHTML = "";
-
-  if (models.length < 6) {
-    container.textContent =
-      `Only ${models.length} compatible models were returned. At least six are required.`;
-    return;
-  }
-
-  const saved = loadSavedAssignments();
-
-  const validSaved =
-    saved.length === 6 &&
-    new Set(saved).size === 6 &&
-    saved.every(id =>
-      models.some(model => model.id === id)
-    );
-
-  assignments = validSaved
-    ? saved
-    : getDefaultAssignments(models);
-
-  ROLES.forEach((role, index) => {
-    const field = document.createElement("div");
-    field.className = "model-field";
-
-    const label = document.createElement("label");
-    label.htmlFor = `model-${index}`;
-    label.textContent = `${index + 1}. ${role.name}`;
-
-    const select = document.createElement("select");
-    select.id = `model-${index}`;
-
-    const geminiGroup = document.createElement("optgroup");
-    geminiGroup.label = "Google Gemini";
-
-    const openrouterGroup = document.createElement("optgroup");
-    openrouterGroup.label = "OpenRouter — Free-labelled models";
-
-    models.forEach(model => {
-      const option = document.createElement("option");
-
-      option.value = model.id;
-      option.textContent = getModelLabel(model);
-
-      if (model.id.startsWith("gemini:")) {
-        geminiGroup.appendChild(option);
-      } else {
-        openrouterGroup.appendChild(option);
-      }
-    });
-
-    if (geminiGroup.children.length) {
-      select.appendChild(geminiGroup);
-    }
-
-    if (openrouterGroup.children.length) {
-      select.appendChild(openrouterGroup);
-    }
-
-    select.value = assignments[index];
-
-    select.addEventListener("change", () => {
-      assignments = readAssignmentsFromUI();
-      validateAssignments();
-    });
-
-    field.appendChild(label);
-    field.appendChild(select);
-
-    container.appendChild(field);
-  });
-
-  validateAssignments();
-}
-
-function readAssignmentsFromUI() {
-  return ROLES.map((role, index) => {
-    const select = document.getElementById(`model-${index}`);
-
-    return select ? select.value : "";
-  });
-}
-
-function validateAssignments() {
-  assignments = readAssignmentsFromUI();
-
-  const complete =
-    assignments.length === 6 &&
-    assignments.every(Boolean);
-
-  const unique =
-    new Set(assignments).size === 6;
-
-  if (!complete) {
-    setStatus(
-      "settingsStatus",
-      "Select a model for all six Council roles.",
-      "error"
-    );
-
-    return false;
-  }
-
-  if (!unique) {
-    setStatus(
-      "settingsStatus",
-      "Each Council role must use a different model.",
-      "error"
-    );
-
-    return false;
-  }
-
-  setStatus(
-    "settingsStatus",
-    "Six unique models selected.",
-    "success"
-  );
-
-  return true;
+function saveAssignments() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(selectedModels));
+  setStatus("settingsStatus", "Your six model assignments have been saved on this device.", "success");
 }
 
 function autoAssign() {
   const models = getCompatibleModels();
 
   if (models.length < 6) {
-    setStatus(
-      "settingsStatus",
-      "At least six compatible models are required.",
-      "error"
-    );
-
+    setStatus("settingsStatus", "At least six compatible models are needed.", "error");
     return;
   }
 
-  assignments = getDefaultAssignments(models);
+  selectedModels = models.slice(0, 6).map(model => model.id);
+  renderRoleSelectors();
+  saveAssignments();
+}
+
+function renderRoleSelectors() {
+  const container = $("roleGrid");
+
+  if (!availableModels.length) {
+    container.innerHTML = '<p class="panel-description">No compatible models have loaded yet.</p>';
+    return;
+  }
+
+  const options = availableModels.map(model => {
+    return `<option value="${escapeHTML(model.id)}">${escapeHTML(model.name || model.id)}</option>`;
+  }).join("");
+
+  container.innerHTML = ROLES.map((role, index) => {
+    const selected = selectedModels[index] || "";
+    return `
+      <div class="role-card">
+        <div class="role-title">${escapeHTML(role.name)}</div>
+        <div class="role-subtitle">${escapeHTML(role.description)}</div>
+        <select id="modelSelect${index}" aria-label="${escapeHTML(role.name)} model">
+          ${options}
+        </select>
+      </div>
+    `;
+  }).join("");
 
   ROLES.forEach((role, index) => {
-    const select = document.getElementById(`model-${index}`);
+    const select = $("modelSelect" + index);
+    if (selectedModels[index]) select.value = selectedModels[index];
 
-    if (select) {
-      select.value = assignments[index];
-    }
+    select.addEventListener("change", () => {
+      selectedModels[index] = select.value;
+    });
   });
-
-  validateAssignments();
 }
 
-function saveSettings() {
-  if (!validateAssignments()) return;
+function validateAssignments() {
+  if (selectedModels.length !== 6 || selectedModels.some(model => !model)) {
+    return "Please select a model for all six Council roles.";
+  }
 
-  saveAssignmentsLocally();
+  if (uniqueModels(selectedModels).length !== 6) {
+    return "Each Council role must use a different model.";
+  }
 
-  setStatus(
-    "settingsStatus",
-    "Your six model assignments have been saved.",
-    "success"
-  );
+  return null;
 }
 
-function getSelectedModels() {
-  const selected = readAssignmentsFromUI();
+/* =========================================================
+   LOAD MODELS
+   ========================================================= */
 
-  if (selected.length !== 6 || selected.some(id => !id)) {
-    throw new Error(
-      "Please select a model for all six Council roles."
-    );
-  }
-
-  if (new Set(selected).size !== 6) {
-    throw new Error(
-      "Please select six different models."
-    );
-  }
-
-  return selected;
-}
-
-/* =========================================
-   AI COUNCIL REQUEST
-========================================= */
-
-async function runCouncil() {
-  if (isRunningCouncil) return;
-
-  const question = document.getElementById("question").value.trim();
-  const button = document.getElementById("runButton");
-
-  if (!question) {
-    setStatus(
-      "runStatus",
-      "Please enter a question first.",
-      "error"
-    );
-
-    return;
-  }
-
-  let selectedModels;
+async function loadModels() {
+  setStatus("settingsStatus", "Loading compatible models...", "info");
 
   try {
-    selectedModels = getSelectedModels();
-
-  } catch (error) {
-    setStatus("runStatus", error.message, "error");
-    return;
-  }
-
-  if (selectedModels.length !== 6) {
-    setStatus(
-      "runStatus",
-      "Six model assignments are required.",
-      "error"
-    );
-
-    return;
-  }
-
-  isRunningCouncil = true;
-
-  button.disabled = true;
-  button.textContent = "Council Working...";
-
-  document.getElementById("results").style.display = "block";
-  document.getElementById("resultCards").innerHTML = "";
-  document.getElementById("resultSummary").textContent = "";
-
-  setStatus(
-    "runStatus",
-    "The five AI specialists are analyzing your question. The reviewer will prepare the final verdict..."
-  );
-
-  try {
-    const response = await fetch(COUNCIL_ENDPOINT, {
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
-
-      body: JSON.stringify({
-        question: question,
-        models: selectedModels
-      })
-    });
-
-    const data = await readJsonResponse(response);
-
-    renderCouncilResults(data);
-
-    const successful =
-      Number.isFinite(Number(data.successfulCount))
-        ? Number(data.successfulCount)
-        : null;
-
-    const failed =
-      Number.isFinite(Number(data.failedCount))
-        ? Number(data.failedCount)
-        : null;
-
-    let message = "The AI Council has completed its review.";
-
-    if (successful !== null) {
-      message += ` ${successful} successful responses.`;
-    }
-
-    if (failed !== null && failed > 0) {
-      message += ` ${failed} failed responses.`;
-    }
-
-    setStatus(
-      "runStatus",
-      message,
-      failed > 0 ? "" : "success"
-    );
-
-  } catch (error) {
-    console.error("Council request error:", error);
-
-    setStatus(
-      "runStatus",
-      `Council request failed: ${error.message}`,
-      "error"
-    );
-
-    const container = document.getElementById("resultCards");
-
-    container.innerHTML = "";
-
-    addResultCard(container, {
-      title: "Council Error",
-      content: error.message,
-      failed: true
-    });
-
-  } finally {
-    isRunningCouncil = false;
-
-    button.disabled = false;
-    button.textContent = "Run AI Council";
-  }
-}
-
-/* =========================================
-   DISPLAY COUNCIL RESULTS
-========================================= */
-
-function renderCouncilResults(data) {
-  const container = document.getElementById("resultCards");
-
-  container.innerHTML = "";
-
-  // Support common response formats.
-  const results =
-    Array.isArray(data.results) ? data.results :
-    Array.isArray(data.responses) ? data.responses :
-    Array.isArray(data.specialists) ? data.specialists :
-    [];
-
-  document.getElementById("resultSummary").textContent =
-    `${results.length} specialist responses returned by the Council.`;
-
-  results.forEach((result, index) => {
-    const role =
-      result.role ||
-      result.name ||
-      ROLES[index]?.name ||
-      `Specialist ${index + 1}`;
-
-    const content =
-      result.response ??
-      result.content ??
-      result.answer ??
-      result.text ??
-      result.error ??
-      "No response was returned.";
-
-    addResultCard(container, {
-      title: role,
-      model: result.model || result.modelId || "",
-      content: content,
-      failed: result.success === false || Boolean(result.error)
-    });
-  });
-
-  // Handle the final reviewer.
-  if (data.reviewer) {
-    const reviewer = data.reviewer;
-
-    const reviewerContent =
-      typeof reviewer === "string"
-        ? reviewer
-        : reviewer.response ??
-          reviewer.content ??
-          reviewer.answer ??
-          reviewer.text ??
-          "No reviewer response returned.";
-
-    addResultCard(container, {
-      title: "Final Reviewer",
-      model: typeof reviewer === "object"
-        ? reviewer.model || reviewer.modelId || ""
-        : "",
-      content: reviewerContent,
-      final: true,
-      failed: typeof reviewer === "object" &&
-        (reviewer.success === false || Boolean(reviewer.error))
-    });
-  }
-
-  // Support a separate final answer field.
-  if (data.finalAnswer) {
-    addResultCard(container, {
-      title: "Final Council Verdict",
-      model: "Reviewed Council Answer",
-      content: data.finalAnswer,
-      final: true
-    });
-  }
-
-  // If backend returns a different response structure,
-  // show the actual response instead of displaying a blank page.
-  if (
-    results.length === 0 &&
-    !data.reviewer &&
-    !data.finalAnswer
-  ) {
-    addResultCard(container, {
-      title: "Council Response",
-      content: JSON.stringify(data, null, 2)
-    });
-  }
-}
-
-function addResultCard(container, options) {
-  const card = document.createElement("div");
-
-  card.className =
-    "result-card" + (options.final ? " final-card" : "");
-
-  const heading = document.createElement("h3");
-  heading.textContent = options.title;
-
-  card.appendChild(heading);
-
-  if (options.model) {
-    const meta = document.createElement("div");
-
-    meta.className = "result-meta";
-    meta.textContent = options.model;
-
-    card.appendChild(meta);
-  }
-
-  if (options.failed) {
-    const failed = document.createElement("div");
-
-    failed.className = "result-meta";
-    failed.textContent = "Response failed";
-
-    card.appendChild(failed);
-  }
-
-  const content = document.createElement("div");
-
-  content.className = "result-content";
-
-  content.textContent =
-    typeof options.content === "string"
-      ? options.content
-      : JSON.stringify(options.content, null, 2);
-
-  card.appendChild(content);
-
-  const copyButton = document.createElement("button");
-
-  copyButton.className = "btn secondary";
-  copyButton.style.marginTop = "14px";
-  copyButton.textContent = "Copy Response";
-
-  copyButton.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(content.textContent);
-
-      copyButton.textContent = "Copied!";
-
-      setTimeout(() => {
-        copyButton.textContent = "Copy Response";
-      }, 1500);
-
-    } catch {
-      copyButton.textContent = "Copy unavailable";
-    }
-  });
-
-  card.appendChild(copyButton);
-
-  container.appendChild(card);
-}
-
-/* =========================================
-   CLEAR COUNCIL
-========================================= */
-
-function clearCouncil() {
-  if (isRunningCouncil) return;
-
-  document.getElementById("question").value = "";
-
-  document.getElementById("results").style.display = "none";
-
-  document.getElementById("resultCards").innerHTML = "";
-
-  document.getElementById("resultSummary").textContent = "";
-
-  setStatus(
-    "runStatus",
-    "Ready for your next Council question."
-  );
-}
-
-/* =========================================
-   INITIALIZE APPLICATION
-========================================= */
-
-async function initializeSancheAI() {
-  await loadModels();
-}
-
-initializeSancheAI();
-
-</script>
-
-</body>
-</html>
+    const response = await fetch(BACKEND + "/api/models", {
+      method:"GET",
+      headers:{ "Accept":"application/json" }
+  
