@@ -5,79 +5,344 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b14">
 <title>Sanche AI — One platform. Every intelligence.</title>
+
 <style>
 :root {
-  --bg:#080b14;--panel:#101827;--panel2:#151f32;
-  --blue:#168bff;--cyan:#42c5ff;--text:#f4f7ff;
-  --muted:#91a0b8;--border:#25334b;--green:#36d69a;
+  --bg:#080b14;
+  --panel:#101827;
+  --panel2:#151f32;
+  --blue:#168bff;
+  --cyan:#42c5ff;
+  --text:#f4f7ff;
+  --muted:#91a0b8;
+  --border:#25334b;
+  --green:#36d69a;
+  --red:#ff7777;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,Helvetica,sans-serif;min-height:100vh}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-header{height:68px;padding:0 20px;border-bottom:1px solid var(--border);
-display:flex;align-items:center;justify-content:space-between;
-position:sticky;top:0;background:#080b14f2;z-index:5}
-.brand{font-size:21px;font-weight:800;letter-spacing:-.5px}
-.brand span{color:var(--blue)}
-nav{display:flex;gap:8px}
-.nav-btn{background:transparent;border:1px solid transparent;
-color:var(--muted);padding:10px 13px;border-radius:9px}
-.nav-btn.active,.nav-btn:hover{background:var(--panel2);color:white;
-border-color:var(--border)}
-main{max-width:1050px;margin:auto;padding:32px 18px 60px}
-.page{display:none}
-.page.active{display:block}
-.hero{text-align:center;padding:38px 10px 28px}
-.hero h1{font-size:clamp(32px,6vw,54px);margin:0 0 12px}
-.hero h1 span{color:var(--blue)}
-.hero p{color:var(--muted);line-height:1.6}
-.panel{background:var(--panel);border:1px solid var(--border);
-border-radius:16px;padding:22px;margin:18px 0}
-.panel h2{margin:0 0 15px;font-size:20px}
-textarea{width:100%;min-height:125px;resize:vertical;
-background:#080f1d;border:1px solid var(--border);border-radius:11px;
-padding:15px;color:white;outline:none;line-height:1.5}
-textarea:focus,input:focus,select:focus{border-color:var(--blue)}
-.primary{background:linear-gradient(110deg,#0876ed,#16a5ff);
-color:white;border:0;border-radius:10px;padding:13px 19px;
-font-weight:700}
-.primary:disabled{opacity:.5;cursor:not-allowed}
-.secondary{background:var(--panel2);color:white;
-border:1px solid var(--border);border-radius:9px;padding:11px 15px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.status{font-size:13px;color:var(--muted);margin-top:12px}
-.status.error{color:#ff8585}
-.status.good{color:var(--green)}
-.model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.model-card{background:#0b1220;border:1px solid var(--border);
-border-radius:12px;padding:14px}
-.model-card label{display:block;font-size:13px;color:var(--muted);
-margin-bottom:9px}
-select,input{width:100%;background:#080f1d;color:white;
-border:1px solid var(--border);border-radius:9px;padding:11px}
-.result{background:#0b1220;border:1px solid var(--border);
-border-radius:12px;padding:17px;margin-top:13px;line-height:1.65;
-overflow-wrap:anywhere}
-.result h3{font-size:15px;color:var(--cyan);margin:0 0 10px}
-.result p{white-space:pre-wrap;margin:0}
-.hidden{display:none!important}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
-@media(max-width:600px){
- header{padding:0 12px;height:auto;min-height:65px;flex-wrap:wrap;gap:8px}
- nav{width:100%;justify-content:space-between;padding-bottom:9px}
- .nav-btn{padding:9px 10px;font-size:13px}
- main{padding:18px 12px 40px}
- .panel{padding:16px}
- .model-grid{grid-template-columns:1fr}
- .hero{padding-top:28px}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+}
+
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+
+header {
+  min-height:68px;
+  padding:0 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  background:#080b14f5;
+  z-index:5;
+}
+
+.brand {
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-.5px;
+}
+
+.brand span,.hero h1 span {color:var(--blue)}
+
+nav {display:flex;gap:8px}
+
+.nav-btn {
+  background:transparent;
+  border:1px solid transparent;
+  color:var(--muted);
+  padding:10px 13px;
+  border-radius:9px;
+}
+
+.nav-btn.active,.nav-btn:hover {
+  background:var(--panel2);
+  color:white;
+  border-color:var(--border);
+}
+
+main {
+  max-width:1050px;
+  margin:auto;
+  padding:32px 18px 60px;
+}
+
+.page {display:none}
+.page.active {display:block}
+
+.hero {
+  text-align:center;
+  padding:38px 10px 28px;
+}
+
+.hero h1 {
+  font-size:clamp(32px,6vw,54px);
+  margin:0 0 12px;
+}
+
+.hero p {
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  margin:18px 0;
+}
+
+.panel h2 {
+  margin:0 0 15px;
+  font-size:20px;
+}
+
+textarea {
+  width:100%;
+  min-height:125px;
+  resize:vertical;
+  background:#080f1d;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:15px;
+  color:white;
+  outline:none;
+  line-height:1.5;
+}
+
+textarea:focus,input:focus,select:focus {
+  border-color:var(--blue);
+}
+
+.primary {
+  background:linear-gradient(110deg,#0876ed,#16a5ff);
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:13px 19px;
+  font-weight:700;
+}
+
+.primary:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.secondary {
+  background:var(--panel2);
+  color:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:10px 14px;
+}
+
+.actions {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+
+.status {
+  font-size:13px;
+  color:var(--muted);
+  margin-top:12px;
+  line-height:1.5;
+}
+
+.status.error {color:var(--red)}
+.status.good {color:var(--green)}
+
+.model-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.model-card {
+  background:#0b1220;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+}
+
+.model-card label {
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:9px;
+}
+
+select,input {
+  width:100%;
+  background:#080f1d;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:11px;
+}
+
+.result {
+  background:#0b1220;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+  margin-top:13px;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+}
+
+.result h3 {
+  font-size:16px;
+  color:var(--cyan);
+  margin:0 0 5px;
+}
+
+.result p {
+  white-space:pre-wrap;
+  margin:12px 0 0;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.result-meta {
+  color:var(--muted);
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+
+.result.failed {
+  border-color:#773c48;
+}
+
+.result.failed h3 {color:var(--red)}
+
+.result-top {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.result-actions {
+  display:flex;
+  justify-content:flex-end;
+  margin-top:12px;
+}
+
+.small-btn {
+  background:#151f32;
+  color:var(--cyan);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:8px 11px;
+  font-size:12px;
+}
+
+.final-panel {
+  border:1px solid #176bc0;
+  background:linear-gradient(145deg,#101d32,#0c1423);
+}
+
+.final-heading {
+  color:var(--cyan);
+  font-size:20px;
+  margin:0 0 8px;
+}
+
+.final-subtitle {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.final-answer {
+  white-space:pre-wrap;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+  margin-top:18px;
+  font-size:15px;
+}
+
+.council-label {
+  display:inline-block;
+  color:var(--cyan);
+  background:#102b49;
+  border:1px solid #174b79;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:bold;
+  margin-bottom:14px;
+}
+
+.spinner {
+  display:inline-block;
+  width:15px;
+  height:15px;
+  border:2px solid #40516c;
+  border-top-color:var(--cyan);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+  vertical-align:middle;
+  margin-right:7px;
+}
+
+@keyframes spin {
+  to {transform:rotate(360deg)}
+}
+
+.hidden {display:none!important}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:25px;
+}
+
+@media(max-width:600px) {
+  header {
+    padding:0 12px;
+    min-height:65px;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  nav {
+    width:100%;
+    justify-content:space-between;
+    padding-bottom:9px;
+  }
+
+  .nav-btn {
+    padding:9px 10px;
+    font-size:13px;
+  }
+
+  main {padding:18px 12px 40px}
+  .panel {padding:16px}
+  .model-grid {grid-template-columns:1fr}
+  .hero {padding-top:28px}
 }
 </style>
 </head>
+
 <body>
+
 <header>
   <div class="brand">SANCHE <span>AI</span></div>
+
   <nav aria-label="Main navigation">
     <button class="nav-btn active" data-page="home">Council</button>
     <button class="nav-btn" data-page="settings">Settings</button>
@@ -86,52 +351,91 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 </header>
 
 <main>
+
 <section id="home" class="page active">
+
   <div class="hero">
     <h1>One platform. <span>Every intelligence.</span></h1>
-    <p>Ask one question. Hear multiple AI perspectives.<br>
-    Get one final reviewed answer.</p>
+    <p>
+      Ask one question. Hear multiple AI perspectives.<br>
+      Get one final reviewed answer.
+    </p>
   </div>
 
   <div class="panel">
     <h2>Ask the AI Council</h2>
-    <textarea id="question" placeholder="What would you like the AI Council to solve?"></textarea>
+
+    <textarea id="question"
+      placeholder="What would you like the AI Council to solve?"></textarea>
+
     <div class="actions">
       <button class="primary" id="runBtn">Run AI Council</button>
       <button class="secondary" id="clearBtn">Clear</button>
     </div>
+
     <div id="runStatus" class="status" aria-live="polite">
-      Configure six models in Settings to begin.
+      Loading your AI models...
     </div>
   </div>
 
   <div id="resultsSection" class="hidden">
+
     <div class="panel">
-      <h2>AI Council Responses</h2>
+      <h2>Five Council Perspectives</h2>
+      <p class="status">
+        Independent responses from your selected AI specialists.
+      </p>
       <div id="results"></div>
     </div>
+
     <div class="panel">
-      <h2>Final AI Reviewer</h2>
-      <div id="finalAnswer" class="result"></div>
+      <h2>Sixth AI Reviewer</h2>
+      <div id="reviewerInfo" class="status"></div>
+      <p class="status">
+        The final reviewer compares the Council's responses and
+        prepares a unified answer.
+      </p>
+    </div>
+
+    <div class="panel final-panel">
+      <div class="council-label">SANCHE AI · FINAL VERDICT</div>
+
+      <h2 class="final-heading">Council Conclusion</h2>
+
+      <div class="final-subtitle">
+        Synthesized and reviewed by your sixth AI model.
+      </div>
+
+      <div id="finalAnswer" class="final-answer"></div>
+
       <div class="actions">
-        <button class="secondary" id="copyBtn">Copy final answer</button>
+        <button class="primary" id="copyBtn">Copy final answer</button>
       </div>
     </div>
+
   </div>
 </section>
 
 <section id="settings" class="page">
+
   <div class="hero">
     <h1>AI <span>Settings</span></h1>
-    <p>Load free models and assign six unique AI models to your Council.</p>
+    <p>Configure the six intelligence models powering your Council.</p>
   </div>
 
   <div class="panel">
     <h2>Backend connection</h2>
-    <p class="status">Backend: https://sancheai.vercel.app</p>
+
+    <p class="status">
+      Backend: https://sancheai.vercel.app
+    </p>
+
     <div class="actions">
-      <button class="primary" id="loadModelsBtn">Refresh free models</button>
+      <button class="primary" id="loadModelsBtn">
+        Refresh free models
+      </button>
     </div>
+
     <div id="modelStatus" class="status" aria-live="polite">
       Models have not been loaded yet.
     </div>
@@ -139,27 +443,51 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 
   <div class="panel">
     <h2>Choose your six models</h2>
-    <p class="status">Choose five Council members and one final reviewer. Each selection must be unique.</p>
+
+    <p class="status">
+      Five Council members and one final reviewer.
+      Each selection must be unique.
+    </p>
+
     <div id="modelGrid" class="model-grid"></div>
+
     <div class="actions">
-      <button class="secondary" id="autoAssignBtn">Auto-assign six models</button>
-      <button class="primary" id="saveBtn">Save assignments</button>
+      <button class="secondary" id="autoAssignBtn">
+        Auto-assign six models
+      </button>
+
+      <button class="primary" id="saveBtn">
+        Save assignments
+      </button>
     </div>
+
     <div id="assignmentStatus" class="status"></div>
   </div>
 </section>
 
 <section id="about" class="page">
+
   <div class="hero">
     <h1>About <span>Sanche AI</span></h1>
     <p>One platform. Every intelligence.</p>
   </div>
+
   <div class="panel">
     <h2>How the AI Council works</h2>
-    <p>Five AI models independently respond to your question. A sixth AI model reviews their responses and produces a final answer.</p>
-    <p class="status">Sanche AI is an independent project. Model availability and free-tier limits depend on the provider.</p>
+
+    <p>
+      Five AI models independently respond to your question.
+      A sixth AI model reviews their responses and produces
+      a final answer.
+    </p>
+
+    <p class="status">
+      Sanche AI is an independent project. Model availability
+      and free-tier limits depend on the provider.
+    </p>
   </div>
 </section>
+
 </main>
 
 <footer>Sanche AI · One platform. Every intelligence.</footer>
@@ -167,29 +495,39 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <script>
 "use strict";
 
-// Frontend: sancheaitest.vercel.app
-// Backend: sancheai.vercel.app
 const BACKEND = "https://sancheai.vercel.app";
+
 const $ = id => document.getElementById(id);
 
 let availableModels = [];
 let assignments = Array(6).fill("");
 
+const roleNames = [
+  "Analyst",
+  "Researcher",
+  "Creator",
+  "Engineer",
+  "Challenger",
+  "Final Reviewer"
+];
+
 function showPage(pageName) {
   document.querySelectorAll(".page").forEach(page => {
-    page.classList.toggle("active", page.id === pageName);
+    page.classList.toggle("active",page.id === pageName);
   });
 
   document.querySelectorAll(".nav-btn").forEach(button => {
-    button.classList.toggle("active", button.dataset.page === pageName);
+    button.classList.toggle(
+      "active",
+      button.dataset.page === pageName
+    );
   });
 
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-// Navigation: event listeners are attached after the page loads.
 document.querySelectorAll(".nav-btn").forEach(button => {
-  button.addEventListener("click", () => {
+  button.addEventListener("click",() => {
     showPage(button.dataset.page);
   });
 });
@@ -200,30 +538,113 @@ function setStatus(id,message,type="") {
   element.className = "status " + type;
 }
 
+function makeResultCard(item,index) {
+  const card = document.createElement("div");
+  card.className = "result";
+
+  if (item.success === false) {
+    card.classList.add("failed");
+  }
+
+  const top = document.createElement("div");
+  top.className = "result-top";
+
+  const headingGroup = document.createElement("div");
+
+  const heading = document.createElement("h3");
+  heading.textContent = item.role || roleNames[index] ||
+    "Council Member " + (index+1);
+
+  const meta = document.createElement("div");
+  meta.className = "result-meta";
+  meta.textContent = item.model || "Model unavailable";
+
+  headingGroup.appendChild(heading);
+  headingGroup.appendChild(meta);
+
+  const status = document.createElement("span");
+  status.className = "result-meta";
+  status.textContent = item.success === false
+    ? "Failed"
+    : "Response received";
+
+  top.appendChild(headingGroup);
+  top.appendChild(status);
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = item.answer ||
+    item.content ||
+    item.response ||
+    item.text ||
+    item.error ||
+    "No response text was returned.";
+
+  const actions = document.createElement("div");
+  actions.className = "result-actions";
+
+  const copyButton = document.createElement("button");
+  copyButton.className = "small-btn";
+  copyButton.textContent = "Copy response";
+
+  copyButton.addEventListener("click",() => {
+    copyText(paragraph.textContent);
+  });
+
+  actions.appendChild(copyButton);
+
+  card.appendChild(top);
+  card.appendChild(paragraph);
+  card.appendChild(actions);
+
+  return card;
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    setStatus("runStatus","Copied to clipboard.","good");
+  } catch(error) {
+    setStatus(
+      "runStatus",
+      "Copy unavailable. Select and copy the text manually.",
+      "error"
+    );
+  }
+}
+
 async function loadFreeModels() {
   const button = $("loadModelsBtn");
+
   button.disabled = true;
-  setStatus("modelStatus","Connecting to Sanche AI backend...");
+
+  setStatus(
+    "modelStatus",
+    "Connecting to Sanche AI backend..."
+  );
 
   try {
     const response = await fetch(BACKEND + "/api/models");
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Model endpoint returned HTTP " + response.status);
+      throw new Error(
+        data.error || "HTTP " + response.status
+      );
     }
 
-    let models = Array.isArray(data) ? data :
-      (data.models || data.data || []);
+    let models = Array.isArray(data)
+      ? data
+      : (data.models || data.data || []);
 
     if (!Array.isArray(models)) {
-      throw new Error("Unexpected model list format from backend.");
+      throw new Error("Unexpected model list format.");
     }
 
     availableModels = models.map(model => {
       if (typeof model === "string") {
         return {id:model,name:model};
       }
+
       return {
         id:model.id || model.model || "",
         name:model.name || model.id || model.model || ""
@@ -231,27 +652,37 @@ async function loadFreeModels() {
     }).filter(model => model.id);
 
     availableModels = availableModels.filter(model =>
-      model.id.includes(":free") ||
-      model.id.toLowerCase().includes("free")
+      model.id.endsWith(":free")
     );
 
     if (availableModels.length < 6) {
-      throw new Error("Only " + availableModels.length +
-        " free models were returned. At least six are needed.");
+      throw new Error(
+        "Only " + availableModels.length +
+        " free models are available. Six are required."
+      );
     }
 
     assignments = assignments.map((id,index) =>
       availableModels.some(model => model.id === id)
-        ? id : availableModels[index]?.id || ""
+        ? id
+        : availableModels[index]?.id || ""
     );
 
     renderModelSelectors();
-    setStatus("modelStatus",
-      "Successfully loaded " + availableModels.length + " free models.",
+
+    setStatus(
+      "modelStatus",
+      "Successfully loaded " +
+      availableModels.length + " free models.",
       "good"
     );
+
   } catch(error) {
-    setStatus("modelStatus","Could not load models: " + error.message,"error");
+    setStatus(
+      "modelStatus",
+      "Could not load models: " + error.message,
+      "error"
+    );
   } finally {
     button.disabled = false;
   }
@@ -259,11 +690,11 @@ async function loadFreeModels() {
 
 function renderModelSelectors() {
   const labels = [
-    "Council Member 1",
-    "Council Member 2",
-    "Council Member 3",
-    "Council Member 4",
-    "Council Member 5",
+    "Council Member 1 · Analyst",
+    "Council Member 2 · Researcher",
+    "Council Member 3 · Creator",
+    "Council Member 4 · Engineer",
+    "Council Member 5 · Challenger",
     "Final AI Reviewer"
   ];
 
@@ -286,7 +717,8 @@ function renderModelSelectors() {
       select.appendChild(option);
     });
 
-    select.value = assignments[index] || availableModels[index].id;
+    select.value = assignments[index] ||
+      availableModels[index].id;
 
     select.addEventListener("change",() => {
       assignments[index] = select.value;
@@ -294,6 +726,7 @@ function renderModelSelectors() {
 
     card.appendChild(title);
     card.appendChild(select);
+
     $("modelGrid").appendChild(card);
   });
 }
@@ -303,39 +736,84 @@ function saveAssignments() {
 
   for (let i=0;i<6;i++) {
     const select = $("model"+i);
+
     if (!select) {
-      setStatus("assignmentStatus","Load models before assigning them.","error");
+      setStatus(
+        "assignmentStatus",
+        "Load models before assigning them.",
+        "error"
+      );
       return false;
     }
+
     chosen.push(select.value);
   }
 
-  if (chosen.some(value => !value) || new Set(chosen).size !== 6) {
-    setStatus("assignmentStatus","Please select six different models.","error");
+  if (
+    chosen.some(value => !value) ||
+    new Set(chosen).size !== 6
+  ) {
+    setStatus(
+      "assignmentStatus",
+      "Please select six different models.",
+      "error"
+    );
     return false;
   }
 
   assignments = chosen;
-  setStatus("assignmentStatus","Six model assignments saved for this session.","good");
+
+  setStatus(
+    "assignmentStatus",
+    "Six model assignments saved for this session.",
+    "good"
+  );
+
   return true;
 }
 
 function autoAssign() {
   if (availableModels.length < 6) {
-    setStatus("assignmentStatus","Load at least six models first.","error");
+    setStatus(
+      "assignmentStatus",
+      "Load at least six models first.",
+      "error"
+    );
     return;
   }
 
-  assignments = availableModels.slice(0,6).map(model => model.id);
+  assignments = availableModels
+    .slice(0,6)
+    .map(model => model.id);
+
   renderModelSelectors();
-  setStatus("assignmentStatus","Six models assigned. Tap Save assignments.","good");
+
+  setStatus(
+    "assignmentStatus",
+    "Six models assigned. Tap Save assignments.",
+    "good"
+  );
 }
 
 async function runCouncil() {
   const question = $("question").value.trim();
 
   if (!question) {
-    setStatus("runStatus","Please enter a question first.","error");
+    setStatus(
+      "runStatus",
+      "Please enter a question first.",
+      "error"
+    );
+    return;
+  }
+
+  if (!availableModels.length) {
+    setStatus(
+      "runStatus",
+      "Please load your models in Settings first.",
+      "error"
+    );
+    showPage("settings");
     return;
   }
 
@@ -345,100 +823,141 @@ async function runCouncil() {
   }
 
   const button = $("runBtn");
+
   button.disabled = true;
+
   $("resultsSection").classList.add("hidden");
   $("results").innerHTML = "";
   $("finalAnswer").textContent = "";
-  setStatus("runStatus","The AI Council is thinking. Please wait...");
+  $("reviewerInfo").textContent = "";
+
+  setStatus(
+    "runStatus",
+    "The AI Council is thinking. Please wait..."
+  );
+
+  button.innerHTML =
+    '<span class="spinner"></span> Council working...';
 
   try {
-    const response = await fetch(BACKEND + "/api/council",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        question:question,
-        models:assignments
-      })
-    });
+    const response = await fetch(
+      BACKEND + "/api/council",
+      {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          question:question,
+          models:assignments
+        })
+      }
+    );
 
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Council request failed: HTTP " + response.status);
+      throw new Error(
+        data.error || "Council request failed: HTTP " +
+        response.status
+      );
     }
 
-    if (data.success === false) {
-      throw new Error(data.error || "The Council could not complete the request.");
+    if (data.success !== true) {
+      throw new Error(
+        data.error || "The Council could not complete the request."
+      );
     }
 
     const results = data.results || data.responses || [];
 
     if (!Array.isArray(results) || results.length === 0) {
-      throw new Error("No individual model responses were returned.");
+      throw new Error(
+        "No individual model responses were returned."
+      );
     }
 
     results.forEach((item,index) => {
-      const card = document.createElement("div");
-      card.className = "result";
-
-      const heading = document.createElement("h3");
-      heading.textContent = item.model || item.name ||
-        "Council Member " + (index+1);
-
-      const paragraph = document.createElement("p");
-      paragraph.textContent = item.content || item.response ||
-        item.answer || item.text || item.error || "No response text.";
-
-      card.appendChild(heading);
-      card.appendChild(paragraph);
-      $("results").appendChild(card);
+      $("results").appendChild(
+        makeResultCard(item,index)
+      );
     });
 
-    const reviewer = data.reviewer || {};
-    const finalText = data.finalAnswer || data.final_answer ||
-      reviewer.answer || reviewer.content || reviewer.response ||
-      data.answer || "";
+    const finalText = data.finalAnswer ||
+      data.final_answer ||
+      data.answer ||
+      "";
 
     if (!finalText) {
-      throw new Error("Council responses arrived, but the final reviewer answer is missing.");
+      throw new Error(
+        "Council responses arrived, but the final reviewer answer is missing."
+      );
     }
 
+    $("reviewerInfo").textContent =
+      "Reviewer model: " +
+      (data.reviewer || assignments[5]);
+
     $("finalAnswer").textContent = finalText;
+
     $("resultsSection").classList.remove("hidden");
-    setStatus("runStatus","The AI Council has completed its review.","good");
+
+    setStatus(
+      "runStatus",
+      "The AI Council has completed its review.",
+      "good"
+    );
+
+    $("resultsSection").scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
 
   } catch(error) {
-    setStatus("runStatus","Council error: " + error.message,"error");
+    setStatus(
+      "runStatus",
+      "Council error: " + error.message,
+      "error"
+    );
   } finally {
     button.disabled = false;
+    button.textContent = "Run AI Council";
   }
 }
 
-$("loadModelsBtn").addEventListener("click",loadFreeModels);
-$("autoAssignBtn").addEventListener("click",autoAssign);
-$("saveBtn").addEventListener("click",saveAssignments);
-$("runBtn").addEventListener("click",runCouncil);
+$("loadModelsBtn").addEventListener(
+  "click",
+  loadFreeModels
+);
+
+$("autoAssignBtn").addEventListener(
+  "click",
+  autoAssign
+);
+
+$("saveBtn").addEventListener(
+  "click",
+  saveAssignments
+);
+
+$("runBtn").addEventListener(
+  "click",
+  runCouncil
+);
 
 $("clearBtn").addEventListener("click",() => {
   $("question").value = "";
   $("resultsSection").classList.add("hidden");
   $("results").innerHTML = "";
   $("finalAnswer").textContent = "";
+
   setStatus("runStatus","Question cleared.");
 });
 
-$("copyBtn").addEventListener("click",async () => {
-  const answer = $("finalAnswer").textContent;
-  try {
-    await navigator.clipboard.writeText(answer);
-    setStatus("runStatus","Final answer copied.","good");
-  } catch(error) {
-    setStatus("runStatus","Copy failed. You can select and copy the answer manually.","error");
-  }
+$("copyBtn").addEventListener("click",() => {
+  copyText($("finalAnswer").textContent);
 });
 
-// Load models automatically when the app opens.
 loadFreeModels();
 </script>
+
 </body>
   </html>
