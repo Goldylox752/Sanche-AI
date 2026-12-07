@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b14">
-
 <title>Sanche AI — One Platform. Every Intelligence.</title>
 <meta name="description" content="Ask one question. Hear multiple AI perspectives. Get one final reviewed answer.">
 
@@ -23,7 +23,7 @@
   --red:#ff667b;
 }
 
-* {box-sizing:border-box}
+* { box-sizing:border-box; }
 
 body {
   margin:0;
@@ -32,9 +32,9 @@ body {
   font-family:Inter,system-ui,-apple-system,sans-serif;
 }
 
-button,input,textarea,select {font:inherit}
-button {cursor:pointer}
-button:disabled {opacity:.5;cursor:not-allowed}
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; }
+button:disabled { opacity:.5;cursor:not-allowed; }
 
 header {
   position:sticky;
@@ -232,10 +232,10 @@ button.danger {
   overflow-wrap:anywhere;
 }
 
-.status.show {display:block}
-.status.success {color:#7ce7bd;border:1px solid #23694e}
-.status.error {color:#ff9baa;border:1px solid #713044}
-.status.info {color:#9bc8ff;border:1px solid #24518a}
+.status.show { display:block; }
+.status.success { color:#7ce7bd;border:1px solid #23694e; }
+.status.error { color:#ff9baa;border:1px solid #713044; }
+.status.info { color:#9bc8ff;border:1px solid #24518a; }
 
 .stats {
   display:grid;
@@ -263,8 +263,8 @@ button.danger {
   font-size:11px;
 }
 
-.section {display:none}
-.section.active {display:block}
+.section { display:none; }
+.section.active { display:block; }
 
 .role-grid,.account-grid,.plan-grid {
   display:grid;
@@ -280,18 +280,9 @@ button.danger {
   min-width:0;
 }
 
-.role-title {
-  font-weight:800;
-  margin-bottom:5px;
-}
-
-.role-subtitle {
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:12px;
-}
-
-.role-card select {font-size:12px}
+.role-title { font-weight:800;margin-bottom:5px; }
+.role-subtitle { color:var(--muted);font-size:12px;margin-bottom:12px; }
+.role-card select { font-size:12px; }
 
 .result-card {
   background:#0b1320;
@@ -311,12 +302,8 @@ button.danger {
   margin-bottom:10px;
 }
 
-.result-heading strong {font-size:15px}
-
-.result-model {
-  color:var(--muted);
-  font-size:11px;
-}
+.result-heading strong { font-size:15px; }
+.result-model { color:var(--muted);font-size:11px; }
 
 .result-answer {
   color:#d5deeb;
@@ -343,9 +330,9 @@ button.danger {
   background:linear-gradient(145deg,#10223b,#101827);
 }
 
-.final-card .result-heading strong {color:#8fc3ff}
+.final-card .result-heading strong { color:#8fc3ff; }
 
-.hidden {display:none!important}
+.hidden { display:none!important; }
 
 .account-box p,.plan-card p {
   color:var(--muted);
@@ -353,9 +340,9 @@ button.danger {
   line-height:1.6;
 }
 
-.account-box input {margin-bottom:10px}
+.account-box input { margin-bottom:10px; }
 
-.plan-card.featured {border-color:#3988ff}
+.plan-card.featured { border-color:#3988ff; }
 
 .plan-price {
   font-size:28px;
@@ -388,7 +375,7 @@ footer {
     flex-direction:column;
   }
 
-  nav {width:100%}
+  nav { width:100%; }
 
   .nav-btn {
     flex:1;
@@ -396,15 +383,15 @@ footer {
     font-size:12px;
   }
 
-  main {padding:23px 12px 50px}
-  .panel {padding:16px}
+  main { padding:23px 12px 50px; }
+  .panel { padding:16px; }
 
   .role-grid,.account-grid,.plan-grid {
     grid-template-columns:1fr;
   }
 
-  .stats {gap:6px}
-  .stat {padding:10px 5px}
+  .stats { gap:6px; }
+  .stat { padding:10px 5px; }
 }
 </style>
 </head>
@@ -435,21 +422,13 @@ footer {
   <p>Ask one question. Hear multiple AI perspectives. Get one final reviewed answer.</p>
 </section>
 
-<!-- COUNCIL -->
-
 <section id="councilSection" class="section active">
-
   <div class="panel">
     <h2>Ask the AI Council</h2>
     <p class="desc">Five AI specialists analyze your question. A sixth AI reviews their answers.</p>
 
     <label for="questionInput">Your question</label>
-
-    <textarea
-      id="questionInput"
-      maxlength="4000"
-      placeholder="Ask the Council anything..."
-    ></textarea>
+    <textarea id="questionInput" maxlength="4000" placeholder="Ask the Council anything..."></textarea>
 
     <div class="actions">
       <button class="primary" id="runCouncilButton">Run AI Council</button>
@@ -459,46 +438,30 @@ footer {
     <div id="runStatus" class="status"></div>
 
     <div class="stats">
-      <div class="stat">
-        <strong id="modelCount">0</strong>
-        <span>Models available</span>
-      </div>
-      <div class="stat">
-        <strong>5</strong>
-        <span>AI specialists</span>
-      </div>
-      <div class="stat">
-        <strong>1</strong>
-        <span>Final reviewer</span>
-      </div>
+      <div class="stat"><strong id="modelCount">0</strong><span>Models available</span></div>
+      <div class="stat"><strong>5</strong><span>AI specialists</span></div>
+      <div class="stat"><strong>1</strong><span>Final reviewer</span></div>
     </div>
   </div>
 
   <div class="panel">
     <h2>Council responses</h2>
     <p class="desc">Individual specialist responses and the final reviewed answer.</p>
-
     <div id="resultsContainer">
       <p class="desc">Your Council results will appear here.</p>
     </div>
   </div>
-
 </section>
 
-<!-- SETTINGS -->
-
 <section id="settingsSection" class="section">
-
   <div class="panel">
     <h2>AI model settings</h2>
     <p class="desc">Choose six different compatible free models.</p>
-
     <div class="actions">
       <button class="primary" id="refreshModelsButton">Refresh models</button>
       <button class="secondary" id="autoAssignButton">Auto assign</button>
       <button class="secondary" id="saveSettingsButton">Save settings</button>
     </div>
-
     <div id="settingsStatus" class="status"></div>
   </div>
 
@@ -508,20 +471,15 @@ footer {
       <p class="desc">Loading model assignments...</p>
     </div>
   </div>
-
 </section>
 
-<!-- ACCOUNT -->
-
 <section id="accountSection" class="section">
-
   <div class="panel">
     <h2>Your Sanche AI account</h2>
     <p class="desc">Create an account or sign in to manage your membership.</p>
 
     <div id="signedOutPanel">
       <div class="account-grid">
-
         <div class="account-box">
           <h3>Create account</h3>
           <input id="signupName" autocomplete="name" placeholder="Your name">
@@ -535,97 +493,56 @@ footer {
           <input id="loginEmail" type="email" autocomplete="email" placeholder="Email address">
           <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password">
           <button class="primary" id="loginButton">Sign in</button>
+          <button class="secondary" id="forgotPasswordButton" style="margin-top:10px;width:100%">Forgot password?</button>
         </div>
-
       </div>
     </div>
 
     <div id="signedInPanel" class="hidden">
-
       <div class="account-box">
         <p>Signed in as</p>
         <strong id="accountEmail">—</strong>
         <p>Account status: <strong>Authenticated</strong></p>
-
+        <p id="membershipStatus">Membership: Checking...</p>
         <div class="actions">
           <button class="secondary" id="logoutButton">Sign out</button>
         </div>
       </div>
 
       <div style="height:18px"></div>
-
-      <h2>Membership</h2>
-      <p class="desc">Choose a membership plan.</p>
+      <h2>Premium membership</h2>
+      <p class="desc">Unlock the AI Council with a monthly Premium subscription.</p>
 
       <div class="plan-grid">
-
-        <div class="plan-card">
-          <h3>Founding Member</h3>
-          <div class="plan-price">$9 <small>CAD / month</small></div>
-          <p>Founding-member subscription.</p>
-          <button class="primary" id="buyFoundingButton">Choose Founding</button>
-        </div>
-
         <div class="plan-card featured">
-          <h3>Pro</h3>
-          <div class="plan-price">$19 <small>CAD / month</small></div>
-          <p>Higher monthly Council usage allowance.</p>
-          <button class="primary" id="buyProButton">Choose Pro</button>
+          <h3>Sanche AI Premium</h3>
+          <div class="plan-price">$19.99 <small>CAD / month</small></div>
+          <p>Access to the AI Council with up to 100 runs per month.</p>
+          <button class="primary" id="buyPremiumButton">Subscribe to Premium</button>
         </div>
-
       </div>
 
       <div class="actions">
         <button class="secondary" id="manageBillingButton">Manage billing</button>
       </div>
-
     </div>
 
     <div id="accountStatus" class="status"></div>
   </div>
-
 </section>
 
-<!-- ABOUT -->
-
 <section id="aboutSection" class="section">
-
   <div class="panel">
     <h2>About Sanche AI</h2>
     <p class="desc">One question. Multiple independent perspectives. One reviewed answer.</p>
 
-    <div class="result-card">
-      <strong>Analyst</strong>
-      <p class="desc">Logic, assumptions and evidence.</p>
-    </div>
-
-    <div class="result-card">
-      <strong>Researcher</strong>
-      <p class="desc">Research, context and relevant details.</p>
-    </div>
-
-    <div class="result-card">
-      <strong>Creator</strong>
-      <p class="desc">Ideas, approaches and creative possibilities.</p>
-    </div>
-
-    <div class="result-card">
-      <strong>Engineer</strong>
-      <p class="desc">Practical implementation and technical solutions.</p>
-    </div>
-
-    <div class="result-card">
-      <strong>Challenger</strong>
-      <p class="desc">Risks, weaknesses and alternatives.</p>
-    </div>
-
-    <div class="result-card final-card">
-      <strong>Final Reviewer</strong>
-      <p class="desc">Reviews the five specialist responses and prepares the final answer.</p>
-    </div>
-
+    <div class="result-card"><strong>Analyst</strong><p class="desc">Logic, assumptions and evidence.</p></div>
+    <div class="result-card"><strong>Researcher</strong><p class="desc">Research, context and relevant details.</p></div>
+    <div class="result-card"><strong>Creator</strong><p class="desc">Ideas, approaches and creative possibilities.</p></div>
+    <div class="result-card"><strong>Engineer</strong><p class="desc">Practical implementation and technical solutions.</p></div>
+    <div class="result-card"><strong>Challenger</strong><p class="desc">Risks, weaknesses and alternatives.</p></div>
+    <div class="result-card final-card"><strong>Final Reviewer</strong><p class="desc">Reviews the five specialist responses and prepares the final answer.</p></div>
   </div>
-
 </section>
 
 </main>
@@ -635,56 +552,29 @@ footer {
   Built by Sanche Solutions.
 </footer>
 
-
 <script>
-"use strict";
 
 /* =========================================
-   SANCHE AI — CORE CONFIGURATION
+   CONFIGURATION
 ========================================= */
 
-// Keep API requests on the same Vercel deployment.
 const API = "";
-
 const STORAGE_KEY = "sanche_ai_model_assignments_v1";
 
 const COUNCIL_ROLES = [
-  {
-    id: "analyst",
-    name: "Analyst",
-    description: "Logic, assumptions and evidence."
-  },
-  {
-    id: "researcher",
-    name: "Researcher",
-    description: "Research and context."
-  },
-  {
-    id: "creator",
-    name: "Creator",
-    description: "Ideas and creative solutions."
-  },
-  {
-    id: "engineer",
-    name: "Engineer",
-    description: "Technical implementation."
-  },
-  {
-    id: "challenger",
-    name: "Challenger",
-    description: "Risks and alternative perspectives."
-  },
-  {
-    id: "reviewer",
-    name: "Final Reviewer",
-    description: "Reviews the Council's answers."
-  }
+  { id:"analyst", name:"Analyst", description:"Logic, assumptions and evidence." },
+  { id:"researcher", name:"Researcher", description:"Research and context." },
+  { id:"creator", name:"Creator", description:"Ideas and creative solutions." },
+  { id:"engineer", name:"Engineer", description:"Technical implementation." },
+  { id:"challenger", name:"Challenger", description:"Risks and alternative perspectives." },
+  { id:"reviewer", name:"Final Reviewer", description:"Reviews the Council's answers." }
 ];
 
 let supabaseClient = null;
 let availableModels = [];
 let selectedModels = [];
 let currentUser = null;
+let membership = null;
 let initializationComplete = false;
 
 
@@ -698,7 +588,6 @@ function $(id) {
 
 function setStatus(id, message, type = "info") {
   const element = $(id);
-
   if (!element) return;
 
   element.textContent = message;
@@ -707,7 +596,6 @@ function setStatus(id, message, type = "info") {
 
 function clearStatus(id) {
   const element = $(id);
-
   if (!element) return;
 
   element.textContent = "";
@@ -715,34 +603,29 @@ function clearStatus(id) {
 }
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, character => {
-    const replacements = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    };
-
-    return replacements[character];
-  });
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[character]);
 }
 
 async function apiRequest(path, options = {}) {
   const response = await fetch(API + path, {
     ...options,
     headers: {
-      "Content-Type": "application/json",
+      "Content-Type":"application/json",
       ...(options.headers || {})
     }
   });
 
-  const text = await response.text();
-
+  const responseText = await response.text();
   let data = {};
 
   try {
-    data = text ? JSON.parse(text) : {};
+    data = responseText ? JSON.parse(responseText) : {};
   } catch {
     throw new Error("The server returned an invalid response.");
   }
@@ -767,7 +650,6 @@ function initializeNavigation() {
   document.querySelectorAll(".nav-btn").forEach(button => {
     button.addEventListener("click", () => {
       const target = button.dataset.section;
-
       if (!target || !$(target)) return;
 
       document.querySelectorAll(".nav-btn").forEach(item => {
@@ -781,29 +663,28 @@ function initializeNavigation() {
       button.classList.add("active");
       $(target).classList.add("active");
 
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
+      window.scrollTo({ top:0, behavior:"smooth" });
     });
   });
 }
 
 
 /* =========================================
-   SUPABASE CONFIGURATION
+   SUPABASE INITIALIZATION
 ========================================= */
 
 async function initializeSupabase() {
   if (!window.supabase) {
-    throw new Error("Supabase library could not load.");
+    throw new Error("The Supabase library could not load.");
   }
 
+  // This endpoint must return the public Supabase URL and key.
+  // Never return the service-role key to the browser.
   const config = await apiRequest("/api/config");
 
   if (!config.supabaseUrl || !config.publishableKey) {
     throw new Error(
-      "Supabase configuration is missing. Check your Vercel environment variables."
+      "Supabase configuration is missing. Check the /api/config endpoint and Vercel environment variables."
     );
   }
 
@@ -814,24 +695,18 @@ async function initializeSupabase() {
     config.publishableKey
   );
 
-  const {
-    data: { session },
-    error
-  } = await supabaseClient.auth.getSession();
+  const { data, error } = await supabaseClient.auth.getSession();
 
   if (error) throw error;
 
-  currentUser = session?.user || null;
+  currentUser = data.session?.user || null;
 
   updateAccountInterface();
 
-  supabaseClient.auth.onAuthStateChange(
-    (_event, session) => {
-      currentUser = session?.user || null;
-
-      updateAccountInterface();
-    }
-  );
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    currentUser = session?.user || null;
+    updateAccountInterface();
+  });
 
   return true;
 }
@@ -844,25 +719,25 @@ async function initializeSupabase() {
 function updateAccountInterface() {
   const signedIn = Boolean(currentUser);
 
-  $("signedOutPanel")?.classList.toggle(
-    "hidden",
-    signedIn
-  );
+  $("signedOutPanel").classList.toggle("hidden", signedIn);
+  $("signedInPanel").classList.toggle("hidden", !signedIn);
 
-  $("signedInPanel")?.classList.toggle(
-    "hidden",
-    !signedIn
-  );
+  $("accountEmail").textContent = currentUser?.email || "—";
 
-  if ($("accountEmail")) {
-    $("accountEmail").textContent =
-      currentUser?.email || "—";
+  if (!signedIn) {
+    membership = null;
+    $("membershipStatus").textContent = "Membership: Not signed in";
+  } else {
+    $("membershipStatus").textContent =
+      membership?.paid
+        ? "Membership: Premium active"
+        : "Membership: Free account";
   }
 }
 
 
 /* =========================================
-   ACCOUNT REGISTRATION
+   SIGN UP
 ========================================= */
 
 async function signUp() {
@@ -873,63 +748,40 @@ async function signUp() {
   const password = $("signupPassword").value;
 
   if (!email || !password) {
-    setStatus(
-      "accountStatus",
-      "Enter your email and password.",
-      "error"
-    );
+    setStatus("accountStatus", "Enter your email and password.", "error");
     return;
   }
 
   if (password.length < 8) {
-    setStatus(
-      "accountStatus",
-      "Your password must contain at least 8 characters.",
-      "error"
-    );
+    setStatus("accountStatus", "Your password must contain at least 8 characters.", "error");
     return;
   }
 
   if (!supabaseClient) {
-    setStatus(
-      "accountStatus",
-      "Account service is not initialized.",
-      "error"
-    );
+    setStatus("accountStatus", "Account service is not initialized.", "error");
     return;
   }
 
   $("signupButton").disabled = true;
-
-  setStatus(
-    "accountStatus",
-    "Creating your account...",
-    "info"
-  );
+  setStatus("accountStatus", "Creating your account...", "info");
 
   try {
-    const { data, error } =
-      await supabaseClient.auth.signUp({
-        email,
-        password,
-        options: {
-          data: {
-            full_name: name
-          }
-        }
-      });
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name:name }
+      }
+    });
 
     if (error) throw error;
 
     if (data.session) {
       currentUser = data.user;
       updateAccountInterface();
+      await loadMembership();
 
-      setStatus(
-        "accountStatus",
-        "Your account has been created successfully.",
-        "success"
-      );
+      setStatus("accountStatus", "Your account has been created successfully.", "success");
     } else {
       setStatus(
         "accountStatus",
@@ -939,12 +791,7 @@ async function signUp() {
     }
 
   } catch (error) {
-    setStatus(
-      "accountStatus",
-      error.message || "Account creation failed.",
-      "error"
-    );
-
+    setStatus("accountStatus", error.message || "Account creation failed.", "error");
   } finally {
     $("signupButton").disabled = false;
   }
@@ -952,7 +799,7 @@ async function signUp() {
 
 
 /* =========================================
-   ACCOUNT LOGIN
+   SIGN IN
 ========================================= */
 
 async function signIn() {
@@ -962,57 +809,34 @@ async function signIn() {
   const password = $("loginPassword").value;
 
   if (!email || !password) {
-    setStatus(
-      "accountStatus",
-      "Enter your email and password.",
-      "error"
-    );
+    setStatus("accountStatus", "Enter your email and password.", "error");
     return;
   }
 
   if (!supabaseClient) {
-    setStatus(
-      "accountStatus",
-      "Account service is not initialized.",
-      "error"
-    );
+    setStatus("accountStatus", "Account service is not initialized.", "error");
     return;
   }
 
   $("loginButton").disabled = true;
-
-  setStatus(
-    "accountStatus",
-    "Signing in...",
-    "info"
-  );
+  setStatus("accountStatus", "Signing in...", "info");
 
   try {
-    const { data, error } =
-      await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
 
     if (error) throw error;
 
     currentUser = data.user;
-
     updateAccountInterface();
+    await loadMembership();
 
-    setStatus(
-      "accountStatus",
-      "You are now signed in.",
-      "success"
-    );
+    setStatus("accountStatus", "You are now signed in.", "success");
 
   } catch (error) {
-    setStatus(
-      "accountStatus",
-      error.message || "Sign in failed.",
-      "error"
-    );
-
+    setStatus("accountStatus", error.message || "Sign-in failed.", "error");
   } finally {
     $("loginButton").disabled = false;
   }
@@ -1020,137 +844,240 @@ async function signIn() {
 
 
 /* =========================================
-   ACCOUNT LOGOUT
+   PASSWORD RESET
 ========================================= */
 
-async function signOut() {
-  if (!supabaseClient) return;
+async function resetPassword() {
+  if (!supabaseClient) {
+    setStatus("accountStatus", "Account service is not initialized.", "error");
+    return;
+  }
 
-  $("logoutButton").disabled = true;
+  const email = $("loginEmail").value.trim() ||
+                $("signupEmail").value.trim();
+
+  if (!email) {
+    setStatus("accountStatus", "Enter your email address first.", "error");
+    return;
+  }
 
   try {
-    const { error } = await supabaseClient.auth.signOut();
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + "/"
+    });
 
     if (error) throw error;
 
-    currentUser = null;
-
-    updateAccountInterface();
-
-    setStatus(
-      "accountStatus",
-      "You have signed out.",
-      "success"
-    );
+    setStatus("accountStatus", "Password reset instructions have been sent to your email.", "success");
 
   } catch (error) {
-    setStatus(
-      "accountStatus",
-      error.message || "Sign out failed.",
-      "error"
-    );
-
-  } finally {
-    $("logoutButton").disabled = false;
+    setStatus("accountStatus", error.message || "Could not send password reset email.", "error");
   }
 }
 
 
 /* =========================================
-   LOAD AVAILABLE AI MODELS
+   SIGN OUT
 ========================================= */
 
-async function loadModels() {
-  setStatus(
-    "settingsStatus",
-    "Loading compatible AI models...",
-    "info"
-  );
+async function signOut() {
+  if (!supabaseClient) return;
 
   try {
-    const response = await apiRequest("/api/models");
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) throw error;
 
-    let models = [];
+    currentUser = null;
+    membership = null;
+    updateAccountInterface();
 
-    if (Array.isArray(response)) {
-      models = response;
-    } else if (Array.isArray(response.models)) {
-      models = response.models;
-    } else if (Array.isArray(response.data)) {
-      models = response.data;
-    }
+    setStatus("accountStatus", "You have been signed out.", "success");
 
-    availableModels = models.filter(model => {
-      const id = model.id || model.model;
+  } catch (error) {
+    setStatus("accountStatus", error.message || "Sign-out failed.", "error");
+  }
+}
 
-      if (!id || typeof id !== "string") return false;
 
-      if (id.includes("~")) return false;
+/* =========================================
+   ACCESS TOKEN
+========================================= */
 
-      const promptPrice = Number(
-        model.pricing?.prompt ?? 0
-      );
+async function getAccessToken() {
+  if (!supabaseClient) {
+    throw new Error("Supabase is not initialized.");
+  }
 
-      const completionPrice = Number(
-        model.pricing?.completion ?? 0
-      );
+  const { data, error } = await supabaseClient.auth.getSession();
+  if (error) throw error;
 
-      return (
-        id.endsWith(":free") ||
-        (promptPrice === 0 && completionPrice === 0)
-      );
+  const token = data.session?.access_token;
+
+  if (!token) {
+    throw new Error("Please sign in to continue.");
+  }
+
+  return token;
+}
+
+
+/* =========================================
+   MEMBERSHIP STATUS
+========================================= */
+
+async function loadMembership() {
+  if (!currentUser || !supabaseClient) return;
+
+  try {
+    const token = await getAccessToken();
+
+    const result = await apiRequest("/api/account", {
+      method:"GET",
+      headers: {
+        Authorization:"Bearer " + token
+      }
     });
 
-    availableModels = availableModels.filter(
-      (model, index, array) => {
-        const id = model.id || model.model;
+    membership = result;
+    updateAccountInterface();
 
-        return array.findIndex(item =>
-          (item.id || item.model) === id
-        ) === index;
-      }
-    );
+  } catch (error) {
+    console.warn("Membership status could not be loaded:", error.message);
+    membership = { paid:false };
+    updateAccountInterface();
+  }
+}
 
-    $("modelCount").textContent =
-      availableModels.length;
 
-    if (availableModels.length === 0) {
-      renderModelAssignments();
+/* =========================================
+   STRIPE CHECKOUT
+========================================= */
 
-      setStatus(
-        "settingsStatus",
-        "No compatible free models were returned. Check your /api/models endpoint.",
-        "error"
-      );
+async function startCheckout() {
+  clearStatus("accountStatus");
 
-      return;
+  try {
+    const token = await getAccessToken();
+
+    setStatus("accountStatus", "Preparing secure Stripe checkout...", "info");
+
+    const result = await apiRequest("/api/create-checkout-session", {
+      method:"POST",
+      headers: {
+        Authorization:"Bearer " + token
+      },
+      body:JSON.stringify({})
+    });
+
+    if (!result.url) {
+      throw new Error("Stripe did not return a checkout URL.");
     }
 
-    loadSavedAssignments();
+    window.location.href = result.url;
 
-    if (selectedModels.length !== 6) {
-      autoAssignModels();
+  } catch (error) {
+    setStatus("accountStatus", error.message || "Could not start checkout.", "error");
+  }
+}
+
+
+/* =========================================
+   STRIPE CUSTOMER PORTAL
+========================================= */
+
+async function manageBilling() {
+  clearStatus("accountStatus");
+
+  try {
+    const token = await getAccessToken();
+
+    setStatus("accountStatus", "Opening billing portal...", "info");
+
+    const result = await apiRequest("/api/customer-portal", {
+      method:"POST",
+      headers: {
+        Authorization:"Bearer " + token
+      },
+      body:JSON.stringify({})
+    });
+
+    if (!result.url) {
+      throw new Error("Billing portal URL was not returned.");
     }
 
-    renderModelAssignments();
+    window.location.href = result.url;
+
+  } catch (error) {
+    setStatus("accountStatus", error.message || "Could not open billing portal.", "error");
+  }
+}
+
+
+/* =========================================
+   MODEL STORAGE
+========================================= */
+
+function loadSavedModels() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (Array.isArray(saved)) selectedModels = saved;
+  } catch {
+    selectedModels = [];
+  }
+}
+
+function saveModels() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(selectedModels));
+}
+
+function normalizeModelList(data) {
+  const models = Array.isArray(data)
+    ? data
+    : data.models || data.data || [];
+
+  return models.map(item => {
+    if (typeof item === "string") {
+      return { id:item, name:item };
+    }
+
+    return {
+      id:item.id || item.model || item.value || "",
+      name:item.name || item.id || item.model || "Unknown model"
+    };
+  }).filter(item => item.id);
+}
+
+
+/* =========================================
+   REFRESH AVAILABLE MODELS
+========================================= */
+
+async function refreshModels() {
+  $("refreshModelsButton").disabled = true;
+  setStatus("settingsStatus", "Loading available models...", "info");
+
+  try {
+    const result = await apiRequest("/api/models");
+    availableModels = normalizeModelList(result);
+
+    $("modelCount").textContent = availableModels.length;
+
+    if (!availableModels.length) {
+      throw new Error("No compatible models were returned by the server.");
+    }
+
+    renderRoleSettings();
 
     setStatus(
       "settingsStatus",
-      availableModels.length +
-      " compatible models loaded.",
+      availableModels.length + " models loaded successfully.",
       "success"
     );
 
   } catch (error) {
-    $("modelCount").textContent = "0";
-
-    setStatus(
-      "settingsStatus",
-      "Could not load models: " + error.message,
-      "error"
-    );
-
-    renderModelAssignments();
+    setStatus("settingsStatus", error.message || "Could not load models.", "error");
+  } finally {
+    $("refreshModelsButton").disabled = false;
   }
 }
 
@@ -1159,543 +1086,235 @@ async function loadModels() {
    MODEL ASSIGNMENTS
 ========================================= */
 
-function getModelId(model) {
-  return model?.id || model?.model || "";
-}
-
-function loadSavedAssignments() {
-  try {
-    const saved = JSON.parse(
-      localStorage.getItem(STORAGE_KEY) || "[]"
-    );
-
-    if (
-      Array.isArray(saved) &&
-      saved.length === 6 &&
-      saved.every(id =>
-        availableModels.some(model =>
-          getModelId(model) === id
-        )
-      )
-    ) {
-      selectedModels = saved;
-      return;
-    }
-
-  } catch (error) {
-    console.warn("Could not load saved assignments.", error);
-  }
-
-  selectedModels = [];
-}
-
-
-/* =========================================
-   AUTOMATIC MODEL ASSIGNMENT
-========================================= */
-
 function autoAssignModels() {
-  if (availableModels.length === 0) {
-    setStatus(
-      "settingsStatus",
-      "No models are available to assign.",
-      "error"
-    );
+  if (availableModels.length < 6) {
+    setStatus("settingsStatus", "At least six compatible models are needed.", "error");
     return;
   }
 
-  const shuffled = [...availableModels];
+  selectedModels = availableModels.slice(0, 6).map(model => model.id);
 
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+  renderRoleSettings();
+  saveModels();
 
-    [shuffled[i], shuffled[j]] =
-      [shuffled[j], shuffled[i]];
-  }
-
-  selectedModels = [];
-
-  for (let i = 0; i < 6; i++) {
-    selectedModels.push(
-      getModelId(shuffled[i % shuffled.length])
-    );
-  }
-
-  renderModelAssignments();
-
-  setStatus(
-    "settingsStatus",
-    "Six model assignments have been selected. Save your settings to keep them.",
-    "success"
-  );
+  setStatus("settingsStatus", "Six models have been assigned.", "success");
 }
 
+function renderRoleSettings() {
+  const grid = $("roleGrid");
 
-/* =========================================
-   RENDER MODEL ASSIGNMENTS
-========================================= */
-
-function renderModelAssignments() {
-  const container = $("roleGrid");
-
-  if (!container) return;
-
-  if (availableModels.length === 0) {
-    container.innerHTML =
-      '<p class="desc">No models are currently available.</p>';
+  if (!availableModels.length) {
+    grid.innerHTML = '<p class="desc">No models available. Refresh models to try again.</p>';
     return;
   }
 
-  container.innerHTML = COUNCIL_ROLES.map(
-    (role, index) => {
+  grid.innerHTML = "";
 
-      const currentId = selectedModels[index] || "";
+  COUNCIL_ROLES.forEach((role, index) => {
+    const card = document.createElement("div");
+    card.className = "role-card";
 
-      const options = availableModels.map(model => {
-        const id = getModelId(model);
+    const options = availableModels.map(model => {
+      const selected = selectedModels[index] === model.id ? "selected" : "";
+      return `<option value="${escapeHTML(model.id)}" ${selected}>${escapeHTML(model.name)}</option>`;
+    }).join("");
 
-        const name =
-          model.name ||
-          model.id ||
-          id;
+    card.innerHTML = `
+      <div class="role-title">${escapeHTML(role.name)}</div>
+      <div class="role-subtitle">${escapeHTML(role.description)}</div>
+      <select data-role-index="${index}" aria-label="${escapeHTML(role.name)} model">
+        <option value="">Select a model</option>
+        ${options}
+      </select>
+    `;
 
-        return `
-          <option
-            value="${escapeHTML(id)}"
-            ${id === currentId ? "selected" : ""}
-          >
-            ${escapeHTML(name)}
-          </option>
-        `;
-      }).join("");
+    grid.appendChild(card);
+  });
 
-      return `
-        <div class="role-card">
-          <div class="role-title">
-            ${escapeHTML(role.name)}
-          </div>
-
-          <div class="role-subtitle">
-            ${escapeHTML(role.description)}
-          </div>
-
-          <select
-            class="model-assignment"
-            data-index="${index}"
-            aria-label="${escapeHTML(role.name)} model"
-          >
-            ${options}
-          </select>
-        </div>
-      `;
-    }
-  ).join("");
-
-  container.querySelectorAll(".model-assignment")
-    .forEach(select => {
-
-      select.addEventListener("change", () => {
-        const index = Number(select.dataset.index);
-
-        selectedModels[index] = select.value;
-      });
-
+  grid.querySelectorAll("select").forEach(select => {
+    select.addEventListener("change", () => {
+      selectedModels[Number(select.dataset.roleIndex)] = select.value;
     });
+  });
 }
-
-
-/* =========================================
-   SAVE MODEL SETTINGS
-========================================= */
 
 function saveModelSettings() {
-  if (selectedModels.length !== 6) {
-    setStatus(
-      "settingsStatus",
-      "Assign all six Council roles first.",
-      "error"
-    );
-    return;
-  }
-
-  const uniqueModels = new Set(selectedModels);
-
-  if (uniqueModels.size !== 6) {
-    setStatus(
-      "settingsStatus",
-      "Choose six different models. Each Council role needs its own model.",
-      "error"
-    );
-    return;
-  }
-
-  try {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(selectedModels)
-    );
-
-    setStatus(
-      "settingsStatus",
-      "Your six model assignments have been saved.",
-      "success"
-    );
-
-  } catch (error) {
-    setStatus(
-      "settingsStatus",
-      "Could not save settings in this browser.",
-      "error"
-    );
-  }
-}
-
-
-/* =========================================
-   BUTTON CONNECTIONS
-========================================= */
-
-function initializeCoreButtons() {
-
-  $("signupButton").addEventListener(
-    "click",
-    signUp
-  );
-
-  $("loginButton").addEventListener(
-    "click",
-    signIn
-  );
-
-  $("logoutButton").addEventListener(
-    "click",
-    signOut
-  );
-
-  $("refreshModelsButton").addEventListener(
-    "click",
-    loadModels
-  );
-
-  $("autoAssignButton").addEventListener(
-    "click",
-    autoAssignModels
-  );
-
-  $("saveSettingsButton").addEventListener(
-    "click",
-    saveModelSettings
-  );
-}
-
-
-/* =========================================
-   PART 2 COMPLETE
-========================================= */
-
-// Part 3 will add:
-// - AI Council execution
-// - Five specialist model requests
-// - Final reviewer request
-// - Result rendering
-// - Stripe checkout
-// - Stripe customer portal
-// - Remaining button connections
-// - Final application initialization
-</script>
-
-
-<script>
-"use strict";
-
-/* =========================================
-   SANCHE AI — AI COUNCIL
-========================================= */
-
-async function runCouncil() {
-  const question = $("questionInput").value.trim();
-
-  if (!question) {
-    setStatus(
-      "runStatus",
-      "Enter a question before running the AI Council.",
-      "error"
-    );
-    return;
-  }
-
-  if (selectedModels.length !== 6) {
-    setStatus(
-      "runStatus",
-      "Six AI models must be assigned before running the Council.",
-      "error"
-    );
+  if (selectedModels.length !== 6 || selectedModels.some(model => !model)) {
+    setStatus("settingsStatus", "Assign a model to all six Council roles.", "error");
     return;
   }
 
   if (new Set(selectedModels).size !== 6) {
-    setStatus(
-      "runStatus",
-      "Choose six different AI models in Settings.",
-      "error"
-    );
+    setStatus("settingsStatus", "Choose six different models.", "error");
     return;
   }
 
-  const button = $("runCouncilButton");
-
-  button.disabled = true;
-  button.textContent = "Council is thinking...";
-
-  $("resultsContainer").innerHTML = "";
-
-  setStatus(
-    "runStatus",
-    "Your question has been submitted to the AI Council. This may take a moment.",
-    "info"
-  );
-
-  try {
-    const response = await apiRequest("/api/council", {
-      method: "POST",
-      body: JSON.stringify({
-        question,
-        models: selectedModels
-      })
-    });
-
-    renderCouncilResults(response);
-
-    setStatus(
-      "runStatus",
-      "The AI Council has completed its response.",
-      "success"
-    );
-
-  } catch (error) {
-    setStatus(
-      "runStatus",
-      "Council request failed: " + error.message,
-      "error"
-    );
-
-    $("resultsContainer").innerHTML = `
-      <div class="result-card">
-        <strong>Request failed</strong>
-        <p class="result-answer">${escapeHTML(error.message)}</p>
-        <p class="desc">
-          Check your Vercel API route and function logs.
-        </p>
-      </div>
-    `;
-
-  } finally {
-    button.disabled = false;
-    button.textContent = "Run AI Council";
+  saveModels();
+  setStatus("settingsStatus", "Your model settings have been saved on this device.", "success");
   }
+  
+/* =========================================
+   MEMBERSHIP DISPLAY
+========================================= */
+
+// Membership is enforced by the server-side AI Council endpoint.
+// No extra /api/account endpoint is assumed here.
+async function loadMembership() {
+  if (!currentUser) {
+    membership = null;
+    updateAccountInterface();
+    return;
+  }
+
+  membership = { paid:null };
+  $("membershipStatus").textContent =
+    "Membership: Verified when accessing the AI Council";
 }
 
 
 /* =========================================
-   COUNCIL RESPONSE HELPERS
+   COUNCIL RESULTS
 ========================================= */
 
-function getResponseText(item) {
-  if (typeof item === "string") {
-    return item;
-  }
-
-  if (!item || typeof item !== "object") {
-    return "";
-  }
-
-  const content =
-    item.content ??
-    item.answer ??
-    item.text ??
-    item.response ??
-    item.output ??
-    "";
-
-  if (typeof content === "string") {
-    return content;
-  }
-
-  if (Array.isArray(content)) {
-    return content.map(part => {
-      if (typeof part === "string") return part;
-
-      return part.text || "";
-    }).join("\n");
-  }
-
-  return "";
-}
-
-function getResponseName(item, index) {
-  if (item && typeof item === "object") {
-    return (
-      item.name ||
-      item.role ||
-      item.specialist ||
-      COUNCIL_ROLES[index]?.name ||
-      "Council Member"
-    );
-  }
-
-  return COUNCIL_ROLES[index]?.name || "Council Member";
-}
-
-function renderResultCard(title, model, answer, failed = false) {
-  const card = document.createElement("div");
-
-  card.className = "result-card";
-
-  const heading = document.createElement("div");
-  heading.className = "result-heading";
-
-  const strong = document.createElement("strong");
-  strong.textContent = title;
-
-  const badge = document.createElement("span");
-  badge.className = "result-badge" + (failed ? " failed" : "");
-  badge.textContent = failed ? "Failed" : "Completed";
-
-  heading.appendChild(strong);
-  heading.appendChild(badge);
-
-  const modelLabel = document.createElement("div");
-  modelLabel.className = "result-model";
-  modelLabel.textContent = model ? "Model: " + model : "";
-
-  const answerElement = document.createElement("div");
-  answerElement.className = "result-answer";
-  answerElement.textContent = answer || "No response was returned.";
-
-  card.appendChild(heading);
-  card.appendChild(modelLabel);
-  card.appendChild(answerElement);
-
-  return card;
-}
-
-
-/* =========================================
-   DISPLAY COUNCIL RESULTS
-========================================= */
-
-function renderCouncilResults(response) {
+function renderCouncilResults(data) {
   const container = $("resultsContainer");
-
   container.innerHTML = "";
 
-  let results =
-    response.results ||
-    response.responses ||
-    response.council ||
+  const specialists =
+    data.responses ||
+    data.specialists ||
+    data.results ||
     [];
 
-  if (!Array.isArray(results)) {
-    results = [];
+  if (Array.isArray(specialists)) {
+    specialists.forEach((item, index) => {
+      const role = item.role || item.name || COUNCIL_ROLES[index]?.name || "Specialist";
+      const answer = item.answer || item.content || item.response || item.error || "No response returned.";
+      const model = item.model || "";
+
+      const card = document.createElement("div");
+      card.className = "result-card";
+
+      card.innerHTML = `
+        <div class="result-heading">
+          <strong>${escapeHTML(role)}</strong>
+          <span class="result-badge ${item.error ? "failed" : ""}">
+            ${item.error ? "Failed" : "Complete"}
+          </span>
+        </div>
+        ${model ? `<div class="result-model">${escapeHTML(model)}</div>` : ""}
+        <div class="result-answer">${escapeHTML(answer)}</div>
+      `;
+
+      container.appendChild(card);
+    });
   }
-
-  if (results.length === 0 && response.specialists) {
-    results = Array.isArray(response.specialists)
-      ? response.specialists
-      : Object.values(response.specialists);
-  }
-
-  if (results.length === 0) {
-    const roleKeys = [
-      "analyst",
-      "researcher",
-      "creator",
-      "engineer",
-      "challenger"
-    ];
-
-    results = roleKeys
-      .filter(key => response[key])
-      .map(key => ({
-        role: key,
-        ...(
-          typeof response[key] === "string"
-            ? { answer: response[key] }
-            : response[key]
-        )
-      }));
-  }
-
-  results.forEach((item, index) => {
-    const title = getResponseName(item, index);
-    const answer = getResponseText(item);
-
-    const model =
-      item && typeof item === "object"
-        ? item.model || item.model_id || ""
-        : "";
-
-    const failed =
-      item && typeof item === "object"
-        ? Boolean(item.error)
-        : false;
-
-    container.appendChild(
-      renderResultCard(
-        title,
-        model,
-        answer || (failed ? item.error : ""),
-        failed
-      )
-    );
-  });
 
   const finalAnswer =
-    response.finalAnswer ||
-    response.final_answer ||
-    response.finalResponse ||
-    response.final_response ||
-    response.final?.content ||
-    response.final?.answer ||
-    response.review?.content ||
-    response.review?.answer ||
-    "";
-
-  const finalModel =
-    response.final?.model ||
-    response.final_model ||
-    response.reviewer_model ||
-    selectedModels[5] ||
+    data.finalAnswer ||
+    data.final_answer ||
+    data.final ||
+    data.review ||
     "";
 
   if (finalAnswer) {
-    const finalCard = renderResultCard(
-      "Final Reviewed Answer",
-      finalModel,
-      typeof finalAnswer === "string"
-        ? finalAnswer
-        : getResponseText(finalAnswer)
-    );
+    const finalCard = document.createElement("div");
+    finalCard.className = "result-card final-card";
 
-    finalCard.classList.add("final-card");
+    finalCard.innerHTML = `
+      <div class="result-heading">
+        <strong>Final Reviewed Answer</strong>
+        <span class="result-badge">Council Review</span>
+      </div>
+      <div class="result-answer">${escapeHTML(
+        typeof finalAnswer === "string"
+          ? finalAnswer
+          : finalAnswer.answer || finalAnswer.content || JSON.stringify(finalAnswer, null, 2)
+      )}</div>
+    `;
 
     container.appendChild(finalCard);
-
-  } else if (results.length === 0) {
-    container.appendChild(
-      renderResultCard(
-        "Council response",
-        "",
-        "The server returned a response, but no recognized specialist or final answer fields were found."
-      )
-    );
   }
 
-  if (container.children.length > 0) {
-    container.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
+  if (!container.children.length) {
+    container.innerHTML =
+      '<p class="desc">The server returned no displayable Council responses.</p>';
+  }
+}
+
+
+/* =========================================
+   RUN AI COUNCIL
+========================================= */
+
+async function runCouncil() {
+  clearStatus("runStatus");
+
+  const question = $("questionInput").value.trim();
+
+  if (!question) {
+    setStatus("runStatus", "Enter a question for the AI Council.", "error");
+    return;
+  }
+
+  if (!currentUser || !supabaseClient) {
+    setStatus(
+      "runStatus",
+      "Please create an account or sign in before using the AI Council.",
+      "error"
+    );
+
+    document.querySelector('[data-section="accountSection"]').click();
+    return;
+  }
+
+  if (selectedModels.length !== 6 || selectedModels.some(model => !model)) {
+    setStatus(
+      "runStatus",
+      "Please assign six models in Settings before running the Council.",
+      "error"
+    );
+
+    document.querySelector('[data-section="settingsSection"]').click();
+    return;
+  }
+
+  $("runCouncilButton").disabled = true;
+  $("resultsContainer").innerHTML =
+    '<p class="desc">The AI Council is working on your question. This may take a little while...</p>';
+
+  setStatus("runStatus", "Contacting the AI Council...", "info");
+
+  try {
+    const token = await getAccessToken();
+
+    const result = await apiRequest("/api/council", {
+      method:"POST",
+      headers: {
+        Authorization:"Bearer " + token
+      },
+      body:JSON.stringify({
+        question,
+        models:selectedModels
+      })
     });
+
+    renderCouncilResults(result);
+
+    setStatus("runStatus", "The AI Council has completed its review.", "success");
+
+  } catch (error) {
+    $("resultsContainer").innerHTML =
+      '<p class="desc">The Council could not complete this request.</p>';
+
+    setStatus(
+      "runStatus",
+      error.message || "The AI Council request failed.",
+      "error"
+    );
+
+  } finally {
+    $("runCouncilButton").disabled = false;
   }
 }
 
@@ -1714,253 +1333,122 @@ function clearCouncil() {
 
 
 /* =========================================
-   SUPABASE ACCESS TOKEN
+   BUTTON EVENTS
 ========================================= */
 
-async function getAccessToken() {
-  if (!supabaseClient) {
-    throw new Error("Account service is unavailable.");
-  }
+function initializeButtons() {
+  $("signupButton").addEventListener("click", signUp);
+  $("loginButton").addEventListener("click", signIn);
+  $("logoutButton").addEventListener("click", signOut);
+  $("forgotPasswordButton").addEventListener("click", resetPassword);
 
-  const {
-    data: { session },
-    error
-  } = await supabaseClient.auth.getSession();
+  $("buyPremiumButton").addEventListener("click", startCheckout);
+  $("manageBillingButton").addEventListener("click", manageBilling);
 
-  if (error) throw error;
+  $("runCouncilButton").addEventListener("click", runCouncil);
+  $("clearButton").addEventListener("click", clearCouncil);
 
-  if (!session?.access_token) {
-    throw new Error("Please sign in before continuing.");
-  }
-
-  return session.access_token;
+  $("refreshModelsButton").addEventListener("click", refreshModels);
+  $("autoAssignButton").addEventListener("click", autoAssignModels);
+  $("saveSettingsButton").addEventListener("click", saveModelSettings);
 }
 
 
 /* =========================================
-   STRIPE CHECKOUT
+   CHECKOUT RETURN
 ========================================= */
 
-async function startCheckout(plan) {
-  const button =
-    plan === "founding"
-      ? $("buyFoundingButton")
-      : $("buyProButton");
+function checkCheckoutReturn() {
+  const params = new URLSearchParams(window.location.search);
 
-  button.disabled = true;
-
-  setStatus(
-    "accountStatus",
-    "Preparing secure Stripe checkout...",
-    "info"
-  );
-
-  try {
-    const token = await getAccessToken();
-
-    const response = await apiRequest(
-      "/api/stripe/checkout",
-      {
-        method: "POST",
-        headers: {
-          Authorization: "Bearer " + token
-        },
-        body: JSON.stringify({
-          plan
-        })
-      }
-    );
-
-    if (!response.url) {
-      throw new Error(
-        "The checkout service did not return a Stripe URL."
-      );
-    }
-
-    window.location.assign(response.url);
-
-  } catch (error) {
+  if (params.get("checkout") === "success") {
     setStatus(
       "accountStatus",
-      "Checkout failed: " + error.message,
-      "error"
+      "Checkout completed. Your Premium access will activate after Stripe confirms the subscription through the webhook.",
+      "info"
     );
 
-    button.disabled = false;
+    document.querySelector('[data-section="accountSection"]').click();
+
+    params.delete("checkout");
+    params.delete("session_id");
+
+    const query = params.toString();
+
+    window.history.replaceState(
+      {},
+      document.title,
+      window.location.pathname + (query ? "?" + query : "")
+    );
   }
-}
 
-
-/* =========================================
-   STRIPE CUSTOMER PORTAL
-========================================= */
-
-async function openBillingPortal() {
-  const button = $("manageBillingButton");
-
-  button.disabled = true;
-
-  setStatus(
-    "accountStatus",
-    "Opening your billing portal...",
-    "info"
-  );
-
-  try {
-    const token = await getAccessToken();
-
-    const response = await apiRequest(
-      "/api/stripe/portal",
-      {
-        method: "POST",
-        headers: {
-          Authorization: "Bearer " + token
-        },
-        body: JSON.stringify({})
-      }
-    );
-
-    if (!response.url) {
-      throw new Error(
-        "The billing service did not return a portal URL."
-      );
-    }
-
-    window.location.assign(response.url);
-
-  } catch (error) {
+  if (params.get("billing") === "returned") {
     setStatus(
       "accountStatus",
-      "Billing portal failed: " + error.message,
-      "error"
+      "You have returned from the billing portal. Your membership status is checked by the server.",
+      "info"
     );
 
-    button.disabled = false;
+    document.querySelector('[data-section="accountSection"]').click();
+
+    params.delete("billing");
+
+    const query = params.toString();
+
+    window.history.replaceState(
+      {},
+      document.title,
+      window.location.pathname + (query ? "?" + query : "")
+    );
   }
 }
 
 
 /* =========================================
-   CONNECT ALL REMAINING BUTTONS
+   INITIALIZATION
 ========================================= */
 
-function initializeRemainingButtons() {
-
-  $("runCouncilButton").addEventListener(
-    "click",
-    runCouncil
-  );
-
-  $("clearButton").addEventListener(
-    "click",
-    clearCouncil
-  );
-
-  $("buyFoundingButton").addEventListener(
-    "click",
-    () => startCheckout("founding")
-  );
-
-  $("buyProButton").addEventListener(
-    "click",
-    () => startCheckout("pro")
-  );
-
-  $("manageBillingButton").addEventListener(
-    "click",
-    openBillingPortal
-  );
-}
-
-
-/* =========================================
-   APPLICATION INITIALIZATION
-========================================= */
-
-async function initializeSancheAI() {
-
+async function initializeApp() {
   initializeNavigation();
+  initializeButtons();
+  loadSavedModels();
 
-  initializeCoreButtons();
+  try {
+    await initializeSupabase();
 
-  initializeRemainingButtons();
+    initializationComplete = true;
 
-  setStatus(
-    "runStatus",
-    "Initializing Sanche AI...",
-    "info"
-  );
+    await loadMembership();
 
-  const results = await Promise.allSettled([
-    initializeSupabase(),
-    loadModels()
-  ]);
+    if (selectedModels.length === 6) {
+      renderRoleSettings();
+    }
 
-  const supabaseResult = results[0];
-  const modelsResult = results[1];
+    // Model loading is separate so an unavailable model endpoint
+    // does not prevent users from signing in.
+    refreshModels();
 
-  if (supabaseResult.status === "rejected") {
-    console.error(
-      "Supabase initialization failed:",
-      supabaseResult.reason
-    );
+    checkCheckoutReturn();
+
+  } catch (error) {
+    console.error("Sanche AI initialization error:", error);
 
     setStatus(
       "accountStatus",
-      "Account service could not initialize: " +
-      supabaseResult.reason.message,
+      "Account service could not initialize: " + error.message,
+      "error"
+    );
+
+    setStatus(
+      "runStatus",
+      "The account service is unavailable. Please try again later.",
       "error"
     );
   }
-
-  if (modelsResult.status === "rejected") {
-    console.error(
-      "Model initialization failed:",
-      modelsResult.reason
-    );
-  }
-
-  initializationComplete = true;
-
-  if (availableModels.length > 0) {
-    setStatus(
-      "runStatus",
-      "Sanche AI is ready. Your AI Council is waiting.",
-      "success"
-    );
-  } else {
-    setStatus(
-      "runStatus",
-      "Sanche AI loaded, but no compatible models are available. Check the model API.",
-      "error"
-    );
-  }
-
-  console.log("Sanche AI initialization complete.");
 }
 
-
-/* =========================================
-   START APPLICATION
-========================================= */
-
-initializeSancheAI().catch(error => {
-  console.error(
-    "Sanche AI initialization error:",
-    error
-  );
-
-  setStatus(
-    "runStatus",
-    "Initialization error: " + error.message,
-    "error"
-  );
-});
-
+document.addEventListener("DOMContentLoaded", initializeApp);
 </script>
 
 </body>
 </html>
-
-  
-  
