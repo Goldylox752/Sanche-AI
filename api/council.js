@@ -16,9 +16,9 @@ const ALLOWED_ORIGINS = [
 const REQUEST_TIMEOUT = 30000;
 const MAX_OUTPUT_TOKENS = 1200;
 
-const FREE_MONTHLY_RUNS = Number(process.env.FREE_MONTHLY_RUNS || 5);
-const FOUNDING_MONTHLY_RUNS = Number(process.env.FOUNDING_MONTHLY_RUNS || 100);
-const PRO_MONTHLY_RUNS = Number(process.env.PRO_MONTHLY_RUNS || 500);
+const PREMIUM_MONTHLY_RUNS = Number(
+  process.env.PREMIUM_MONTHLY_RUNS || 100
+);
 
 const ROLES = [
   {
@@ -94,15 +94,10 @@ function setCors(req, res) {
   );
 
   if (origin && !ALLOWED_ORIGINS.includes(origin)) {
-    console.error("Rejected Council origin:", origin);
-
-    res.status(403).json({
+    return res.status(403).json({
       success: false,
-      error: "Origin not allowed.",
-      receivedOrigin: origin
+      error: "Origin not allowed."
     });
-
-    return false;
   }
 
   if (origin) {
@@ -163,6 +158,7 @@ async function authenticateUser(req) {
     const error = new Error(
       "You must sign in to use the AI Council."
     );
+
     error.statusCode = 401;
     throw error;
   }
@@ -170,7 +166,10 @@ async function authenticateUser(req) {
   const token = authorization.slice(7).trim();
 
   if (!token) {
-    const error = new Error("Missing authentication token.");
+    const error = new Error(
+      "Missing authentication token."
+    );
+
     error.statusCode = 401;
     throw error;
   }
@@ -183,6 +182,7 @@ async function authenticateUser(req) {
     const authError = new Error(
       "Your session is invalid or expired. Please sign in again."
     );
+
     authError.statusCode = 401;
     throw authError;
   }
@@ -191,33 +191,31 @@ async function authenticateUser(req) {
 }
 
 /* =====================================
-   MEMBERSHIP
+   STRIPE MEMBERSHIP VERIFICATION
 ===================================== */
-
-function getMonthlyLimit(plan) {
-  switch (String(plan || "").toLowerCase()) {
-    case "founding":
-      return FOUNDING_MONTHLY_RUNS;
-    case "pro":
-      return PRO_MONTHLY_RUNS;
-    default:
-      return FREE_MONTHLY_RUNS;
-  }
-}
 
 function isPaidSubscriptionValid(subscription) {
   if (!subscription) return false;
 
-  const status = String(subscription.status || "").toLowerCase();
+  const status = String(
+    subscription.status || ""
+  ).toLowerCase();
 
   if (status === "active" || status === "trialing") {
     return true;
   }
 
-  if (status === "canceled" && subscription.current_period_end) {
+  if (
+    status === "canceled" &&
+    subscription.current_period_end
+  ) {
+    const expiry = new Date(
+      subscription.current_period_end
+    ).getTime();
+
     return (
-      new Date(subscription.current_period_end).getTime() >
-      Date.now()
+      Number.isFinite(expiry) &&
+      expiry > Date.now()
     );
   }
 
@@ -227,39 +225,51 @@ function isPaidSubscriptionValid(subscription) {
 async function getMembership(userId) {
   const supabase = getSupabaseAdmin();
 
+  const premiumPriceId = process.env.STRIPE_PRICE_ID;
+
+  if (!premiumPriceId) {
+    throw new Error(
+      "STRIPE_PRICE_ID is missing from Vercel."
+    );
+  }
+
   const { data, error } = await supabase
     .from("subscriptions")
-    .select("status, plan, current_period_end")
+    .select(
+      "status, price_id, current_period_end"
+    )
     .eq("user_id", userId)
     .maybeSingle();
 
   if (error) {
-    console.error("Subscription lookup failed:", error.message);
-    throw new Error("Could not verify your membership.");
+    console.error(
+      "Subscription lookup failed:",
+      error.message
+    );
+
+    throw new Error(
+      "Could not verify your membership."
+    );
   }
 
-  if (!data || !isPaidSubscriptionValid(data)) {
+  if (
+    !data ||
+    data.price_id !== premiumPriceId ||
+    !isPaidSubscriptionValid(data)
+  ) {
     return {
       plan: "free",
-      status: "free",
-      limit: getMonthlyLimit("free")
-    };
-  }
-
-  const plan = String(data.plan || "").toLowerCase();
-
-  if (plan !== "founding" && plan !== "pro") {
-    return {
-      plan: "free",
-      status: "free",
-      limit: getMonthlyLimit("free")
+      status: "inactive",
+      limit: 0,
+      paid: false
     };
   }
 
   return {
-    plan,
+    plan: "premium",
     status: data.status,
-    limit: getMonthlyLimit(plan)
+    limit: PREMIUM_MONTHLY_RUNS,
+    paid: true
   };
 }
 
@@ -291,7 +301,11 @@ async function consumeMonthlyRun(userId, limit) {
   );
 
   if (error) {
-    console.error("Usage counter failed:", error.message);
+    console.error(
+      "Usage counter failed:",
+      error.message
+    );
+
     throw new Error(
       "Could not verify your monthly Council usage."
     );
@@ -306,7 +320,9 @@ async function consumeMonthlyRun(userId, limit) {
       .maybeSingle();
 
     if (usageError) {
-      throw new Error("Could not retrieve monthly usage.");
+      throw new Error(
+        "Could not retrieve monthly usage."
+      );
     }
 
     return {
@@ -354,7 +370,9 @@ function parseModelId(value) {
       !id.endsWith(":free") ||
       id.startsWith("~")
     ) {
-      throw new Error("Invalid OpenRouter free model ID.");
+      throw new Error(
+        "Invalid OpenRouter free model ID."
+      );
     }
 
     return {
@@ -363,18 +381,27 @@ function parseModelId(value) {
     };
   }
 
-  throw new Error(`Unsupported model provider prefix: ${value}`);
+  throw new Error(
+    `Unsupported model provider prefix: ${value}`
+  );
 }
 
 /* =====================================
    GEMINI REQUEST
 ===================================== */
 
-async function askGemini(model, system, prompt, maxTokens) {
+async function askGemini(
+  model,
+  system,
+  prompt,
+  maxTokens
+) {
   const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey) {
-    throw new Error("GEMINI_API_KEY is missing from Vercel.");
+    throw new Error(
+      "GEMINI_API_KEY is missing from Vercel."
+    );
   }
 
   const url =
@@ -412,7 +439,9 @@ async function askGemini(model, system, prompt, maxTokens) {
     );
   }
 
-  const answer = (data.candidates?.[0]?.content?.parts || [])
+  const answer = (
+    data.candidates?.[0]?.content?.parts || []
+  )
     .map(part => part.text || "")
     .join("\n")
     .trim();
@@ -423,7 +452,9 @@ async function askGemini(model, system, prompt, maxTokens) {
       data.candidates?.[0]?.finishReason ||
       "No response returned";
 
-    throw new Error(`Gemini returned no answer: ${reason}`);
+    throw new Error(
+      `Gemini returned no answer: ${reason}`
+    );
   }
 
   return answer;
@@ -433,11 +464,19 @@ async function askGemini(model, system, prompt, maxTokens) {
    OPENROUTER REQUEST
 ===================================== */
 
-async function askOpenRouter(model, system, prompt, maxTokens, origin) {
+async function askOpenRouter(
+  model,
+  system,
+  prompt,
+  maxTokens,
+  origin
+) {
   const apiKey = process.env.OPENROUTER_API_KEY;
 
   if (!apiKey) {
-    throw new Error("OPENROUTER_API_KEY is missing from Vercel.");
+    throw new Error(
+      "OPENROUTER_API_KEY is missing from Vercel."
+    );
   }
 
   const response = await fetchWithTimeout(
@@ -447,14 +486,21 @@ async function askOpenRouter(model, system, prompt, maxTokens, origin) {
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
-        "HTTP-Referer": origin || "https://sancheai.vercel.app",
+        "HTTP-Referer":
+          origin || "https://sancheai.vercel.app",
         "X-OpenRouter-Title": "Sanche AI"
       },
       body: JSON.stringify({
         model,
         messages: [
-          { role: "system", content: system },
-          { role: "user", content: prompt }
+          {
+            role: "system",
+            content: system
+          },
+          {
+            role: "user",
+            content: prompt
+          }
         ],
         temperature: 0.6,
         max_tokens: maxTokens
@@ -470,7 +516,8 @@ async function askOpenRouter(model, system, prompt, maxTokens, origin) {
     );
   }
 
-  const content = data.choices?.[0]?.message?.content;
+  const content =
+    data.choices?.[0]?.message?.content;
 
   let answer = "";
 
@@ -488,7 +535,9 @@ async function askOpenRouter(model, system, prompt, maxTokens, origin) {
   }
 
   if (!answer) {
-    throw new Error("OpenRouter returned an empty answer.");
+    throw new Error(
+      "OpenRouter returned an empty answer."
+    );
   }
 
   return answer;
@@ -526,14 +575,21 @@ async function askModel({
     );
   }
 
-  throw new Error("Unsupported AI provider.");
+  throw new Error(
+    "Unsupported AI provider."
+  );
 }
 
 /* =====================================
    RUN ONE COUNCIL MEMBER
 ===================================== */
 
-async function runMember(role, modelId, prompt, origin) {
+async function runMember(
+  role,
+  modelId,
+  prompt,
+  origin
+) {
   try {
     const answer = await askModel({
       modelId,
@@ -555,10 +611,15 @@ async function runMember(role, modelId, prompt, origin) {
       response: answer,
       errors: []
     };
-  } catch (error) {
-    const message = error.message || "Unknown error";
 
-    console.error(`Sanche AI ${role.name} failed:`, message);
+  } catch (error) {
+    const message =
+      error.message || "Unknown provider error";
+
+    console.error(
+      `Sanche AI ${role.name} failed:`,
+      message
+    );
 
     return {
       role: role.name,
@@ -644,9 +705,27 @@ module.exports = async function handler(req, res) {
   }
 
   try {
+    /* AUTHENTICATE USER */
+
     const user = await authenticateUser(req);
 
+    /* VERIFY PREMIUM MEMBERSHIP */
+
     const membership = await getMembership(user.id);
+
+    if (!membership.paid) {
+      return res.status(403).json({
+        success: false,
+        error:
+          "An active Sanche AI Premium subscription is required.",
+        membership: "free",
+        subscriptionRequired: true,
+        upgradeMessage:
+          "Subscribe to Sanche AI Premium for $19.99 CAD per month to unlock AI Council."
+      });
+    }
+
+    /* READ REQUEST */
 
     let body = req.body || {};
 
@@ -671,9 +750,12 @@ module.exports = async function handler(req, res) {
     if (!question || question.length > 4000) {
       return res.status(400).json({
         success: false,
-        error: "Question must contain 1–4000 characters."
+        error:
+          "Question must contain 1–4000 characters."
       });
     }
+
+    /* VALIDATE SIX MODELS */
 
     if (
       !Array.isArray(models) ||
@@ -683,7 +765,8 @@ module.exports = async function handler(req, res) {
     ) {
       return res.status(400).json({
         success: false,
-        error: "Six unique model IDs are required: five specialists and one reviewer."
+        error:
+          "Six unique model IDs are required: five specialists and one reviewer."
       });
     }
 
@@ -696,8 +779,12 @@ module.exports = async function handler(req, res) {
       });
     }
 
+    /* CHECK API KEYS */
+
     const selectedProviders = new Set(
-      models.map(model => parseModelId(model).provider)
+      models.map(
+        model => parseModelId(model).provider
+      )
     );
 
     if (
@@ -706,7 +793,8 @@ module.exports = async function handler(req, res) {
     ) {
       return res.status(500).json({
         success: false,
-        error: "GEMINI_API_KEY is missing from Vercel."
+        error:
+          "GEMINI_API_KEY is missing from Vercel."
       });
     }
 
@@ -716,9 +804,12 @@ module.exports = async function handler(req, res) {
     ) {
       return res.status(500).json({
         success: false,
-        error: "OPENROUTER_API_KEY is missing from Vercel."
+        error:
+          "OPENROUTER_API_KEY is missing from Vercel."
       });
     }
+
+    /* CHECK MONTHLY USAGE */
 
     const usage = await consumeMonthlyRun(
       user.id,
@@ -728,19 +819,22 @@ module.exports = async function handler(req, res) {
     if (!usage.allowed) {
       return res.status(429).json({
         success: false,
-        error: "You have reached your monthly AI Council limit.",
+        error:
+          "You have reached your monthly AI Council limit.",
         membership: membership.plan,
         monthlyLimit: usage.limit,
         usage: usage.used,
         upgradeMessage:
-          "Upgrade your Sanche AI membership to receive a higher monthly limit."
+          "You have reached your monthly Premium Council limit."
       });
     }
+
+    /* RUN FIVE SPECIALISTS */
 
     const origin = req.headers.origin || "";
 
     console.log(
-      `Sanche AI: User ${user.id} started a Council run. Origin: ${origin}`
+      `Sanche AI: User ${user.id} started a Council run.`
     );
 
     const results = await Promise.all(
@@ -769,7 +863,8 @@ module.exports = async function handler(req, res) {
     if (successful.length === 0) {
       return res.status(502).json({
         success: false,
-        error: "All five Council members failed. See individual model errors.",
+        error:
+          "All five Council members failed. See individual model errors.",
         results,
         successfulCount: 0,
         failedCount: 5,
@@ -777,9 +872,14 @@ module.exports = async function handler(req, res) {
         membership: membership.plan,
         usage: usage.used,
         monthlyLimit: usage.limit,
-        remainingRuns: Math.max(0, usage.limit - usage.used)
+        remainingRuns: Math.max(
+          0,
+          usage.limit - usage.used
+        )
       });
     }
+
+    /* RUN FINAL REVIEWER */
 
     const reviewerPrompt = buildReviewerPrompt(
       question,
@@ -802,6 +902,8 @@ module.exports = async function handler(req, res) {
     const finalAnswer = reviewerResult.success
       ? reviewerResult.answer
       : "The Final Reviewer could not complete the review. The individual specialist responses are available above.";
+
+    /* RETURN RESULTS */
 
     return res.status(200).json({
       success: true,
@@ -832,7 +934,10 @@ module.exports = async function handler(req, res) {
       membership: membership.plan,
       usage: usage.used,
       monthlyLimit: usage.limit,
-      remainingRuns: Math.max(0, usage.limit - usage.used)
+      remainingRuns: Math.max(
+        0,
+        usage.limit - usage.used
+      )
     });
 
   } catch (error) {
@@ -843,7 +948,8 @@ module.exports = async function handler(req, res) {
 
     return res.status(error.statusCode || 500).json({
       success: false,
-      error: error.message || "Unexpected server error."
+      error:
+        error.message || "Unexpected server error."
     });
   }
 };
